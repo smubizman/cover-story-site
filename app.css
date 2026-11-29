@@ -3020,3 +3020,7 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 /* v1213 merged bet + pick card */.stc1 .stcmine{text-decoration:none;font:700 11px Inter,var(--sys),sans-serif;letter-spacing:.04em;background:rgba(243,227,176,.16);border:1px solid rgba(243,227,176,.6);color:#F3E3B0;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle;white-space:nowrap}
 .stc1 .stcbet{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px -18px -18px;padding:10px 18px;background:rgba(243,227,176,.12);border-top:1px solid rgba(243,227,176,.45);color:#F3E3B0;font-weight:600;font-size:15px}.stc1 .stcbet b{color:#8fe0a6;font-weight:800}
 .stc1 .stcbet{margin:12px -16px -14px;align-self:stretch}
+/* v1214 calibration verdict */
+.calv{margin:6px 0 8px;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:600;background:color-mix(in srgb,#d64545 14%,transparent);color:inherit;border-left:3px solid #d64545}
+.calv.ok{background:color-mix(in srgb,#2e9d5b 14%,transparent);border-left-color:#2e9d5b}
+.calold{margin-top:10px}
