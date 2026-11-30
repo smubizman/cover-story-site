@@ -3024,3 +3024,6 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 .calv{margin:6px 0 8px;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:600;background:color-mix(in srgb,#d64545 14%,transparent);color:inherit;border-left:3px solid #d64545}
 .calv.ok{background:color-mix(in srgb,#2e9d5b 14%,transparent);border-left-color:#2e9d5b}
 .calold{margin-top:10px}
+
+/* v1215 Home "Your team today": ball smaller and tucked into the top corner so it never covers a team name */.stspot .ssobj{width:78px;right:-22px;top:-26px;opacity:.85}.stspot .sslab,.stspot .ssm,.stspot .ssw{position:relative;z-index:1}.stspot .sslab{padding-right:52px}
+@media (min-width:900px){.stspot .ssobj{width:92px;right:-24px;top:-30px}}
