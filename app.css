@@ -3101,3 +3101,11 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 .tabs button svg{color:var(--tc,currentColor);box-sizing:content-box;padding:5px;border-radius:11px;background:color-mix(in srgb,var(--tc,#9FB0C8) 16%,transparent)}
 .tabs button[aria-selected=true]{color:#fff;border-color:color-mix(in srgb,var(--tc,#E9D79C) 70%,transparent);background:color-mix(in srgb,var(--tc,#E9D79C) 14%,transparent)}
 .tabs button[aria-selected=true] svg{background:var(--tc);color:#0B1430}
+/* v1221 (Scott, Mon Nov 30 5:30 PM, option A): solid shaded icons, no box; gold underline on the selected tab */
+.tabs button svg.ia{width:28px;height:28px;padding:0;background:none!important;border-radius:0;stroke:none;overflow:visible;opacity:.8;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+.tabs button svg.ia *{stroke:none}
+.tabs button[aria-selected=true] svg.ia{opacity:1;background:none!important}
+.tabs button[aria-selected=true]{background:transparent;border-color:transparent;color:#fff;box-shadow:inset 0 -2.5px 0 #E9D79C;border-radius:12px 12px 4px 4px}
+@media (min-width:900px){.tabs button svg.ia{width:20px;height:20px}.tabs button[aria-selected=true]{box-shadow:none;background:rgba(233,215,156,.12);border-color:rgba(233,215,156,.5);border-radius:999px}}
+
+.tabs button svg.ia,.tabs button[aria-selected=true] svg.ia{border:0!important;outline:0;box-shadow:none!important}
