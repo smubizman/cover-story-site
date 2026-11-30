@@ -3048,3 +3048,51 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 .trk-lab{margin:0 0 4px;font:700 10.5px Inter,var(--sys),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E9D79C}
 .whm{margin-top:2px}.whm summary{cursor:pointer;font-size:12.5px;color:#E9D79C;list-style:none;padding:2px 0}.whm summary::-webkit-details-marker{display:none}.whm summary::after{content:" ›"}.whm[open] summary::after{content:" ⌄"}
 .wcd .gat{margin:8px 0 6px}
+
+/* v1217 Game Day (Scott, Mon Nov 30 4:43 PM, option A) */
+.gdtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gdtop .stk{margin:0}
+.gdstrk{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#FF8A3D,#FFCF5A);color:#2A1300;font:800 12px/1.2 Inter,var(--sys),sans-serif;box-shadow:0 4px 14px rgba(255,138,61,.3);white-space:nowrap}
+.gdstrk.lo{background:rgba(255,255,255,.08);color:#E9D79C;box-shadow:none;border:1px solid rgba(233,215,156,.35)}
+.gdhi{margin:6px 0 0;font:700 15px/1.3 Inter,var(--sys),sans-serif;color:#C9D4E8}
+.stspot{border-width:2px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.stspot .sscta{display:inline-block;margin-top:10px;padding:6px 13px;border-radius:999px;background:#fff;color:#1B2A57;font:800 12.5px/1.2 Inter,var(--sys),sans-serif;box-shadow:0 3px 0 rgba(233,215,156,.9);position:relative;z-index:1}
+.gdhub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px;max-width:560px}
+.gdt{position:relative;overflow:hidden;min-width:0;min-height:88px;padding:11px 12px;border-radius:18px;border:0;text-align:left;color:#fff;font:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.gdt b{display:block;font:800 15px/1.2 Inter,var(--sys),sans-serif}
+.gdt small{display:block;font-size:11.5px;line-height:1.3;opacity:.92;margin-top:2px;padding-right:28px}
+.gdt em{position:absolute;right:8px;bottom:4px;font-style:normal;font-size:28px;line-height:1}
+.gdt.g1{background:linear-gradient(135deg,#0F8A5F,#36C38A)}
+.gdt.g2{background:linear-gradient(135deg,#1F5FD6,#4AA3FF)}
+.gdt.g3{background:linear-gradient(135deg,#D4561F,#FFA24A)}
+.gdt.g4{background:linear-gradient(135deg,#7A3AD1,#C67BFF)}
+.gdt.soon{cursor:default}
+.gdsoon{display:inline-block;margin-top:5px;padding:1px 7px;border-radius:999px;background:rgba(0,0,0,.28);font:800 9.5px/1.6 Inter,var(--sys),sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.gdt:active{transform:scale(.98)}
+.gdch{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;margin:10px 0 4px;padding:10px 12px;border-radius:18px;border:2px dashed rgba(233,215,156,.55);background:rgba(233,215,156,.06);color:#EEF2F8;text-align:left;font:inherit;cursor:pointer}
+.gdci{font-size:26px;line-height:1}
+.gdct{flex:1;min-width:0}
+.gdct b{display:block;font-size:13.5px}
+.gdct small{display:block;font-size:12px;color:#9FB0CF}
+.gdbar{display:block;height:7px;border-radius:999px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
+.gdbar i{display:block;height:100%;background:linear-gradient(90deg,#C9A94E,#E9D79C);border-radius:999px}
+.gdch em{font-style:normal;color:#E9D79C;font-size:18px}
+.rvconf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rvconf i{position:absolute;top:-12px;left:var(--x);width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:rvfall 1.8s var(--d) ease-in forwards}
+@keyframes rvfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(420px) rotate(calc(var(--s)*540deg))}}
+@media (prefers-reduced-motion:reduce){.rvconf{display:none}}
+@media (min-width:900px){.gdhub{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}.gdch{max-width:none}}
+/* v1217 fun touches: collectible badges, so-close shake, team-color game day */
+.tro i{width:40px;height:40px;border-radius:12px;transform:rotate(45deg);background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));position:relative;overflow:hidden}
+.tro i::first-line{}
+.tro.on i{background:linear-gradient(135deg,#F6E7B4,#C9A94E 55%,#8C6A1E);border-color:#F3E3B0;box-shadow:0 4px 14px rgba(201,169,78,.35)}
+.tro i>*{transform:rotate(-45deg)}
+.tro.on i::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);animation:troshine 3.6s ease-in-out infinite}
+@keyframes troshine{0%,60%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.rvclose{animation:rvshake .5s ease-in-out 1}
+@keyframes rvshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.rvso{margin:0 0 4px;font:800 13px Inter,var(--sys),sans-serif;color:#FFB04A;letter-spacing:.04em}
+.stspot.gdfav{border-color:color-mix(in srgb,var(--c2) 60%,#E9D79C);box-shadow:0 0 0 2px color-mix(in srgb,var(--c1) 45%,transparent),0 12px 32px color-mix(in srgb,var(--c2) 35%,transparent);animation:gdglow 3s ease-in-out infinite}
+@keyframes gdglow{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--c1) 45%,transparent),0 12px 32px color-mix(in srgb,var(--c2) 30%,transparent)}50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 70%,transparent),0 12px 40px color-mix(in srgb,var(--c2) 50%,transparent)}}
+@media (prefers-reduced-motion:reduce){.tro.on i::after,.rvclose,.stspot.gdfav{animation:none}}
+.tro i{transform:none;border-radius:0;border:0;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:rgba(159,179,207,.22);width:42px;height:46px}
