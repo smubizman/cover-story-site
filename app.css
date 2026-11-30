@@ -3096,3 +3096,8 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 @keyframes gdglow{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--c1) 45%,transparent),0 12px 32px color-mix(in srgb,var(--c2) 30%,transparent)}50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 70%,transparent),0 12px 40px color-mix(in srgb,var(--c2) 50%,transparent)}}
 @media (prefers-reduced-motion:reduce){.tro.on i::after,.rvclose,.stspot.gdfav{animation:none}}
 .tro i{transform:none;border-radius:0;border:0;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:rgba(159,179,207,.22);width:42px;height:46px}
+/* v1220 (Scott, Mon Nov 30 5:02 PM): colorful bottom-bar icons, matching the Game Day tiles */
+.tabs button[data-tab=today]{--tc:#E9D79C}.tabs button[data-tab=wire]{--tc:#36C38A}.tabs button[data-tab=arena]{--tc:#4AA3FF}.tabs button[data-tab=record]{--tc:#C67BFF}
+.tabs button svg{color:var(--tc,currentColor);box-sizing:content-box;padding:5px;border-radius:11px;background:color-mix(in srgb,var(--tc,#9FB0C8) 16%,transparent)}
+.tabs button[aria-selected=true]{color:#fff;border-color:color-mix(in srgb,var(--tc,#E9D79C) 70%,transparent);background:color-mix(in srgb,var(--tc,#E9D79C) 14%,transparent)}
+.tabs button[aria-selected=true] svg{background:var(--tc);color:#0B1430}
