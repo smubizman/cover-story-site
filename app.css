@@ -3027,3 +3027,24 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 
 /* v1215 Home "Your team today": ball smaller and tucked into the top corner so it never covers a team name */.stspot .ssobj{width:78px;right:-22px;top:-26px;opacity:.85}.stspot .sslab,.stspot .ssm,.stspot .ssw{position:relative;z-index:1}.stspot .sslab{padding-right:52px}
 @media (min-width:900px){.stspot .ssobj{width:92px;right:-24px;top:-30px}}
+
+/* v1216: Good-at line on cards, paused ★★★ tile, spread-first Record block, the one to watch */
+.gat{margin:8px 0 2px;padding:7px 10px;border-radius:12px;background:rgba(233,215,156,.12);border:1px dashed rgba(233,215,156,.55);font-size:13px;line-height:1.35;color:#E8EDF7;text-align:center}
+.gat b{color:#E9D79C}
+.gat small{display:block;font-size:11px;color:#AEC0D9;margin-top:1px}
+.lvr button.lvp{border-style:dashed;opacity:.8;cursor:default}
+.lvr button.lvp b{font-size:12.5px;color:#E9D79C;line-height:1.6}
+.sfb{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
+.sfb>div{flex:1 1 140px;min-width:0;border-radius:14px;padding:10px 12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.sfb b{display:block;font-size:24px;line-height:1.15;color:#F4EEDC}
+.sfb span{display:block;font-size:12.5px;color:#C9D4E8}
+.sfb small{display:block;font-size:11px;color:#8FA3C2;margin-top:2px}
+.sfb .sf1{border-color:rgba(233,215,156,.6);background:rgba(233,215,156,.08)}
+.sfb .sf1 b{color:#E9D79C}
+.sfl{font-size:13px;margin-bottom:4px}
+.sfl div{display:flex;justify-content:space-between;gap:8px;padding:5px 2px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sfl div:last-child{border:0}
+.trk-w{border-color:rgba(233,215,156,.6)!important;background:rgba(233,215,156,.08)!important}
+.trk-lab{margin:0 0 4px;font:700 10.5px Inter,var(--sys),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E9D79C}
+.whm{margin-top:2px}.whm summary{cursor:pointer;font-size:12.5px;color:#E9D79C;list-style:none;padding:2px 0}.whm summary::-webkit-details-marker{display:none}.whm summary::after{content:" ›"}.whm[open] summary::after{content:" ⌄"}
+.wcd .gat{margin:8px 0 6px}
