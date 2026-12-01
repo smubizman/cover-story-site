@@ -3219,6 +3219,5 @@ button.gdstrk{border:0;cursor:pointer;appearance:none;-webkit-appearance:none}
 /* v1233 A153: "Proving it" tag on picks from sports still being proven */
 .band .provtag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid rgba(233,215,156,.55);color:#F0DA98;background:rgba(233,215,156,.12);font-size:.82em;letter-spacing:.04em;vertical-align:1px}
 h4 .provtag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid rgba(233,215,156,.55);color:#F0DA98;background:rgba(233,215,156,.12);font-size:.72em;font-weight:600;letter-spacing:.04em;vertical-align:2px}
-/* v1235: long card text fades at the bottom edge (scroll for more) instead of looking cut off */
-#deck>.card.cfill::after{content:"";position:sticky;bottom:-1px;display:block;height:36px;margin-top:-36px;background:linear-gradient(to bottom,rgba(8,17,32,0),rgba(8,17,32,.96));pointer-events:none;border-radius:0 0 22px 22px}
-#deck>.card.cfill{padding-bottom:14px!important}
+/* v1236: long card text fades at the bottom edge (scroll for more) — an overlay on the deck, inside the card's gold border */
+@media(max-width:899px){#deck{position:relative}#deck::after{content:"";position:absolute;left:4px;right:4px;bottom:3px;height:44px;border-radius:0 0 20px 20px;background:linear-gradient(to bottom,rgba(8,17,32,0),rgba(8,17,32,.98) 70%,rgb(8,17,32));pointer-events:none;z-index:60}}
