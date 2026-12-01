@@ -3199,3 +3199,12 @@ button.gdstrk{border:0;cursor:pointer;appearance:none;-webkit-appearance:none}
 .stcard.s4{background:radial-gradient(120% 50% at 85% 0%,rgba(212,177,90,.35) 0%,transparent 55%),radial-gradient(90% 40% at 0% 0%,#1D4FA0,transparent 60%),linear-gradient(170deg,#0B2350,#07101F 75%)!important}
 #tabs svg.ia stop:first-child{stop-color:#F7E9BD!important}#tabs svg.ia stop:last-child{stop-color:#C9A94E!important}
 #tabs button[aria-selected=false] svg.ia{opacity:.72}
+
+/* v1232 (preview): Wrapped cards and banner in Navy & Gold (purple removed); red stays only on the bad-beat card */
+.wc1{background:radial-gradient(110% 70% at 85% 0%,#1D4FA0 0%,transparent 60%),linear-gradient(165deg,#14366E,#0B2340 60%)!important}
+.wc2{background:linear-gradient(165deg,#173f7a,#071a2e 65%)!important}
+.wc8{background:radial-gradient(100% 70% at 50% 0%,rgba(212,177,90,.45) 0%,transparent 70%),linear-gradient(170deg,#0F2A55,#050E1F)!important}
+.wrpb{background:radial-gradient(120% 140% at 90% 0%,rgba(212,177,90,.35) 0%,transparent 60%),linear-gradient(120deg,#0B2340,#1d4d8a)!important}
+.wc4{background:radial-gradient(110% 70% at 85% 0%,rgba(212,177,90,.4) 0%,transparent 60%),linear-gradient(165deg,#14366E,#0B2340 60%)!important}
+.wclub{background:conic-gradient(from 210deg,#D4B15A,#F0DA98,#3b7dd8,#D4B15A)!important}
+.tabs button[data-tab=wire],.tabs button[data-tab=arena],.tabs button[data-tab=record]{--tc:#E9D79C}
