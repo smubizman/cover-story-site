@@ -3208,3 +3208,13 @@ button.gdstrk{border:0;cursor:pointer;appearance:none;-webkit-appearance:none}
 .wc4{background:radial-gradient(110% 70% at 85% 0%,rgba(212,177,90,.4) 0%,transparent 60%),linear-gradient(165deg,#14366E,#0B2340 60%)!important}
 .wclub{background:conic-gradient(from 210deg,#D4B15A,#F0DA98,#3b7dd8,#D4B15A)!important}
 .tabs button[data-tab=wire],.tabs button[data-tab=arena],.tabs button[data-tab=record]{--tc:#E9D79C}
+
+/* v1233 (Scott, Tue 9:04 AM): no "Paused" box — ★★★ reads "Proving it" in the same solid style; Buy List cards end inside the frame (no clipped bottom) */
+.lvr button.lvp{border-style:solid!important;opacity:1!important}
+.lvr button.lvp b{font-size:inherit!important;line-height:inherit!important;color:inherit!important}
+#deck>.card{box-sizing:border-box!important}
+#deck .rl .rball,#deck .rpc .rball,#deck .card .rball{display:none!important}
+#deck .wart .wobj{display:none!important}
+#deck .wcity{color:color-mix(in srgb,var(--pc,#1D4FA0) 30%,#E9EEF6)!important;opacity:.62}
+/* v1233 A153: "Proving it" tag on picks from sports still being proven */
+.band .provtag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid rgba(233,215,156,.55);color:#F0DA98;background:rgba(233,215,156,.12);font-size:.82em;letter-spacing:.04em;vertical-align:1px}
