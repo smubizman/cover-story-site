@@ -3156,3 +3156,8 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 .aempty .pill{margin-top:6px}
 .stcard.sta.sparse{justify-content:flex-start!important}
 .stcard.sta.sparse .stin{gap:4px!important;transform:none!important;margin-top:0!important;margin-bottom:auto!important}
+/* v1226: card reasons are never cut off; a tall card scrolls inside itself so More always shows its text */
+#deck .whyl{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+#deck>.card.cfill{overflow-y:auto!important;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+/* v1227 streak badge is a button */
+button.gdstrk{border:0;cursor:pointer;appearance:none;-webkit-appearance:none}
