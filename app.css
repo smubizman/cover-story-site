@@ -3109,3 +3109,50 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 @media (min-width:900px){.tabs button svg.ia{width:20px;height:20px}.tabs button[aria-selected=true]{box-shadow:none;background:rgba(233,215,156,.12);border-color:rgba(233,215,156,.5);border-radius:999px}}
 
 .tabs button svg.ia,.tabs button[aria-selected=true] svg.ia{border:0!important;outline:0;box-shadow:none!important}
+/* v1224 (Scott 6:49 PM, "This looks messy"): Arena phone cleanup - record bar as a two-sided scoreboard that never spills, smaller gap under the title, hoop/ball art faded into the corner so it never sits behind a team name */
+@media(max-width:899px){
+.h2l{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 12px;gap:4px 6px;white-space:normal;padding:7px 10px;align-items:center}
+.h2l>span{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:5px;row-gap:0;min-width:0;text-align:center}
+.h2l>span i{flex-basis:100%;font-size:10.5px;line-height:1.3;text-transform:uppercase;letter-spacing:.08em}
+.h2l b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.h2l em{display:inline!important;font-size:11px;white-space:nowrap}
+.h2l u{font-size:11px}
+.stcard.sta .wire.arena{padding-top:0;margin-top:0}
+}
+.arow .aob{width:40px!important;height:auto!important;opacity:.16!important;top:2px!important;right:2px!important;bottom:auto!important;left:auto!important;z-index:0}
+.arow>*:not(.aob){position:relative;z-index:1}
+.slimbar[hidden]{display:none!important}
+@media(max-width:899px){
+.h2l>span em{flex-basis:100%;line-height:1.3}
+.stcard.sta .stin{row-gap:4px!important;gap:4px!important}
+.stcard.sta .wire.arena{padding-top:0!important;margin-top:0!important}
+.stcard.sta .wire.arena>.wh{margin-top:0!important;padding-top:0!important}
+}
+/* v1225 Arena fun: who won the day card, Game of the Day ribbon */
+.dcard{position:relative;overflow:hidden;margin:8px 0 10px;padding:12px 12px 10px;border:1px solid rgba(233,215,156,.35);border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));text-align:left}
+.dcard.won{border-color:rgba(233,215,156,.7);background:linear-gradient(160deg,rgba(90,64,10,.55),rgba(14,31,58,.6) 65%)}
+.dct{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dct b{font:600 12px/1.3 var(--sys);color:var(--mut)}
+.dcw{font:700 22px/1.15 Newsreader,Georgia,serif;color:#F3E3B0;margin:4px 0 8px}
+.dcv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center}
+.dcv>div{background:rgba(255,255,255,.05);border-radius:12px;padding:7px 4px}
+.dcv>div.on{box-shadow:inset 0 0 0 1.5px #E9D79C}
+.dcv i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.dcv strong{display:block;font-size:22px;font-variant-numeric:tabular-nums;color:var(--fg)}
+.dcv small{display:block;font-size:11.5px;color:var(--mut)}
+.dcv u{text-decoration:none;font-size:12px;color:var(--mut)}
+.dcch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dcc{font:500 11.5px/1.3 var(--sys);border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.07);color:var(--fg);white-space:nowrap}
+.dcc.g{background:rgba(233,215,156,.16);color:#E9D79C}
+.dcn{margin:8px 0 0;font-size:11px;color:var(--mut)}
+.arow.gotd{box-shadow:inset 0 0 0 1.5px #E9D79C,0 8px 24px rgba(0,0,0,.3)}
+.gotdr{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-2px 0 6px;padding:5px 10px;background:linear-gradient(90deg,#E9D79C,#C9A94E);color:#0B1430;border-radius:8px}
+.gotdr b{font:800 11.5px/1.2 var(--sys);letter-spacing:.06em;text-transform:uppercase}
+.gotdr span{font:600 11.5px/1.2 var(--sys);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* v1225: tidy empty state when a filter hides every Arena game */
+.wl.ar>.aempty{display:grid;justify-items:center;gap:6px;padding:28px 16px 24px}
+.aempty b{font:700 17px/1.3 var(--sys);color:var(--fg)}
+.aempty span{font-size:13.5px;color:var(--mut)}
+.aempty .pill{margin-top:6px}
+.stcard.sta.sparse{justify-content:flex-start!important}
+.stcard.sta.sparse .stin{gap:4px!important;transform:none!important;margin-top:0!important;margin-bottom:auto!important}
