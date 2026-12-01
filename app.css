@@ -3185,3 +3185,17 @@ button.gdstrk{border:0;cursor:pointer;appearance:none;-webkit-appearance:none}
 .lfeat .lfob,.fpl .fpob{display:none!important}
 
 .gdch .gdci{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(233,215,156,.14);color:#E9D79C;font-size:0}.gdch .gdci svg{width:20px;height:20px}
+
+/* v1231 (preview): Navy & Gold — app chrome in our blue and gold; team colors stay on games, green/red only for win/loss */
+.gdt.g1,.gdt.g2,.gdt.g3,.gdt.g4{background:linear-gradient(140deg,#1D4FA0 0%,#14366E 55%,#0E2852 100%);border:1px solid rgba(212,177,90,.45);box-shadow:0 6px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(240,218,152,.18)}
+.gdt.g1{background:linear-gradient(140deg,#C9A64E 0%,#A7862F 100%);border-color:#F0DA98;color:#0B2340}
+.gdt.g1 b{color:#0B2340}.gdt.g1 small{color:#1A2F4F}
+.gdt.g1 em.gdi{background:rgba(11,35,64,.14);border-color:rgba(11,35,64,.3);color:#0B2340}
+.gdt.g2 b,.gdt.g3 b,.gdt.g4 b{color:#F0DA98}
+.gdt.g2 em.gdi,.gdt.g3 em.gdi,.gdt.g4 em.gdi{background:rgba(240,218,152,.12);border-color:rgba(240,218,152,.4);color:#F0DA98}
+.gdt.soon{background:linear-gradient(140deg,#16396F 0%,#0F2A55 100%)}
+.gdt .gdsoon{background:rgba(240,218,152,.16)!important;color:#F0DA98!important}
+.stcard.s3,.stcard.s4,.stcard.s1,.stcard.s2{background:radial-gradient(120% 50% at 85% 0%,#1D4FA0 0%,transparent 60%),linear-gradient(170deg,#0B2350,#07101F 75%)!important}
+.stcard.s4{background:radial-gradient(120% 50% at 85% 0%,rgba(212,177,90,.35) 0%,transparent 55%),radial-gradient(90% 40% at 0% 0%,#1D4FA0,transparent 60%),linear-gradient(170deg,#0B2350,#07101F 75%)!important}
+#tabs svg.ia stop:first-child{stop-color:#F7E9BD!important}#tabs svg.ia stop:last-child{stop-color:#C9A94E!important}
+#tabs button[aria-selected=false] svg.ia{opacity:.72}
