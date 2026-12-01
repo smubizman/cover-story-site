@@ -3161,3 +3161,10 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 #deck>.card.cfill{overflow-y:auto!important;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
 /* v1227 streak badge is a button */
 button.gdstrk{border:0;cursor:pointer;appearance:none;-webkit-appearance:none}
+/* v1229 Record: compact old-rules by-sport row and the one-to-watch line */
+.r4sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:6px 0 10px}
+.r4sp span{display:grid;gap:2px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05)}
+.r4sp i{font-style:normal;font-size:11px;color:var(--soft,#9FB3C8)}
+.r4sp b{font-size:16px;font-variant-numeric:tabular-nums}
+.r4sp small{font-size:11px;color:var(--soft,#9FB3C8)}
+.r4w{margin:4px 0 10px;font-size:14px}
