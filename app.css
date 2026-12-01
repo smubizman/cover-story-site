@@ -3218,3 +3218,4 @@ button.gdstrk{border:0;cursor:pointer;appearance:none;-webkit-appearance:none}
 #deck .wcity{color:color-mix(in srgb,var(--pc,#1D4FA0) 30%,#E9EEF6)!important;opacity:.62}
 /* v1233 A153: "Proving it" tag on picks from sports still being proven */
 .band .provtag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid rgba(233,215,156,.55);color:#F0DA98;background:rgba(233,215,156,.12);font-size:.82em;letter-spacing:.04em;vertical-align:1px}
+h4 .provtag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid rgba(233,215,156,.55);color:#F0DA98;background:rgba(233,215,156,.12);font-size:.72em;font-weight:600;letter-spacing:.04em;vertical-align:2px}
