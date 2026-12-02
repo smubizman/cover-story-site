@@ -3221,3 +3221,18 @@ button.gdstrk{border:0;cursor:pointer;appearance:none;-webkit-appearance:none}
 h4 .provtag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid rgba(233,215,156,.55);color:#F0DA98;background:rgba(233,215,156,.12);font-size:.72em;font-weight:600;letter-spacing:.04em;vertical-align:2px}
 /* v1236: long card text fades at the bottom edge (scroll for more) — an overlay on the deck, inside the card's gold border */
 @media(max-width:899px){#deck{position:relative}#deck::after{content:"";position:absolute;left:4px;right:4px;bottom:3px;height:44px;border-radius:0 0 20px 20px;background:linear-gradient(to bottom,rgba(8,17,32,0),rgba(8,17,32,.98) 70%,rgb(8,17,32));pointer-events:none;z-index:60}}
+
+/* v1238 social & fun: crowd line, leaderboard, feed, You page */
+.acrowd{margin:6px 2px 0;font-size:.82rem;color:var(--mu,#9fb0c8)}.acrowd b{color:#F0DA98}
+.socw{display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
+.soct{display:flex;gap:6px;flex-wrap:wrap}
+.lbh{margin:8px 0 2px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#E9D79C;font-weight:700}
+.lbr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(233,215,156,.14)}
+.lbr.me{border-color:rgba(233,215,156,.6);background:rgba(233,215,156,.08)}
+.lbn{width:24px;text-align:center;font-weight:800;color:#F0DA98}.lbp{flex:1;min-width:0;display:flex;flex-direction:column}.lbp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbp small{opacity:.75}
+.lbf.on{background:rgba(233,215,156,.18);color:#F0DA98}
+.fdr{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:2px}.fdr small{opacity:.7}.fdr i{font-style:normal;font-weight:700}.fdr .fw{color:#5fd38d}.fdr .fl{color:#ff7a7a}
+.socc{padding:14px;border-radius:16px;background:linear-gradient(140deg,#14366E,#0E2852);border:1px solid rgba(233,215,156,.3);display:flex;flex-direction:column;gap:4px}
+.socbig{font-size:1.25rem;color:#F0DA98}.socc span{opacity:.85;line-height:1.4}
+.socinv{padding:14px;border-radius:16px;border:1px solid rgba(233,215,156,.45);background:rgba(233,215,156,.07);display:flex;flex-direction:column;gap:6px;align-items:flex-start}.socinv span{opacity:.85}
+.socsch label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
