@@ -3526,3 +3526,61 @@ details.ffcard[open] summary{margin-bottom:6px}
 .pbmini{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;margin-top:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(140deg,#16396A,#0D2650);border:1px solid rgba(240,218,152,.3);color:var(--fg)}
 .pbmini span{font-weight:700;color:#F0DA98}.pbmini b{font-size:20px;font-variant-numeric:tabular-nums}.pbmini em{font-style:normal;font-size:13px}.pbmini small{grid-column:1/-1;color:#AFC1D9;font-size:12.5px}
 @media (max-width:420px){.pbtop{grid-template-columns:1fr}}
+
+/* ===== v1249 "Refined Midnight" (Scott, Wed Dec 2 7:06 PM: "go with all of your recommendations") =====
+   Darker near-black navy, gold as an accent (hairlines, numbers, active states) instead of big fills,
+   frosted cards, and one set of status colors: mint = good, coral = bad, electric blue = live. */
+:root{--bg:#030A16;--bg2:#071630;--navy:#0A1B33;--panel:#0E2443;--panel2:#08172E;--line:rgba(240,218,152,.13);--mut:#93A6C1;--soft:#C5D2E5;
+ --up:#5FE3B0;--dn:#FF8F87;--win:#2FB585;--loss:#E0605A;--live:#4DA3FF;--mint:#5FE3B0;--coral:#FF8F87;
+ --glass:linear-gradient(160deg,rgba(22,48,88,.62),rgba(7,18,38,.78));--hair:1px solid rgba(240,218,152,.2)}
+html{background:var(--bg)}
+body{background:radial-gradient(1200px 600px at 50% -200px,rgba(46,92,170,.28),transparent 70%),linear-gradient(var(--bg2),var(--bg) 560px) fixed}
+.app{border:1px solid rgba(240,218,152,.22);background:linear-gradient(180deg,#0A1D3A,#050F22 62%)}
+.stcard{border:1px solid rgba(240,218,152,.2);background:radial-gradient(900px 340px at 20% -80px,rgba(52,102,190,.32),transparent 70%),linear-gradient(170deg,#0A1E3C,#040C1C 72%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+/* frosted cards */
+.stc1,.pbtop>div,.pbmini,.atrw,.agh,.ffcard,.gdt.g2,.gdt.g3,.gdt.g4{background:var(--glass)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:var(--hair)!important;box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)!important}
+.stc1{background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 34%,transparent) 0%,rgba(10,26,52,.82) 62%,rgba(6,16,34,.9) 100%)!important}
+/* gold becomes an accent: the Buy List tile is dark with a gold edge and gold type */
+.gdt.g1{background:linear-gradient(140deg,rgba(201,166,78,.18),rgba(10,26,52,.9) 70%)!important;border:1px solid rgba(240,218,152,.55)!important;color:var(--fg)!important;box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(240,218,152,.25)!important}
+.gdt.g1 b{color:var(--goldl)!important}.gdt.g1 small{color:var(--soft)!important}
+.gdt.g1 em.gdi{background:rgba(240,218,152,.12)!important;border-color:rgba(240,218,152,.45)!important;color:var(--goldl)!important}
+/* tab bar: glass, gold only on the active item */
+.tabs{background:rgba(4,12,26,.72)!important;border:1px solid rgba(240,218,152,.14)!important}
+.tabs button[aria-selected=true]{color:var(--goldl);border-color:transparent;background:rgba(240,218,152,.09)}
+/* status colors */
+.stclv.ok,.ok,.up{color:var(--mint)}.stclv.no,.no,.dn{color:var(--coral)}
+.stc1 .stcbar i,.pcov .stcbar i{background:linear-gradient(90deg,#3FC79A,var(--mint))}
+.stc1 .stcp b,.pcov .stcp b{color:var(--mint)}
+.lvdot{background:var(--live);box-shadow:0 0 0 0 rgba(77,163,255,.6)}
+.stcw.stlive{color:#BFDCFF}
+.stc1 .stcbar.lv i{background:linear-gradient(90deg,#2F7DE0,var(--live))}
+@keyframes lvp2{0%{box-shadow:0 0 0 0 rgba(77,163,255,.55)}70%{box-shadow:0 0 0 8px rgba(77,163,255,0)}100%{box-shadow:0 0 0 0 rgba(77,163,255,0)}}
+@media (prefers-reduced-motion:no-preference){.lvdot{animation:lvp2 1.8s infinite!important}}
+.glb{background:rgba(8,20,42,.96);border-color:rgba(240,218,152,.4)}
+.ghelp{background:rgba(240,218,152,.06);border-color:rgba(240,218,152,.25)}
+.stc1 .stcneed{font-size:13.5px;font-weight:600;color:#EAF2FF;line-height:1.35}
+.stc1 .stcwhy{font-size:13px;color:#C5D2E5;line-height:1.4;max-width:60ch}
+/* v1249 your teams today */
+.mtt{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:var(--glass);border:var(--hair);text-align:left;width:100%;color:var(--fg)}
+.mtt>b{color:var(--goldl);font-size:14.5px}.mtt>small{color:var(--soft);font-size:13px}
+.mttr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mtg{display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);text-align:left;color:var(--fg);position:relative;min-width:0}
+.mtg span{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtg small{color:var(--mut);font-size:12px}
+.mtg .lvdot{position:absolute;top:10px;right:10px}
+/* returning visitors: a smaller Home header */
+@media (min-width:900px){html.seen body .hdr .wm{font-size:46px!important}html.seen #story .hdr{padding-left:128px!important}html.seen .hdr .crest{width:88px!important}}
+@media (max-width:899px){html.seen body .hdr .wm{font-size:clamp(24px,7.4vw,30px)!important}}
+.tour{display:flex;flex-direction:column;gap:10px;text-align:center;align-items:center;padding:6px 4px 2px}
+.tourem{font-size:44px;line-height:1}.tour h3{margin:0;font-size:21px;color:var(--goldl)}.tour p{margin:0;max-width:44ch;color:var(--soft);font-size:15px;line-height:1.5}
+.tourdots{display:flex;gap:6px}.tourdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}.tourdots i.on{background:var(--goldl);width:20px;border-radius:4px}
+.tour .btnrow{display:flex;gap:10px;justify-content:center;width:100%;margin-top:6px}
+.fpk.fpp{color:#BFDCFF;background:rgba(77,163,255,.14);border-radius:999px;padding:1px 7px;font-style:normal}
+.ffbig{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;margin:4px 0 10px;padding:14px 16px;border-radius:16px;background:var(--goldgrad);color:#0B2340;font-weight:800;font-size:17px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.ffbig small{font-weight:600;font-size:12.5px;color:#22385A}
+.ffadv{display:block;margin:6px auto 0;font-size:12.5px;color:var(--mut);text-decoration:underline dotted;text-underline-offset:3px;padding:6px}
+/* v1249 midnight story cards (beats the older per-chapter washes) */
+.stcard.s0,.stcard.s1,.stcard.s2,.stcard.s3,.stcard.s5{background:radial-gradient(110% 42% at 85% 0%,rgba(46,96,180,.42) 0%,transparent 62%),linear-gradient(172deg,#081A35,#030A17 70%)!important}
+.stcard.s4{background:radial-gradient(110% 42% at 85% 0%,rgba(212,177,90,.22) 0%,transparent 55%),radial-gradient(80% 36% at 0% 0%,rgba(46,96,180,.32),transparent 60%),linear-gradient(172deg,#081A35,#030A17 70%)!important}
+.stcard .wday,.stcard .lsec{background:#071630}
+html body .pbmini{display:grid!important;grid-template-columns:1fr auto!important;align-items:baseline;gap:2px 12px!important;flex-direction:unset}
+html body .pbmini>*{display:block;min-width:0}html body .pbmini>b{grid-column:2;grid-row:1/3;align-self:center;font-size:22px}html body .pbmini>em{grid-column:1}html body .pbmini>small{grid-column:1/-1}
