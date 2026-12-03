@@ -3717,6 +3717,62 @@ html body .lnt.play{border-color:rgba(240,218,152,.45)!important}
 #thb{position:fixed;z-index:45;top:calc(4px + env(safe-area-inset-top,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 44px);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(14,36,70,.9);border:1px solid rgba(230,200,119,.55);box-shadow:0 4px 14px rgba(2,8,20,.45);font-size:17px;line-height:1;cursor:pointer;padding:0}
 @media(min-width:900px){#thb{top:16px;right:78px;width:42px;height:42px;font-size:19px}}
 html.light #thb{background:rgba(255,255,255,.95);border-color:rgba(138,101,20,.45);box-shadow:0 4px 14px rgba(19,35,63,.15)}
+/*v1268 March Madness practice*/
+.mmwrap{display:flex;flex-direction:column;gap:14px}
+.mmhd b{font-family:var(--disp);font-size:22px;color:var(--gold2);letter-spacing:.02em}
+.mmhd p{margin:6px 0 0;color:var(--soft);font-size:14px;line-height:1.45}
+.mmtop{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surf)}
+.mmsum{display:flex;gap:10px;flex-wrap:wrap}
+.mmsum>div{flex:1 1 90px;min-width:0}
+.mmsum small{display:block;color:var(--mut);font-size:12px}
+.mmsum b{font-size:18px;color:var(--fg)}
+.mmfill,.mmpool,.mmtabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mmpool>span{color:var(--mut);font-size:13px;margin-right:2px}
+.mmb,.mmseg{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--fg);font-size:14px;font-weight:600;line-height:1.2}
+.mmb.pri{background:var(--gold);border-color:var(--gold);color:#0B2340}
+.mmseg.on{background:var(--goldl);border-color:var(--gold);color:#0B2340}
+.mmrev{align-self:flex-start}
+.mmrev.on{border-color:var(--gold);color:var(--gold2)}
+.mmtabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 44px);z-index:5;padding:6px 0;background:var(--bg)}
+.mmfine{margin:0;color:var(--mut);font-size:12.5px;line-height:1.4}
+.mmrg{display:flex;flex-direction:column;gap:16px}
+.mmcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mmrh{margin:4px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.mmg{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surf)}
+.mmt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 10px;cursor:pointer;color:var(--fg);font-size:15px}
+.mmt+.mmt{border-top:1px solid var(--line)}
+.mmt.on{background:rgba(212,177,90,.18);box-shadow:inset 3px 0 0 var(--gold)}
+.mmt.on .mmn{color:var(--gold2)}
+.mmt.no .mmn{text-decoration:line-through;opacity:.75}
+.mmtbd{cursor:default;color:var(--mut);font-size:13px;font-style:italic}
+.mmsh{width:22px;height:24px;flex:none;display:grid;place-items:center}
+.mmsh svg{width:22px;height:24px}
+.mmsd{color:var(--mut);font-size:11px;min-width:14px;text-align:right}
+.mmn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.mmpc{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.mmok{font-style:normal;color:var(--up);font-weight:700}
+.mmno{font-style:normal;color:var(--dn);font-weight:700}
+.mmnote{display:flex;flex-direction:column;gap:2px;padding:6px 10px 8px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.mmup{color:var(--rad);font-weight:600}
+.mmact{color:var(--soft)}
+.mmchamp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px;border-radius:14px;border:1px solid var(--gold);background:var(--surf);text-align:center}
+.mmchamp svg{width:44px;height:48px}
+.mmchamp b{font-family:var(--disp);font-size:22px;color:var(--gold2)}
+.mmchamp small{color:var(--mut);letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.mmodds{display:flex;flex-direction:column;gap:0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surf);margin-top:16px}
+.mmor{display:grid;grid-template-columns:1fr 62px 84px;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;color:var(--fg)}
+.mmor span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.mmoh{border-top:0;color:var(--mut);font-size:12px}
+.mmval{font-style:normal;font-size:11px;font-weight:700;color:#0B2340;background:var(--goldl);padding:1px 6px;border-radius:6px;margin-left:4px}
+.mmodds .mmfine{margin-top:8px}
+.mmhow{color:var(--soft);font-size:13.5px;line-height:1.45}
+.mmhow summary{cursor:pointer;color:var(--gold2);font-weight:600}
+@media(min-width:900px){.mmrg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}.mmrg .mmcol{justify-content:space-around;align-self:stretch}.mmff{grid-template-columns:repeat(2,minmax(0,1fr))}.mmtabs{top:0}}
+.mmtag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+@media(min-width:900px){.mmwrap{max-width:none}}
+.mmgs{display:flex;flex-direction:column;gap:10px}
+@media(min-width:900px){.mmrg:not(.mmff) .mmcol{display:flex;flex-direction:column;justify-content:flex-start}.mmrg:not(.mmff) .mmgs{flex:1;justify-content:space-around}}
+.mmsum b.mmpts{font-size:14px;line-height:1.3;display:block;margin-top:3px}
 /* ===== v1266 LIGHT MODE (Scott, Thu Dec 3 2026 8:39 AM). Generated by gen_light.py from the dark stylesheet; hand fixes at the end. ===== */
 html.light,html.light body{background:#F4F1EA!important;color:#13233F;color-scheme:light}
 html.light{--bg:#F4F1EA;--bg2:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--surf:rgba(19,35,63,0.064);--line:rgba(19,35,63,0.168);--fg:#13233F;--mut:#4E5F78;--soft:#13233F;--gold:#8A6514;--gold2:#8A6514;--goldl:#8A6514;--cream:#8A6514;--up:#1E7A46;--dn:#B23434;--radbg:linear-gradient(165deg,#3A2030,#FFFFFF);color-scheme:light}
@@ -5272,3 +5328,6 @@ html.light .stm.chips button span{color:#13233F!important}
 html.light .stm.chips button.on{background:#F0DA98!important;border-color:#D4B15A!important}
 html.light .stm.chips button.on span{color:#0B2340!important}
 html.light #thb,html.light #srchb{background:rgba(255,255,255,.95);color:#8A6514;border-color:rgba(138,101,20,.45);box-shadow:0 4px 14px rgba(19,35,63,.15)}
+html.light .mmb.pri,html.light .mmseg.on{background:#F0DA98!important;border-color:#D4B15A!important;color:#0B2340!important}
+html.light .mmval{background:#F0DA98;color:#0B2340}
+html.light .mmt.on{background:rgba(212,177,90,.22)}
