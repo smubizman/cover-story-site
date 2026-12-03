@@ -3633,7 +3633,6 @@ html body .lfeat .lfob-golf{width:40px;right:8px;bottom:-10px}
 html body .deck .card .rball{opacity:.42;width:84px;bottom:54px;right:-12px}
 html body .deck .card .rball-golf{width:38px;right:12px}
 html body .deck .card .rball{top:58px!important;bottom:auto!important;right:-14px!important;width:86px;opacity:.38;z-index:0}
-html body .deck .card>*:not(.rball){position:relative;z-index:1}
 html body .deck .card .rball-golf{width:38px;right:12px!important}
 html body #deck .card .rball,html body #deck .rl .rball,html body #deck .rpc .rball{display:block!important}
 html body .deck .card .rball{top:40px!important;right:6px!important;width:60px!important;opacity:.32!important}
@@ -3647,3 +3646,6 @@ html body .tgm .mtg::after{background:linear-gradient(var(--c1),var(--c2))}
 .hnews{margin-top:14px}
 /* the old chip row of game counts is replaced by the strip on Today */
 .hpicks .ston{display:none}
+/* v1255 (Scott 7:56 PM "picks tab is messed up and shaky"): the ball sits behind the card's content without repositioning the card's own layers */
+html body .deck .card{isolation:isolate}
+html body .deck .card .rball{z-index:-1!important}
