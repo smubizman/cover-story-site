@@ -1954,6 +1954,10 @@ recordStory=function(){var C;RCAP=true;try{_recordStory();C=RCAPD||[]}finally{RC
 function simpCards(){try{[].forEach.call(document.querySelectorAll("#deck .card:not([data-simp])"),function(c){c.setAttribute("data-simp","1");var fx=c.querySelector(".fx"),fb=c.querySelector(".foldbox"),fo=c.querySelector("button.fold");if(fo)[].forEach.call(fo.childNodes,function(n){if(n.nodeType===3&&/Why This Pick/i.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/Why This Pick/i,"Why We Like It")});if(fx&&fb){var add="";[].forEach.call(fx.children,function(d){var b=d.querySelector("b"),s=d.querySelector("small");if(b&&s)add+='<div class="kv"><span>'+esc(s.textContent)+"</span><b>"+esc(b.textContent)+"</b></div>"});if(add)fb.insertAdjacentHTML("afterbegin",add)}})}catch(e){}}
 try{new MutationObserver(function(){clearTimeout(window._simpT);window._simpT=setTimeout(simpCards,60)}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true})}catch(e){}
 
+/* v1262 (Scott, Thu 6:17 AM "Why are all these labeled as pushes?"): grading runs began writing win/loss as lowercase "w"/"l"; every wl reads in capitals */
+function wlFix(o,d){if(!o||typeof o!=="object"||d>5)return;if(Array.isArray(o)){for(var i=0;i<o.length;i++)wlFix(o[i],d+1);return}for(var k in o){var v=o[k];if(k==="wl"&&typeof v==="string"){if(/^[wlp]$/.test(v))o[k]=v.toUpperCase()}else if(v&&typeof v==="object")wlFix(v,d+1)}}
+var _J0=J;J=function(x){var r=_J0(x);try{wlFix(r,0)}catch(e){}return r};
+
 load();
 })();
 
