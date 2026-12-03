@@ -50,8 +50,17 @@ def main(out):
                     continue
                 bc = c.get("broadcasts") or []
                 tv = ", ".join(n for b in bc for n in (b.get("names") or []))[:30]
-                rows.append({"sp": sp, "id": e.get("id"), "start": e.get("date"), "away": team(cs["away"]),
-                             "home": team(cs["home"]), "tv": tv})
+                row = {"sp": sp, "id": e.get("id"), "start": e.get("date"), "away": team(cs["away"]),
+                       "home": team(cs["home"]), "tv": tv}
+                # market line from ESPN (DraftKings), so the app can show each team's chance to win
+                det = str(((c.get("odds") or [{}])[0] or {}).get("details") or "").strip()
+                parts = det.rsplit(" ", 1)
+                if len(parts) == 2 and parts[1].lstrip("+-").replace(".", "", 1).isdigit():
+                    ab, num = parts
+                    side = "a" if ab == row["away"]["abbr"] else "h" if ab == row["home"]["abbr"] else ""
+                    if side:
+                        row["line"] = {"side": side, "txt": num, "src": "DraftKings via ESPN"}
+                rows.append(row)
     seen, uniq = set(), []
     for r in rows:
         if r["id"] in seen:
