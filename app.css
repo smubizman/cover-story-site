@@ -3471,3 +3471,16 @@ details.ffcard[open] summary{margin-bottom:6px}
 .rmd{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 .rmb{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border-radius:14px;background:rgba(201,139,46,.18);border:1px solid rgba(246,200,138,.55);color:var(--fg)}
 .rmb span{font-size:20px}.rmb b{flex:1;font-size:13.5px}.rmb em{font-style:normal;color:#F6C88A;font-size:18px}
+
+/* v1246 pretend bankroll + 1-5 stars */
+.pbc{padding:12px 14px;border-radius:16px;background:linear-gradient(140deg,#123E2E,#0D2650);border:1px solid rgba(127,215,155,.4);margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.pbh b{font-size:15px;color:#BFF0CF}.pbh small{display:block;font-size:12px;color:#AFC1D9}
+.pbg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pbg>div{background:rgba(0,0,0,.2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}
+.pbg i{font-style:normal;font-size:11.5px;color:#AFC1D9;text-transform:uppercase;letter-spacing:.06em}.pbg strong{font:800 22px/1.15 var(--sys);color:#EEF2F8;font-variant-numeric:tabular-nums}.pbg small{font-size:11.5px;color:#C9D6E8}
+.pbk{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:#AFC1D9}
+.pbk span{margin-right:2px}.pbk button{border:1px solid rgba(127,215,155,.45);border-radius:999px;padding:6px 9px;font:600 12px var(--sys);color:#BFF0CF}
+.pbk button[aria-pressed="true"]{background:#7FD79B;color:#0B2340;border-color:#7FD79B}.pbk em{font-style:normal;margin-left:auto;color:#BFF0CF}
+.lbs{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12px;color:#AFC1D9}.lbs button{border:1px solid rgba(240,218,152,.4);border-radius:999px;padding:6px 10px;font:600 12px var(--sys);color:var(--soft)}
+.lbs button[aria-pressed="true"]{background:var(--goldgrad);color:#14213A}
+
+.lnw{display:flex;flex-direction:column;gap:8px;text-align:left}.lnl{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5;color:#DDE6F2}
