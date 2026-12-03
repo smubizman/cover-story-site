@@ -3607,3 +3607,23 @@ html body .mtg small{display:flex;align-items:center;gap:6px;padding-left:37px;c
 .mtlive{display:inline-flex;align-items:center;gap:5px;color:#BFDCFF;font-weight:700}
 .mtg .mtlive .lvdot{position:static;width:7px;height:7px}
 html body .mttr{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.mtg .mtlive .lvdot{border-radius:50%!important}
+/* v1252 closing-line card */
+.clvc{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--glass);border:var(--hair);text-align:left}
+.clvt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.clvt span{font-weight:700;color:var(--goldl);font-size:15px}.clvt b{font-size:24px;font-variant-numeric:tabular-nums}
+.clvbar{position:relative;height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:visible}.clvbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#3FC79A,var(--mint))}.clvbar u{position:absolute;top:-3px;width:2px;height:14px;background:rgba(255,255,255,.6)}
+.clvc p{margin:0;font-size:13px;line-height:1.45;color:var(--soft)}.clvc p b{color:var(--fg)}
+/* v1252 loading placeholders */
+.skel{display:flex;flex-direction:column;gap:12px;padding:18px 16px!important}
+.skel small{color:var(--mut);font-size:12.5px;text-align:center;margin-top:4px}
+.sk{border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.05) 20%,rgba(255,255,255,.11) 40%,rgba(255,255,255,.05) 60%) 0 0/300% 100%;animation:skm 1.4s linear infinite}
+.sk-h{height:34px;width:62%}.sk-s{height:14px;width:40%}.sk-card{height:170px;border-radius:18px}.skg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sk-t{height:78px;border-radius:16px}
+@media (min-width:900px){.skg{grid-template-columns:repeat(4,1fr)}}
+@keyframes skm{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+/* v1252 slim Home header after the first visit */
+html.seen .hdr{min-height:52px!important;padding-top:4px!important;padding-bottom:4px!important;padding-left:64px!important}
+html.seen .hdr .crest{width:44px!important;top:2px!important;left:12px!important}
+html.seen body .hdr .wm{font-size:26px!important}
+html.seen .hdr .tg{display:none!important}
+@media (min-width:900px){html.seen #story .hdr{padding-left:84px!important}html.seen .hdr .crest{width:56px!important;left:18px!important;top:0!important}html.seen body .hdr .wm{font-size:34px!important}}
