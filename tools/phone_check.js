@@ -24,5 +24,14 @@ for(const tb of tabs){await p.click('#tabs button[data-tab='+tb+']');await p.wai
     const yy=await p.evaluate(c=>{const e=[...document.querySelectorAll('*')].find(x=>String(x.className).slice(0,20)===c&&x.scrollWidth>x.clientWidth+20);if(!e)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return r.top+r.height/2},rl.c);if(yy==null)continue;
     const t0=await p.evaluate(()=>document.querySelector('main').className);await swipe(330,yy,60);await swipe(60,yy,330);const t1=await p.evaluate(()=>document.querySelector('main').className);
     if(t0!==t1)bad.push(where+': swiping row '+rl.c+' changed the page ('+t0+' -> '+t1+')')}}
+  /* images (balls, pucks, goalposts, logos): must be clearly visible and not covered (added Dec 3 after faded/covered balls slipped past) */
+  const ib=await p.evaluate(()=>{const out=[];const ims=[...document.querySelectorAll('img')].filter(im=>{const R=im.getBoundingClientRect();return R.width>=12&&R.height>=12&&im.offsetParent&&!im.closest('[aria-hidden="true"]')});
+   ims.forEach(im=>im.style.pointerEvents='auto');
+   for(const im of ims){let op=1,e=im;while(e&&e!==document.body){op*=+getComputedStyle(e).opacity;e=e.parentElement}if(op<.05)continue;
+    im.scrollIntoView({block:'center'});const R=im.getBoundingClientRect();let cov=0,by='';
+    for(const [fx,fy] of [[.5,.5],[.3,.3],[.7,.3],[.3,.7],[.7,.7]]){const L=document.elementsFromPoint(R.left+R.width*fx,R.top+R.height*fy);const i=L.indexOf(im);if(i>0&&!L[0].closest('#tabs,.stbar,#srchb,#thb,.mmtabs,.slimbar')){cov++;by=L[0].tagName+'.'+String(L[0].className).slice(0,20)}}
+    const nm=String(im.className)||'img';if(op<.6)out.push(nm+' is faded ('+op.toFixed(2)+')');if(cov>=2)out.push(nm+' is covered by '+by)}
+   ims.forEach(im=>im.style.pointerEvents='');return [...new Set(out)].slice(0,6)});
+  ib.forEach(x=>bad.push(where+': '+x));
   await p.evaluate(()=>scrollTo(0,0));}}
 console.log(DEV,'problems:',bad.length?'\n  '+bad.join('\n  '):'none','| errors:',errs.join('; ')||'none');await b.close()})();
