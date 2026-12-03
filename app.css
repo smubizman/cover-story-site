@@ -3637,3 +3637,13 @@ html body .deck .card>*:not(.rball){position:relative;z-index:1}
 html body .deck .card .rball-golf{width:38px;right:12px!important}
 html body #deck .card .rball,html body #deck .rl .rball,html body #deck .rpc .rball{display:block!important}
 html body .deck .card .rball{top:40px!important;right:6px!important;width:60px!important;opacity:.32!important}
+/* v1254 Home Today: your teams, today's games strip, news */
+.mtth{display:flex;justify-content:space-between;align-items:center;gap:10px}.mtth b{color:var(--goldl);font-size:14.5px}.mtth button{font-size:13px;font-weight:700;color:var(--goldl);padding:4px 2px}
+.tgr{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:4px;scrollbar-width:none}.tgr::-webkit-scrollbar{display:none}
+.tgr .mtg{flex:0 0 min(78%,260px);scroll-snap-align:start}
+.mtg .mtob{position:absolute;right:6px;top:6px;width:38px;opacity:.28;pointer-events:none;z-index:0}.mtg>*:not(.mtob){position:relative;z-index:1}
+html body .tgm .mtg{background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 40%,transparent) 0%,rgba(8,20,42,.9) 55%,color-mix(in srgb,var(--c2) 30%,rgba(8,20,42,.92)) 100%)}
+html body .tgm .mtg::after{background:linear-gradient(var(--c1),var(--c2))}
+.hnews{margin-top:14px}
+/* the old chip row of game counts is replaced by the strip on Today */
+.hpicks .ston{display:none}
