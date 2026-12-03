@@ -3649,3 +3649,5 @@ html body .tgm .mtg::after{background:linear-gradient(var(--c1),var(--c2))}
 /* v1255 (Scott 7:56 PM "picks tab is messed up and shaky"): the ball sits behind the card's content without repositioning the card's own layers */
 html body .deck .card{isolation:isolate}
 html body .deck .card .rball{z-index:-1!important}
+/* v1257 (Scott 8:21 PM): golf cards look like the other pick cards: same solid gold edge, full card face (the dashed outline made them look smaller) */
+html body #deck>.card.rad{border:2.5px solid #E9D79C!important;border-style:solid!important}
