@@ -3656,3 +3656,48 @@ html body #deck>.card.rad{border:2.5px solid #E9D79C!important;border-style:soli
 html body .ffw button.ffbig,html body .ffw button.ffbig *{color:#0B2340!important}html body .ffw button.ffbig small{color:#22385A!important;opacity:1!important}html body .wrpb{display:flex!important;width:100%!important;max-width:560px!important;box-sizing:border-box!important;text-align:left!important}html body .wrpb .wrpt b{font:700 19px/1.15 Newsreader,Georgia,serif!important;text-align:left!important}html body .wrpb .wrpt small{font-size:13px!important;line-height:1.3!important;text-align:left!important}
 /* v1259 model pick line on Home game cards */.mtg .mtm{display:block;position:relative;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;font-weight:600;color:#C9D6E8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.mtg .mtm.buy{color:#F0DA98}.mtg .mtm.ok{color:#6EE7B7}.mtg .mtm.no{color:#FF8A80}.mtg .mtm.me{color:#F0DA98}
 /* v1259: Recap tiles keep the record and its small line side by side without squeezing */.tile .lf .sub{white-space:nowrap}
+/* ===== v1260 simpler app: one page per section, chips instead of swiping ===== */
+html body .story.scm{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;scroll-snap-type:none!important;margin:0!important}
+html body .story.scm>.stcard{display:none!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;flex:none!important;width:auto!important}
+html body .story.scm>.stcard.on{display:flex!important}
+html:has(.story.scm),html:has(.story.scm) body{overscroll-behavior-y:auto!important}
+.stm.chips{display:flex!important;gap:8px!important;overflow-x:auto;scrollbar-width:none;margin:0 0 10px!important;padding:2px 0 4px;-webkit-overflow-scrolling:touch}
+.stm.chips::-webkit-scrollbar{display:none}
+.stm.chips button{flex:none!important;height:auto!important;min-height:40px;margin:0!important;padding:9px 16px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.05)!important;color:#C9D6E8!important;font:600 14px/1.1 Inter,var(--sys),sans-serif!important;cursor:pointer}
+.stm.chips button::before,.stm.chips button::after{display:none!important}
+.stm.chips button span{position:static!important;display:inline!important;transform:none!important;font:inherit!important;color:inherit!important;letter-spacing:0!important;text-transform:none!important;opacity:1!important}
+.stm.chips button.on{background:#F0DA98!important;border-color:#F0DA98!important;color:#0B2340!important}
+.stm.chips.one{display:none!important}
+.stbar:has(.stm.chips){position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:linear-gradient(#071530 75%,rgba(7,21,48,0));padding-top:6px!important}
+.stbar:has(.stm.chips.one){display:none!important}
+.stend{display:none!important}
+.tabpicks .gdhub{display:none!important}
+.ghelp{display:none!important}
+/* Today: latest results line and the single Play tile */
+.lnt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);cursor:pointer;min-height:56px}
+.lnt.play{border-color:rgba(240,218,152,.35);background:linear-gradient(120deg,rgba(240,218,152,.12),rgba(255,255,255,.03))}
+.lnti{font-size:24px;flex:none}.lntt{flex:1;min-width:0}.lntt b{display:block;font:700 16px/1.2 Inter,var(--sys),sans-serif;color:#F3E3B0}.lntt small{display:block;margin-top:3px;font-size:13px;color:#9FB0C8}.lnt em{font-style:normal;font-size:22px;color:#E6C877}
+/* Play home: three big game cards */
+.pgw{display:grid;gap:12px}
+@media(min-width:900px){.pgw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pgc{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;border:1px solid rgba(240,218,152,.28);background:radial-gradient(120% 140% at 0% 0%,rgba(29,79,160,.55),transparent 60%),#0B1C36;cursor:pointer;min-height:84px}
+.pgc.hot{border-color:#F0DA98}
+.pgi{font-size:34px;flex:none}.pgt{flex:1;min-width:0}.pgt b{display:block;font:700 20px/1.15 Newsreader,Georgia,serif;color:#F3E3B0}.pgt small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:#C9D6E8}.pgc em{font-style:normal;font-size:24px;color:#E6C877}
+.pkh{margin:18px 0 6px;font:700 18px/1.2 Newsreader,Georgia,serif;color:#F3E3B0}
+.pksub .agseg,.pkst .agseg{display:none}
+/* Results: More folds */
+.mored{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.03);overflow:hidden}
+.mored summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;min-height:56px;box-sizing:border-box;cursor:pointer;font:700 17px/1.2 Inter,var(--sys),sans-serif;color:#F3E3B0}
+.mored summary::-webkit-details-marker{display:none}
+.mored summary em{font-style:normal;color:#E6C877;transition:transform .2s}.mored[open] summary em{transform:rotate(180deg)}
+.moreb{padding:0 12px 14px}
+/* pick cards: calmer front */
+#deck .card .fx{display:none!important}
+#deck .card .bts .bt:not(.on){display:none!important}
+#deck .card .bts{grid-template-columns:1fr!important}
+/* calmer pass: bigger tap targets */
+.agseg button,.lgseg button,.segb button{min-height:40px}
+html body .stm.lbl.chips button span,html body .stm.chips button span{color:#C9D6E8!important;font:600 14px/1.1 Inter,var(--sys),sans-serif!important}
+html body .stm.lbl.chips button.on span,html body .stm.chips button.on span{color:#0B2340!important}
+html body .stm.chips{flex-wrap:nowrap!important}
+html body .hpicks .seg button>.cbd{position:static!important;display:none!important}
