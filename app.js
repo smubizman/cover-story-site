@@ -1970,6 +1970,11 @@ try{thApply();if(window.matchMedia)matchMedia("(prefers-color-scheme: light)").a
 document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest('[data-act="theme"]');if(!el)return;e.preventDefault();e.stopPropagation();try{localStorage.setItem("cs-theme",el.getAttribute("data-k"))}catch(x){}thApply();[].forEach.call(document.querySelectorAll('[data-act="theme"]'),function(b){var on=b.getAttribute("data-k")===thPref();b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))})},true);
 var _helpSheet0=helpSheet;helpSheet=function(){_helpSheet0();try{var i=document.querySelector(".sheet .in");if(i)i.insertAdjacentHTML("afterbegin",thHTML())}catch(e){}};
 
+/*v1267 theme button*/
+function thBtnSync(){var b=document.getElementById("thb");if(!b)return;var lt=document.documentElement.classList.contains("light");b.textContent=lt?"\u{1F319}":"☀️";b.setAttribute("aria-label",lt?"Switch to dark mode":"Switch to light mode")}
+function thBtn(){if(document.getElementById("thb"))return;var b=document.createElement("button");b.id="thb";b.type="button";b.addEventListener("click",function(e){e.stopPropagation();var lt=document.documentElement.classList.contains("light");try{localStorage.setItem("cs-theme",lt?"dark":"light")}catch(x){}thApply()});document.body.appendChild(b);thBtnSync()}
+(function(){var o=srchBtn;srchBtn=function(){o.apply(this,arguments);thBtn()};var a=thApply;thApply=function(){a.apply(this,arguments);thBtnSync()}})();
+
 load();
 })();
 
