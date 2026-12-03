@@ -2027,6 +2027,10 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  mmSave();var box=document.getElementById("mmbox");if(box){var y=window.scrollY;box.innerHTML=mmInner();if(a!=="view")window.scrollTo(0,y);else{var tb=box.querySelector(".mmtabs");if(tb&&tb.getBoundingClientRect().top<0)tb.scrollIntoView({block:"start"})}}},true);
 (function(){var _s=storyHTML;storyHTML=function(ch,C){if(ch==="Play"&&!RCAP&&C&&C.length&&C[0][0]==="Home"&&!C.some(function(c){return c[0]==="Bracket"})){var i=C.length;C.push(["Bracket",mmHTML()+footer(),"s3 sta","bracket mm","March Madness"]);C[0]=C[0].slice();C[0][1]=C[0][1].replace('<div class="pgw">','<div class="pgw">'+bigGame("🏀","March Madness",esc(mmTile()),i))}return _s(ch,C)}})();
 
+/*v1271 sport balls: put the ball in place of the colored dot on Scores and Pick'em rows so nothing covers it*/
+function ballDots(){document.querySelectorAll(".lfeat,.arow").forEach(function(r){if(r.getAttribute("data-bd"))return;var im=r.querySelector(":scope>img.lfob,:scope>img.aob"),d=r.querySelector("i.spd"),h=r.querySelector(".lhl,.mid small");if(!im||!(d||h))return;r.setAttribute("data-bd","1");var n=document.createElement("img");n.className="spball"+(/golf/.test(im.className)?" spg":"")+(/cfbg/.test(im.className)?" spgp":"");n.src=im.src;n.alt="";if(d)d.parentNode.replaceChild(n,d);else h.insertBefore(n,h.firstChild);im.classList.add("mvd")})}
+try{new MutationObserver(function(){ballDots()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+
 load();
 })();
 
