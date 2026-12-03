@@ -3595,3 +3595,15 @@ html body .pbmini>*{display:block;min-width:0}html body .pbmini>b{grid-column:2;
 html body .gdt em.gdi{top:10px!important;bottom:auto!important;right:10px!important;width:32px!important;height:32px!important}
 html body .gdt b{padding-right:40px}
 html body .gdt small{padding-right:0!important}
+/* v1251 Your Teams Today: team colors and shields like the rest of the app */
+html body .mtg{gap:6px;padding:11px 12px 10px;border-radius:14px;overflow:hidden;isolation:isolate;border:1px solid rgba(240,218,152,.18);background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 55%,transparent) 0%,color-mix(in srgb,var(--c1) 18%,rgba(8,20,42,.9)) 55%,rgba(8,20,42,.92) 100%)}
+html body .mtg::after{content:"";position:absolute;inset:0 0 0 auto;width:5px;background:var(--c1);opacity:.9}
+.mtl{display:flex;align-items:center;gap:9px;min-width:0}
+.mtl svg{width:28px;height:auto;flex:none}
+.mtl em{flex:1;min-width:0;font-style:normal;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#EAF1FB}
+.mtl i{font-style:normal;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;color:#C5D2E5}
+.mtl.lead i,.mtl.lead em{color:#fff}
+html body .mtg small{display:flex;align-items:center;gap:6px;padding-left:37px;color:#C5D2E5;font-size:12.5px}
+.mtlive{display:inline-flex;align-items:center;gap:5px;color:#BFDCFF;font-weight:700}
+.mtg .mtlive .lvdot{position:static;width:7px;height:7px}
+html body .mttr{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
