@@ -1950,7 +1950,7 @@ recordStory=function(){var C;RCAP=true;try{_recordStory();C=RCAPD||[]}finally{RC
  var doing='<div class="recduo">'+lvlRecCard()+"</div>"+board()+get("Our Results")+(by["Pretend Bankroll"]?'<h3 class="pkh">💵 Pretend Bankroll</h3>'+get("Pretend Bankroll"):"");
  var every=calCard()+get("All Picks");
  var more="";[["What We Learned","🧠 What We Learned This Week"],["Your Month","🗓️ Your Month"],["Badges","🏅 Badges"],["My Real Bets","🔒 My Real Bets"],["For the Curious","🔬 For the Curious"]].forEach(function(m){if(!by[m[0]])return;more+='<details class="mored"><summary><span>'+esc(m[1])+'</span><em aria-hidden="true">⌄</em></summary><div class="moreb">'+get(m[0])+"</div></details>"});
- var R=[["How We're Doing",doing+footer(),"s4","main pretend clv","How We're Doing"],["Every Pick",every+footer(),"s2","all cal","Every Pick"]];if(more)R.push(["More",more+footer(),"s5","more learned wrap tro bank health how trackers","More"]);
+ more+='<details class="mored"><summary><span>⚙️ Settings</span><em aria-hidden="true">⌄</em></summary><div class="moreb">'+thHTML()+"</div></details>";var R=[["How We're Doing",doing+footer(),"s4","main pretend clv","How We're Doing"],["Every Pick",every+footer(),"s2","all cal","Every Pick"]];if(more)R.push(["More",more+footer(),"s5","more learned wrap tro bank health how trackers","More"]);
  if(STWANT){var w=STWANT;R.forEach(function(r,i){if((" "+r[3]+" ").indexOf(" "+w+" ")>=0)STI=i})}
  return storyHTML("Results",R)};
 /* pick cards: the front keeps the pick, what has to happen, stars and time; details sit under "Why We Like It" */
@@ -1960,6 +1960,15 @@ try{new MutationObserver(function(){clearTimeout(window._simpT);window._simpT=se
 /* v1262 (Scott, Thu 6:17 AM "Why are all these labeled as pushes?"): grading runs began writing win/loss as lowercase "w"/"l"; every wl reads in capitals */
 function wlFix(o,d){if(!o||typeof o!=="object"||d>5)return;if(Array.isArray(o)){for(var i=0;i<o.length;i++)wlFix(o[i],d+1);return}for(var k in o){var v=o[k];if(k==="wl"&&typeof v==="string"){if(/^[wlp]$/.test(v))o[k]=v.toUpperCase()}else if(v&&typeof v==="object")wlFix(v,d+1)}}
 var _J0=J;J=function(x){var r=_J0(x);try{wlFix(r,0)}catch(e){}return r};
+
+
+/* v1266 LIGHT MODE (Scott, Thu Dec 3 8:39 AM): Appearance = Dark (default) / Light / Match my phone; saved per device */
+function thPref(){try{return localStorage.getItem("cs-theme")||"dark"}catch(e){return"dark"}}
+function thApply(){var p=thPref(),lt=p==="light"||(p==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.classList.toggle("light",!!lt);try{var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",lt?"#F4F1EA":"#050E1F")}catch(e){}}
+function thHTML(){var p=thPref(),b=function(k,t){return'<button type="button" data-act="theme" data-k="'+k+'" class="'+(p===k?"on":"")+'" aria-pressed="'+(p===k)+'">'+t+"</button>"};return'<div class="thset"><b>Appearance</b><div class="thseg">'+b("dark","🌙 Dark")+b("light","☀️ Light")+b("auto","📱 Match My Phone")+"</div></div>"}
+try{thApply();if(window.matchMedia)matchMedia("(prefers-color-scheme: light)").addEventListener("change",thApply)}catch(e){}
+document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest('[data-act="theme"]');if(!el)return;e.preventDefault();e.stopPropagation();try{localStorage.setItem("cs-theme",el.getAttribute("data-k"))}catch(x){}thApply();[].forEach.call(document.querySelectorAll('[data-act="theme"]'),function(b){var on=b.getAttribute("data-k")===thPref();b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))})},true);
+var _helpSheet0=helpSheet;helpSheet=function(){_helpSheet0();try{var i=document.querySelector(".sheet .in");if(i)i.insertAdjacentHTML("afterbegin",thHTML())}catch(e){}};
 
 load();
 })();
