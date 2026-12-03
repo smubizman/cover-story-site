@@ -3627,3 +3627,13 @@ html.seen .hdr .crest{width:44px!important;top:2px!important;left:12px!important
 html.seen body .hdr .wm{font-size:26px!important}
 html.seen .hdr .tg{display:none!important}
 @media (min-width:900px){html.seen #story .hdr{padding-left:84px!important}html.seen .hdr .crest{width:56px!important;left:18px!important;top:0!important}html.seen body .hdr .wm{font-size:34px!important}}
+/* v1253 (Scott, Wed 7:43 PM: "Where did the balls go… They should be on all of our scoreboards and picks"): sport ball/puck art is back on every Scores game card and every pick card, faded into the corner so it never covers a name */
+html body .lfeat .lfob{display:block!important;width:74px;right:-10px;bottom:-14px;opacity:.5}
+html body .lfeat .lfob-golf{width:40px;right:8px;bottom:-10px}
+html body .deck .card .rball{opacity:.42;width:84px;bottom:54px;right:-12px}
+html body .deck .card .rball-golf{width:38px;right:12px}
+html body .deck .card .rball{top:58px!important;bottom:auto!important;right:-14px!important;width:86px;opacity:.38;z-index:0}
+html body .deck .card>*:not(.rball){position:relative;z-index:1}
+html body .deck .card .rball-golf{width:38px;right:12px!important}
+html body #deck .card .rball,html body #deck .rl .rball,html body #deck .rpc .rball{display:block!important}
+html body .deck .card .rball{top:40px!important;right:6px!important;width:60px!important;opacity:.32!important}
