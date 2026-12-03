@@ -2042,6 +2042,12 @@ function mmBracket(rg,pk){var h='<div class="mmbw"><div class="mmbx">';for(var r
 (function(){var _i=mmInner;mmInner=function(){var h=_i();return h.replace('<div class="mmtabs">','<div class="mmlay"><button type="button" class="mmseg'+(MMS.lay!=="list"?" on":"")+'" data-mm="lay" data-v="br">Bracket</button><button type="button" class="mmseg'+(MMS.lay==="list"?" on":"")+'" data-mm="lay" data-v="list">List with notes</button></div><div class="mmtabs">')}})();
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-mm="lay"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();MMS.lay=b.getAttribute("data-v")==="list"?"list":"br";mmSave();var box=document.getElementById("mmbox");if(box){var y=scrollY;box.innerHTML=mmInner();scrollTo(0,y)}},true);
 
+/*v1274 Your teams' games come from the 6:20 AM schedule pull (dash/myGames), not only from the picks runs' slates*/
+(function(){var _g=games;games=function(){var out=_g.apply(this,arguments);try{var M=J(D.myGames),L=(M&&M.g)||[];if(!L.length||!FAV.length)return out;var have={},dk=function(t){return String(Math.round(Date.parse(t)/36e5/12))};out.forEach(function(g){have[g.sp+":"+g.a+"@"+g.h+":"+dk(g.start)]=1});var now=Date.now();
+ L.forEach(function(r){if(!r||!r.away||!r.home||!r.start)return;var a=r.away.abbr,h=r.home.abbr,k=r.sp+":"+a+"@"+h+":"+dk(r.start);if(have[k]||Date.parse(r.start)<now-5*36e5)return;if(!(favOf(r.sp,a,r.away.short)||favOf(r.sp,h,r.home.short)||favOf(r.sp,a,r.away.name)||favOf(r.sp,h,r.home.name)))return;
+  var o={sp:r.sp,start:r.start,a:a,h:h,ac:r.away,hc:r.home,ar:r.away.rank||"",hr:r.home.rank||"",an:r.away.short||a,hn:r.home.short||h,ats:"",tv:r.tv||"",res:{},tier:"",row:r};try{o.live=espnLive(r.sp,a,h,r)}catch(e){}out.push(o);have[k]=1});
+ out.sort(function(x,y){return Date.parse(x.start)-Date.parse(y.start)})}catch(e){}return out}})();
+
 load();
 })();
 
