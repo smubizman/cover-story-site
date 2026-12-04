@@ -28,6 +28,7 @@ def team(c):
     t = c.get("team", {})
     return {"abbr": t.get("abbreviation", ""), "name": t.get("displayName", ""), "short": t.get("shortDisplayName", ""),
             "team": "#" + (t.get("color") or "133A66"), "ink": "#FFFFFF",
+            "rec": next((r.get("summary") for r in (c.get("records") or []) if r.get("type") in ("total", None) or r.get("name") == "overall"), ""),
             "rank": str((c.get("curatedRank") or {}).get("current") or "") if (c.get("curatedRank") or {}).get("current", 99) <= 25 else ""}
 
 def main(out):

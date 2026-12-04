@@ -30,6 +30,18 @@ for i,c in enumerate(bs.get('live',[]) or []):
         if c.get('state')=='pre' and st<datetime.now(timezone.utc)-timedelta(hours=6) and not c.get('void'):P.append(f"Buy List card {i} ({c.get('away',{}).get('abbr')} @ {c.get('home',{}).get('abbr')}) still 'not started' 6+ hours after its start")
         if c.get('state')!='post' and st<datetime.now(timezone.utc)-timedelta(hours=14) and not c.get('void'):P.append(f"Buy List card {i} ({c.get('away',{}).get('abbr')} @ {c.get('home',{}).get('abbr')}) not graded 14+ hours after its start")
     except Exception:pass
+# A169 (Dec 3): only the college football opener formula and the college hoops formula put picks on the Buy List
+for i,c in enumerate(bs.get('live',[]) or []):
+    try:st=int(str(c.get('stars') or 0))
+    except Exception:st=0
+    if st>=3 and not c.get('void') and not re.match(r'(cfb-open|cbb)',str(c.get('route') or '')):P.append(f"Buy List card {i} ({c.get('pick','')[:40]}) has {st} stars but its route {c.get('route')!r} is not the CFB formula or cbb-v2 (rule A169)")
+# morning schedule for your teams (Dec 3): must be fresh and hold today's games
+mg=J(dash.get('myGames'))
+try:
+    at=datetime.fromisoformat(str(mg.get('at')).replace('Z','+00:00'))
+    if at<datetime.now(timezone.utc)-timedelta(hours=30):P.append(f"your teams' schedule (dash/myGames) is {int((datetime.now(timezone.utc)-at).total_seconds()//3600)} hours old; the 6:20 AM step may have failed")
+    if not mg.get('g'):P.append("your teams' schedule (dash/myGames) has no games")
+except Exception:P.append("your teams' schedule (dash/myGames) is missing")
 b=d.get('built')
 try:
     bt=datetime.fromisoformat(str(b).replace('Z','+00:00'))

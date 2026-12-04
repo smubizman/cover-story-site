@@ -3,7 +3,13 @@
 const {chromium,devices}=require('playwright');const fs=require('fs');const path=require('path');const R=process.argv[2]||'.';
 const DEV=process.argv[3]||'iPhone 13';
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext(DEV==='desk'?{viewport:{width:1366,height:900}}:{...devices[DEV]});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.addInitScript(()=>{try{localStorage.setItem('cs-tour-v1','1')}catch(e){}});
+const THEME=process.argv[4]||'dark';
+/* favorites = two teams that play today per the morning schedule (dash/myGames), so we can confirm they show on Today (added Dec 4 after the Stars game was missing) */
+let FAVT=[];try{const D=JSON.parse(fs.readFileSync(path.join(R,'data.json'),'utf8'));const g=((D.dash||{}).myGames||{}).g||[];const td=new Date().toLocaleDateString('en-US',{timeZone:'America/Chicago'});
+ const UF=(((D.ui||{}).favs||{}).teams)||[];/* the owner's saved teams (the site uses these, not the test's) */
+ for(const f of UF){const x=g.find(r=>r.sp===f.sp&&(r.home.abbr===f.abbr||r.away.abbr===f.abbr)&&new Date(r.start).toLocaleDateString('en-US',{timeZone:'America/Chicago'})===td&&Date.parse(r.start)>Date.now()+30*60e3);if(x&&FAVT.length<4)FAVT.push({sp:f.sp,abbr:f.abbr,full:f.full,short:f.name||f.abbr,keep:1})}
+ if(!UF.length)for(const sp of ['nba','nhl','nfl','cbb']){const x=g.find(r=>r.sp===sp&&new Date(r.start).toLocaleDateString('en-US',{timeZone:'America/Chicago'})===td&&Date.parse(r.start)>Date.now()+30*60e3);if(x&&FAVT.length<2)FAVT.push({sp,abbr:x.home.abbr,full:x.home.name,short:x.home.short||x.home.abbr})}}catch(e){}
+await p.addInitScript(([f,t])=>{try{localStorage.setItem('cs-tour-v1','1');localStorage.setItem('cs-theme',t);if(f.length&&!f[0].keep)localStorage.setItem('cs-fav-v1',JSON.stringify(f.map(x=>({sp:x.sp,abbr:x.abbr,full:x.full}))))}catch(e){}},[FAVT,THEME]);
 await p.route('https://site.test/**',r=>{let u=new URL(r.request().url()).pathname;if(u==='/')u='/index.html';const f=path.join(R,u);if(!fs.existsSync(f))return r.fulfill({status:404,body:''});const ct=u.endsWith('.js')?'application/javascript':u.endsWith('.css')?'text/css':u.endsWith('.json')?'application/json':'text/html; charset=utf-8';r.fulfill({contentType:ct,body:fs.readFileSync(f)})});
 await p.route(/espn\.com/,r=>r.fulfill({status:503,body:''}));
 await p.goto('https://site.test/');await p.waitForTimeout(4000);
@@ -33,5 +39,11 @@ for(const tb of tabs){await p.click('#tabs button[data-tab='+tb+']');await p.wai
     const nm=String(im.className)||'img';if(op<.6)out.push(nm+' is faded ('+op.toFixed(2)+')');if(cov>=2)out.push(nm+' is covered by '+by)}
    ims.forEach(im=>im.style.pointerEvents='');return [...new Set(out)].slice(0,6)});
   ib.forEach(x=>bad.push(where+': '+x));
+  /* broken words on screen, and games with no win chance (added Dec 4) */
+  const tx=await p.evaluate(()=>{const o=[];const t=document.querySelector('main')?document.querySelector('main').innerText:document.body.innerText;const m=t.match(/.{0,30}\b(undefined|NaN|null%|\[object Object\])\b.{0,20}/);if(m)o.push('broken text: "'+m[0].replace(/\n/g,' ')+'"');
+   const up=[...document.querySelectorAll('.lfeat,.mtg')].filter(e=>e.offsetParent&&!/Final|Live|Postponed|Canceled|Half|OT\b|Q[1-4]|P[1-3]|\d(st|nd|rd|th)\b/.test(e.innerText));const no=up.filter(e=>!/%/.test(e.innerText));
+   if(up.length>=4&&no.length/up.length>0.2)o.push(no.length+' of '+up.length+' upcoming games show no win chance (e.g. '+no.slice(0,3).map(e=>e.innerText.split('\n').filter(Boolean).slice(0,3).join(' ')).join(' / ')+')');return o});
+  tx.forEach(x=>bad.push(where+': '+x));
+  if(tb==='today'&&i===0&&FAVT.length){const mt=await p.evaluate(()=>{const e=[...document.querySelectorAll('.mtt')].find(x=>/Your Teams Today/.test(x.innerText));return e?e.innerText:''});for(const f of FAVT)if(!mt.includes(f.short)&&!mt.includes(f.abbr))bad.push(where+': Your Teams Today is missing '+f.full+' (they play today)')}
   await p.evaluate(()=>scrollTo(0,0));}}
-console.log(DEV,'problems:',bad.length?'\n  '+bad.join('\n  '):'none','| errors:',errs.join('; ')||'none');await b.close()})();
+console.log(DEV+(THEME!=='dark'?' '+THEME:''),'problems:',bad.length?'\n  '+bad.join('\n  '):'none','| errors:',errs.join('; ')||'none');await b.close()})();
