@@ -2066,7 +2066,8 @@ function homeSum(){try{var now=Date.now(),td=fmt(new Date(now).toISOString(),{mo
  if(Y.length){var y=Y.sort(function(a,b){return Date.parse(a.start)-Date.parse(b.start)})[0];yl="Your bet: "+(y.pos||"")+" · "+(day(y.start)===td?(Date.parse(y.start)<now?"live now":tm(y.start)):"tomorrow "+tm(y.start))+(Y.length>1?" · +"+(Y.length-1)+" more":"")}
  var C=[];try{C=deckCards().filter(function(c){return c.k==="buy"&&c.bucket==="res"&&c.p&&c.p.game&&c.p.game.wl&&!isVoidP(c.p)})}catch(e){}var w=0,l=0,p=0;C.forEach(function(c){var x=String(c.p.game.wl).toUpperCase();if(x==="W")w++;else if(x==="L")l++;else p++});
  var pb=null;try{pb=pbLedger()}catch(e){}var rl=C.length?"Latest results: "+w+"–"+l+(p?"–"+p:""):"No new results",rs=pb?"Pretend bankroll $"+Math.round(pb.bal).toLocaleString("en-US"):"";
- return'<div class="hsum"><button type="button" class="hsr" data-act="tab" data-tab="picks"><span class="hsi" aria-hidden="true">🎟️</span><span class="hst"><span class="hsx">'+esc(bl)+"</span>"+(yl?"<small>"+esc(yl)+"</small>":"")+'</span><em aria-hidden="true">›</em></button><button type="button" class="hsr" data-act="tab" data-tab="record"><span class="hsi" aria-hidden="true">📈</span><span class="hst"><span class="hsx">'+esc(rl)+"</span>"+(rs?"<small>"+esc(rs)+"</small>":"")+'</span><em aria-hidden="true">›</em></button></div>'}catch(e){return""}}
+ var card=function(tab,ti,l1,l2){var ic=tabIc(tab);return'<button type="button" class="lnt gr hsc" data-act="tab" data-tab="'+tab+'"><span class="lnti'+(ic?" lntg":"")+'" aria-hidden="true">'+(ic||"›")+'</span><span class="lntt"><b>'+esc(ti)+"</b><small>"+esc(l1)+"</small>"+(l2?'<small class="grw">'+esc(l2)+"</small>":"")+'</span><em aria-hidden="true">›</em></button>'};/* v1291 (Scott, Fri 4:02 PM): Today's summary rows match the Game Room card and wear their tab's icon */
+ return'<div class="hsum">'+card("picks","Picks",bl,yl)+card("record","Results",rl,rs)+"</div>"}catch(e){return""}}
 (function(){var _h=homeStory;homeStory=function(){TODAYN=3;var _ln=lastNight,_mt=myTeamsToday;lastNight=function(){return""};myTeamsToday=function(){return _mt.apply(this,arguments)+homeSum()};try{return _h.apply(this,arguments).replace('<div class="hnews">','<div class="hnews hn3">')}finally{TODAYN=0;lastNight=_ln;myTeamsToday=_mt}}})();
 
 /* v1284 (Scott, Fri 1:44 PM): his bet showed twice on Picks (Your Bets card + a My Bet card in the deck). Today's My Bet cards leave the deck; the Your Bets card keeps the cover bar and now carries any late news. */
@@ -2085,6 +2086,10 @@ playTile=function(){if(PUB)return"";var wk="";try{var w=gdWeek();if(w&&w.n)wk="T
 /* v1289 (Scott, Fri 3:20 PM; idea approved Nov 19): big games get a gold label naming the event and a thin gold edge; title games get the stronger look. Labels come from ESPN's notes via the 6:20 AM schedule (dash/myGames). */
 (function(){var busy=0;function mark(){busy=0;try{document.querySelectorAll('[data-act="game"][data-k]:not([data-evd])').forEach(function(el){el.setAttribute("data-evd","1");var g=GC[+el.getAttribute("data-k")],e=g&&g.ev;if(!e||!e.t)return;el.classList.add("evg");if(+e.b===2)el.classList.add("evg2");var s=document.createElement("span");s.className="evl";s.textContent=(+e.b===2?"🏆 ":"")+e.t;el.insertBefore(s,el.firstChild)})}catch(e){}}
 try{new MutationObserver(function(){if(!busy){busy=1;requestAnimationFrame(mark)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}setTimeout(mark,0)})();
+
+/* v1291: a tab's own bottom-bar icon, for cards that open that tab */
+function tabIc(tab){try{var n=document.querySelector('nav [data-tab="'+tab+'"] svg,nav [data-tab="'+tab+'"] img');return n?n.outerHTML:""}catch(e){return""}}
+(function(){var _h=homeStory;homeStory=function(){var h=_h.apply(this,arguments);try{var ic=tabIc("wire");h=h.replace("<b>🏟️ Today’s Games</b>",'<b class="tgh">'+(ic?'<span class="tgi" aria-hidden="true">'+ic+"</span>":"")+"Today’s Games</b>")}catch(e){}return h}})();
 
 load();
 })();
