@@ -2091,6 +2091,10 @@ try{new MutationObserver(function(){if(!busy){busy=1;requestAnimationFrame(mark)
 function tabIc(tab){try{var n=document.querySelector('nav [data-tab="'+tab+'"] svg,nav [data-tab="'+tab+'"] img');return n?n.outerHTML:""}catch(e){return""}}
 (function(){var _h=homeStory;homeStory=function(){var h=_h.apply(this,arguments);try{var ic=tabIc("wire");h=h.replace("<b>🏟️ Today’s Games</b>",'<b class="tgh">'+(ic?'<span class="tgi" aria-hidden="true">'+ic+"</span>":"")+"Today’s Games</b>")}catch(e){}return h}})();
 
+/* v1293 (Scott, Fri 4:30 PM): one TV channel per game so the line never wraps ("ESPN+, Prime Video (Local)" -> "ESPN+"); the full list stays in g.tvf */
+function tvShort(t){var p=String(t||"").split(/\s*[,\/]\s*/).map(function(x){return x.replace(/\s*\([^)]*\)/g,"").trim()}).filter(Boolean);if(!p.length)return"";var nat=p.filter(function(x){return/^(ABC|CBS|NBC|FOX|Fox|ESPN2?|TNT|TBS|truTV|Prime Video|Netflix|Peacock|FS1|NFL Network|NBA TV|ESPNU|CBSSN|BTN|SECN|ACCN)$/.test(x)})[0];var r=nat||p[0];return({"Prime Video":"Prime","NFL Network":"NFL Net","Peacock Premium":"Peacock","Paramount+":"Paramount+"})[r]||r}
+(function(){var g0=games;games=function(){var o=g0.apply(this,arguments);try{(o||[]).forEach(function(g){if(g&&g.tv&&g.tvf==null){g.tvf=g.tv;g.tv=tvShort(g.tv)}})}catch(e){}return o}})();
+
 load();
 })();
 
