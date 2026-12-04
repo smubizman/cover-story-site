@@ -17,7 +17,7 @@ def chk(p,k,v):
     if k=='wl' and isinstance(v,str) and v.upper() not in('W','L','P',''):P.append(f'odd win/loss value {v!r} at {p}')
     if isinstance(v,str) and not re.search(r'(url|href|link|img|logo|src)$',k,re.I) and not v.startswith('http'):
         if re.search(r'\bundefined\b|\bNaN\b|\[object Object\]',v):P.append(f'broken text at {p}: {v[:60]!r}')
-        if re.search(r'\block\b(?! (?:in|up|down|out|screen))|sure thing|parlay',v,re.I) and not re.search(r'Drew Lock',v):P.append(f'banned wording at {p}: {v[:60]!r}')
+        if re.search(r'\block\b(?! (?:in|up|down|out|screen))|sure thing|parlay',v,re.I) and not re.search(r'Drew Lock',v) and not p.startswith('dash.stories'):  # outside news text (a player named Lock) is not our wordingP.append(f'banned wording at {p}: {v[:60]!r}')
 walk(dash,'dash',chk);walk(d.get('picks',{}),'picks',chk)
 bs=J(dash.get('buyStrip'))
 for i,c in enumerate(bs.get('live',[]) or []):
