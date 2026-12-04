@@ -2073,6 +2073,9 @@ function homeSum(){try{var now=Date.now(),td=fmt(new Date(now).toISOString(),{mo
 var deckCards0=deckCards;deckCards=function(){var C=deckCards0.apply(this,arguments).filter(function(c){return!(c&&c.k==="me"&&c.bucket==="tod")&&!(c&&c.k==="rad"&&!c.me&&c.x&&c.x.sp==="golf")}/* v1285 (Scott, Fri 2:32 PM): no more $0 golf "for fun" cards */);if(!C.some(function(c){return c.bucket==="tod"}))C.push({k:"none",bucket:"tod"});return C};
 var stRail0=stRail;stRail=function(k,t,A){try{if(k==="bets"){var BB=(J(D.betsStrip).bets||[]).filter(function(b){return b&&b.lateNews&&String(b.lateNews.say||"").trim()&&!(b.result||b.final)&&!(b.start&&Date.parse(b.start)<Date.now()-5*36e5)});if(BB.length)A=(A||[]).map(function(h){if(typeof h!=="string")return h;var b=BB.filter(function(b){var p=esc(String(b.pos||"").replace(/\s+to win$/i,""));return p&&h.indexOf(p)>=0})[0];if(!b)return h;var L=b.lateNews;return h.replace(/(<div class="stspot[^>]*>)/,'$1<div class="lnA lnR"><i aria-hidden="true"></i><b>Late news</b><span>'+esc(L.say)+"</span></div>")})}}catch(e){}return stRail0(k,t,A)};
 
+/* v1286 (Scott, Fri 2:42 PM): on a day with nothing posted, the four 0 star boxes are hidden */
+var buyList0=buyList;buyList=function(){var h=buyList0.apply(this,arguments);try{var m=/<div class="lvr"[^>]*>([\s\S]*?)<\/div>/.exec(h);if(m){var n=(m[1].match(/<b>(\d+)<\/b>/g)||[]).map(function(x){return+x.replace(/\D/g,"")});if(n.length&&n.every(function(x){return x===0}))h=h.replace(m[0],"")}}catch(e){}return h};
+
 load();
 })();
 
