@@ -48,7 +48,10 @@ def big_event(e, c):
     if m:
         h = m.group(0)
     h = re.sub(r"\s+", " ", h).strip()[:40]
-    return {"t": h, "b": 2 if TOP.search(h) and " - " not in h else 1}  # "Big 5 Classic - Championship" stays the lighter look
+    # where it is played, like TV shows it (Scott, Fri Dec 4 4:13 PM: city goes in the label)
+    ad = ((c.get("venue") or {}).get("address") or {})
+    city = ", ".join(x for x in (ad.get("city"), ad.get("state") or ad.get("country")) if x)
+    return {"t": h, "c": city, "b": 2 if TOP.search(h) and " - " not in h else 1}  # "Big 5 Classic - Championship" stays the lighter look
 
 def main(out):
     now = datetime.datetime.now(CT)
