@@ -4,7 +4,7 @@ sport the app shows, so "Your Teams Today" never depends on whether a picks run 
 that sport's slate yet. Writes a small JSON file: {"at": ISO, "g": [rows]}.
 Usage: python3 -I tools/my_games.py out.json
 Added Dec 3 2026 (Scott OK'd it after the Stars game was missing until 4 PM)."""
-import json, sys, datetime, urllib.request
+import json, re, sys, datetime, urllib.request
 from zoneinfo import ZoneInfo
 CT = ZoneInfo("America/Chicago")
 B = "https://site.api.espn.com/apis/site/v2/sports/"
@@ -31,6 +31,25 @@ def team(c):
             "rec": next((r.get("summary") for r in (c.get("records") or []) if r.get("type") in ("total", None) or r.get("name") == "overall"), ""),
             "rank": str((c.get("curatedRank") or {}).get("current") or "") if (c.get("curatedRank") or {}).get("current", 99) <= 25 else ""}
 
+# Big-event label (Scott, Nov 19 idea; built Fri Dec 4 2026): ESPN notes a postseason or title game
+# ("SEC Championship", "Rose Bowl", "AFC Wild Card Playoffs"). b=2 is the stronger look for title games.
+KEY = re.compile(r"championship|bowl|playoff|final|world series|stanley cup|super bowl|tournament", re.I)
+TOP = re.compile(r"championship|super bowl|world series|stanley cup final|nba finals|final four|title game|\bcup final\b", re.I)
+CONF = re.compile(r"(Big 12|Big Ten|SEC|ACC|Pac-12|MAC|Sun Belt|Mountain West|American|Conference USA|Big East|Big Sky|SWAC|MEAC|Ivy League|CAA|MVFC) Championship")
+
+def big_event(e, c):
+    notes = [str(n.get("headline") or "").strip() for n in (c.get("notes") or [])]
+    h = next((n for n in notes if n), "")
+    post = (e.get("season") or {}).get("type") == 3
+    if not h or not (post or KEY.search(h)):
+        return None
+    h = re.sub(r"\s+presented by .*$", "", h, flags=re.I)
+    m = CONF.search(h)
+    if m:
+        h = m.group(0)
+    h = re.sub(r"\s+", " ", h).strip()[:40]
+    return {"t": h, "b": 2 if TOP.search(h) and " - " not in h else 1}  # "Big 5 Classic - Championship" stays the lighter look
+
 def main(out):
     now = datetime.datetime.now(CT)
     days = [now.date(), now.date() + datetime.timedelta(days=1)]
@@ -49,6 +68,7 @@ def main(out):
                 st = (c.get("status") or {}).get("type", {}).get("state", "")
                 if st == "post":
                     continue
+                ev = big_event(e, c)
                 bc = c.get("broadcasts") or []
                 tv = ", ".join(n for b in bc for n in (b.get("names") or []))[:30]
                 row = {"sp": sp, "id": e.get("id"), "start": e.get("date"), "away": team(cs["away"]),
@@ -61,6 +81,8 @@ def main(out):
                     side = "a" if ab == row["away"]["abbr"] else "h" if ab == row["home"]["abbr"] else ""
                     if side:
                         row["line"] = {"side": side, "txt": num, "src": "DraftKings via ESPN"}
+                if ev:
+                    row["ev"] = ev
                 rows.append(row)
     seen, uniq = set(), []
     for r in rows:
