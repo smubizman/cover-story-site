@@ -2069,6 +2069,10 @@ function homeSum(){try{var now=Date.now(),td=fmt(new Date(now).toISOString(),{mo
  return'<div class="hsum"><button type="button" class="hsr" data-act="tab" data-tab="picks"><span class="hsi" aria-hidden="true">🎟️</span><span class="hst"><span class="hsx">'+esc(bl)+"</span>"+(yl?"<small>"+esc(yl)+"</small>":"")+'</span><em aria-hidden="true">›</em></button><button type="button" class="hsr" data-act="tab" data-tab="record"><span class="hsi" aria-hidden="true">📈</span><span class="hst"><span class="hsx">'+esc(rl)+"</span>"+(rs?"<small>"+esc(rs)+"</small>":"")+'</span><em aria-hidden="true">›</em></button></div>'}catch(e){return""}}
 (function(){var _h=homeStory;homeStory=function(){TODAYN=3;var _ln=lastNight,_mt=myTeamsToday;lastNight=function(){return""};myTeamsToday=function(){return _mt.apply(this,arguments)+homeSum()};try{return _h.apply(this,arguments).replace('<div class="hnews">','<div class="hnews hn3">')}finally{TODAYN=0;lastNight=_ln;myTeamsToday=_mt}}})();
 
+/* v1284 (Scott, Fri 1:44 PM): his bet showed twice on Picks (Your Bets card + a My Bet card in the deck). Today's My Bet cards leave the deck; the Your Bets card keeps the cover bar and now carries any late news. */
+var deckCards0=deckCards;deckCards=function(){return deckCards0.apply(this,arguments).filter(function(c){return!(c&&c.k==="me"&&c.bucket==="tod")})};
+var stRail0=stRail;stRail=function(k,t,A){try{if(k==="bets"){var BB=(J(D.betsStrip).bets||[]).filter(function(b){return b&&b.lateNews&&String(b.lateNews.say||"").trim()&&!(b.result||b.final)&&!(b.start&&Date.parse(b.start)<Date.now()-5*36e5)});if(BB.length)A=(A||[]).map(function(h){if(typeof h!=="string")return h;var b=BB.filter(function(b){var p=esc(String(b.pos||"").replace(/\s+to win$/i,""));return p&&h.indexOf(p)>=0})[0];if(!b)return h;var L=b.lateNews;return h.replace(/(<div class="stspot[^>]*>)/,'$1<div class="lnA lnR"><i aria-hidden="true"></i><b>Late news</b><span>'+esc(L.say)+"</span></div>")})}}catch(e){}return stRail0(k,t,A)};
+
 load();
 })();
 
