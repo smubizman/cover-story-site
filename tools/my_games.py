@@ -4,7 +4,7 @@ sport the app shows, so "Your Teams Today" never depends on whether a picks run 
 that sport's slate yet. Writes a small JSON file: {"at": ISO, "g": [rows]}.
 Usage: python3 -I tools/my_games.py out.json
 Added Dec 3 2026 (Scott OK'd it after the Stars game was missing until 4 PM)."""
-import json, re, sys, datetime, urllib.request
+import json, os, re, sys, datetime, urllib.request
 from zoneinfo import ZoneInfo
 CT = ZoneInfo("America/Chicago")
 B = "https://site.api.espn.com/apis/site/v2/sports/"
@@ -53,6 +53,67 @@ def big_event(e, c):
     city = ", ".join(x for x in (ad.get("city"), ad.get("state") or ad.get("country")) if x)
     return {"t": h, "c": city, "b": 2 if TOP.search(h) and " - " not in h else 1}  # "Big 5 Classic - Championship" stays the lighter look
 
+# Pick'em "This Week's 10" (Scott, Fri Dec 4 2026 5:33 PM): the 10 biggest games Mon-Sun, at most 3 per sport,
+# chosen once (the first run of the week) and then kept: later runs reuse the list saved in the site's data.json.
+SPW = {"nfl": 7, "cfb": 5, "nba": 3, "cbb": 2, "nhl": 2, "soc": 1.5, "mlb": 1}
+NAT = re.compile(r"^(ABC|CBS|NBC|FOX|ESPN|ESPN2|ESPNU|FS1|TNT|TBS|truTV|CBSSN|BTN|SECN|SEC Network|ACCN|ACC Network|NFL Network|NBA TV|Prime Video|Peacock|Netflix)$", re.I)
+BIG = re.compile(r"^(ABC|CBS|NBC|FOX|ESPN|TNT|TBS|Prime Video|Amazon|Netflix|Peacock)$", re.I)
+
+def week_ten(now):
+    mon = now.date() - datetime.timedelta(days=now.weekday())
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:  # keep the list once it is made for this week
+        old = json.load(open(os.path.join(here, "..", "data.json")))["dash"]["myGames"].get("wk")
+        if old and old.get("start") == mon.isoformat() and len(old.get("g") or []) >= 5:
+            return old
+    except Exception:
+        pass
+    favs = []
+    try:
+        favs = [(f.get("sp"), f.get("abbr")) for f in json.load(open(os.path.join(here, "..", "data.json")))["ui"]["favs"]["teams"]]
+    except Exception:
+        pass
+    cand = []
+    for sp, path, q in LEAGUES:
+        for i in range(7):
+            d = mon + datetime.timedelta(days=i)
+            j = get(B + path + "/scoreboard?" + (q + "&" if q else "") + "dates=" + d.strftime("%Y%m%d"))
+            for e in (j or {}).get("events", []):
+                c = (e.get("competitions") or [{}])[0]
+                cs = {x.get("homeAway"): x for x in c.get("competitors", [])}
+                if "home" not in cs or "away" not in cs:
+                    continue
+                tvs = [n.strip() for b in (c.get("broadcasts") or []) for n in (b.get("names") or [])]
+                start = e.get("date") or ""
+                try:
+                    hr = datetime.datetime.fromisoformat(start.replace("Z", "+00:00")).astimezone(CT).hour
+                except Exception:
+                    hr = 12
+                a, h = team(cs["away"]), team(cs["home"])
+                sc = SPW.get(sp, 1)
+                if any(NAT.match(t) for t in tvs): sc += 6
+                if any(BIG.match(t) for t in tvs): sc += 2
+                if hr >= 19 or hr < 3: sc += 2
+                if sp == "nfl" and 15 <= hr < 17: sc += 1
+                if a["rank"] or h["rank"]: sc += 1.5
+                if a["rank"] and h["rank"]: sc += 1.5
+                ev = big_event(e, c)
+                if ev: sc += 6 if ev["b"] == 2 else 3
+                if (sp, a["abbr"]) in favs or (sp, h["abbr"]) in favs: sc += 5
+                cand.append({"sp": sp, "a": a["abbr"], "h": h["abbr"], "an": a["short"] or a["name"], "hn": h["short"] or h["name"],
+                             "start": start, "tv": ", ".join(tvs)[:30], "s": round(sc, 1), "id": e.get("id")})
+    seen, pick, per = set(), [], {}
+    for x in sorted(cand, key=lambda x: (-x["s"], x["start"])):
+        if x["id"] in seen or per.get(x["sp"], 0) >= 3:
+            continue
+        seen.add(x["id"]); pick.append(x); per[x["sp"]] = per.get(x["sp"], 0) + 1
+        if len(pick) == 10:
+            break
+    pick.sort(key=lambda x: x["start"])
+    if pick:
+        top = max(pick, key=lambda x: x["s"]); top["gow"] = 1  # Game of the Week counts double
+    return {"start": mon.isoformat(), "g": pick}
+
 def main(out):
     now = datetime.datetime.now(CT)
     days = [now.date(), now.date() + datetime.timedelta(days=1)]
@@ -92,7 +153,11 @@ def main(out):
         if r["id"] in seen:
             continue
         seen.add(r["id"]); uniq.append(r)
-    json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "g": uniq},
+    try:
+        wk = week_ten(now)
+    except Exception as e:  # the week list is extra; never let it break the schedule
+        print("week list skipped:", e); wk = None
+    json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "g": uniq, **({"wk": wk} if wk else {})},
               open(out, "w"), separators=(",", ":"))
     print(f"{len(uniq)} games, {len(set(fails))} leagues failed{': ' + ', '.join(sorted(set(fails))) if fails else ''}")
 
