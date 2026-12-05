@@ -64,6 +64,26 @@ def board(sp, ymd):
     return _SB[k]
 
 
+def trim_event(ev):
+    comp = (ev.get("competitions") or [{}])[0]
+    cs = []
+    for c in comp.get("competitors", []):
+        t = c.get("team", {})
+        cs.append({"homeAway": c.get("homeAway"), "id": c.get("id"), "score": c.get("score"),
+                   "team": {k: t.get(k) for k in ("id", "abbreviation", "location", "shortDisplayName", "displayName", "name") if t.get(k)},
+                   "linescores": [{"value": q.get("value")} for q in (c.get("linescores") or [])],
+                   "statistics": [q for q in (c.get("statistics") or []) if q.get("name") == "saves"],
+                   "records": (c.get("records") or [])[:1]})
+    sit = comp.get("situation") or {}
+    st = ev.get("status") or {}
+    return {"id": ev.get("id"), "date": ev.get("date"),
+            "status": {"period": st.get("period"), "displayClock": st.get("displayClock"),
+                       "type": {k: (st.get("type") or {}).get(k) for k in ("state", "name", "shortDetail", "detail", "description", "completed")}},
+            "competitions": [{"competitors": cs, "neutralSite": comp.get("neutralSite"),
+                              "broadcasts": comp.get("broadcasts") or [],
+                              "situation": {k: sit.get(k) for k in ("possession", "downDistanceText", "isRedZone", "lastPlay") if k in sit}}]}
+
+
 def names(c):
     t = c.get("team", {})
     return {enz(v) for v in (t.get("abbreviation"), t.get("location"), t.get("shortDisplayName"),
@@ -321,6 +341,16 @@ def main():
             changed += 1
         print("dash/betsStrip: %d bets changed" % ch)
 
+    # live.json for the website's backup feed (used only when a browser cannot reach ESPN)
+    boards = {}
+    for (sp, ymd), evs in _SB.items():
+        keep = [trim_event(e) for e in evs if ((e.get("status") or {}).get("type") or {}).get("state") in ("in", "post")]
+        if keep:
+            b = boards.setdefault(sp, {"events": []})
+            ids = {e["id"] for e in b["events"]}
+            b["events"] += [e for e in keep if e["id"] not in ids]
+    with open(os.path.join(out, "live.json"), "w") as f:
+        json.dump({"at": NOW.isoformat().replace("+00:00", "Z"), "asOf": as_of(), "boards": boards}, f, separators=(",", ":"))
     print("SUMMARY in_progress=%d changed=%d next_start_min=%s" % (inprog, changed, "none" if soon is None else int(soon)))
 
 
