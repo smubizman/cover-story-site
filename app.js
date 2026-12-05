@@ -2128,6 +2128,9 @@ function bugCol(sp,ab,c){try{var C=colors(sp,ab,c),t=C.team,l=lum(t);if(!/^#[0-9
 (function(){var busy=0;function fit(){busy=0;try{document.querySelectorAll(".bgt b").forEach(function(b){if(!b.offsetParent)return;b.style.removeProperty("font-size");var f=parseFloat(getComputedStyle(b).fontSize)||14,n=0;while((b.scrollWidth>b.clientWidth+.5||b.scrollHeight>f*2.5)&&f>(innerWidth<350?8.5:10)&&n<60){f-=.5;b.style.setProperty("font-size",f+"px","important");n++}})}catch(e){}}
 try{new MutationObserver(function(){if(!busy){busy=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}window.addEventListener("resize",function(){requestAnimationFrame(fit)});setTimeout(fit,0)})();
 
+/* v1301 (Scott, Fri 9:53 PM): drop "TBD" placeholder games once the real matchup is known (same sport, same team, same day) */
+(function(){var g0=games;games=function(){var o=g0.apply(this,arguments);try{var tb=function(x){return/^(TBD|TBA)$/i.test(String(x||""))},real={};(o||[]).forEach(function(g){if(g&&!tb(g.a)&&!tb(g.h)){var d=String(g.start||"").slice(0,10);real[g.sp+":"+g.a+":"+d]=1;real[g.sp+":"+g.h+":"+d]=1}});o=(o||[]).filter(function(g){if(!g||!(tb(g.a)||tb(g.h)))return true;var d=String(g.start||"").slice(0,10),t=tb(g.a)?g.h:g.a;return!real[g.sp+":"+t+":"+d]})}catch(e){}return o}})();
+
 load();
 })();
 
