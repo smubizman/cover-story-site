@@ -149,6 +149,16 @@ def golf_now(now):
 # Your teams' next games (Scott, Sat Dec 5 2026 6:49 AM): the next game within 21 days for each team in ui.favs, from ESPN team schedules.
 SPATH = {"nfl": "football/nfl", "cfb": "football/college-football", "nba": "basketball/nba", "nhl": "hockey/nhl",
          "cbb": "basketball/mens-college-basketball", "mlb": "baseball/mlb"}
+TINFO = {}
+def tinfo(sp, abbr):
+    k = sp + ":" + abbr
+    if k not in TINFO:
+        d = get(B + SPATH[sp] + "/teams/" + abbr.lower()) or {}
+        t = d.get("team") or {}
+        items = ((t.get("record") or {}).get("items") or [])
+        TINFO[k] = {"color": t.get("color"), "rec": (items[0].get("summary") if items else "")}
+    return TINFO[k]
+
 def next_games(now):
     here = os.path.dirname(os.path.abspath(__file__))
     try:
@@ -180,12 +190,15 @@ def next_games(now):
             bc = c.get("broadcasts") or []
             tv = ", ".join((b.get("media") or {}).get("shortName") or "" for b in bc if (b.get("media") or {}).get("shortName"))[:30]
             A, Hm = team(cs["away"]), team(cs["home"])
-            col = (d.get("team") or {}).get("color")
-            for T in (A, Hm):
-                if col and T["abbr"].upper() == ab.upper():
-                    T["team"] = "#" + col
+            for T in (A, Hm):  # record and color for both teams (Scott, Sat Dec 5 7:24 AM: the next-game cards looked empty)
+                info = tinfo(sp, T["abbr"])
+                if info.get("color"):
+                    T["team"] = "#" + info["color"]
+                if info.get("rec"):
+                    T["rec"] = info["rec"]
             out.append({"sp": sp, "fav": ab, "id": e.get("id"), "start": e.get("date"), "away": A, "home": Hm,
-                        "tv": tv, "n": 1 if c.get("neutralSite") else 0})
+                        "tv": tv, "n": 1 if c.get("neutralSite") else 0, "standing": (d.get("team") or {}).get("standingSummary") or "",
+                        "venue": ((c.get("venue") or {}).get("fullName") or "")})
             break
     return out
 
