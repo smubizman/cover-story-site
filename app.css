@@ -5660,3 +5660,8 @@ html.light .evg2 .evl,html.light :is(#deck .card,.mtg,.lfeat,.cvL).evg2 .evl,htm
 .ybet{font-style:normal;color:var(--fg,#EEF2F8)}.ybet b{color:#E6C877}
 #deck>.card.none p,#deck>.card.none .nb{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 #deck>.card.none>h3+span{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#deck:has(>.card.none:only-of-type)::after,.deck:has(>.card.none:only-of-type)::after{display:none!important}
+.gat{display:none!important}
+html.light .dots button,html.light :is(#deck .card,.mtg,.lfeat,.cvL) .dots button{background-clip:content-box!important}
+.wcf .wcs.ok{font-weight:600}
+.wcd .wcf{gap:8px}.wcd .wcf>*{white-space:nowrap}.wcd .wcf .wcs{min-width:0;overflow:hidden;text-overflow:ellipsis}@media(max-width:420px){.wcd .wcf{gap:6px}.wcd .wcf .wcb{padding-left:10px;padding-right:10px;font-size:13px}.wcd .wcf .wcw{padding-left:9px;padding-right:9px}.wcd .wcf .wcs{font-size:12.5px}}
