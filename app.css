@@ -5658,3 +5658,5 @@ html.light .mmhd p{color:#DCE5F2!important}
 html.light .evg2 .evl,html.light :is(#deck .card,.mtg,.lfeat,.cvL).evg2 .evl,html.light .evg2 > .evl{color:#1A1405!important}
 
 .ybet{font-style:normal;color:var(--fg,#EEF2F8)}.ybet b{color:#E6C877}
+#deck>.card.none p,#deck>.card.none .nb{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#deck>.card.none>h3+span{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
