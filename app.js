@@ -2097,15 +2097,15 @@ function tvShort(t){var p=String(t||"").split(/\s*[,\/]\s*/).map(function(x){ret
 
 /* v1295 (Scott, Fri 5:11 PM): "score bug" game cards (Kalshi/TV style): team | time or score | team, one shared chance bar. Used on Scores and Today. */
 function bugPct(x){x=Math.round(x);return x<1?"<1%":x>99?">99%":x+"%"}
-function bugBar(a,h,d,ca,ch,pre,lbl){if(a==null||h==null)return"";var t=a+h+(d||0)||1,wa=Math.max(2,a/t*100),wd=d?d/t*100:0;return'<div class="bgb'+(pre?" pre":"")+'"'+(lbl?' title="'+esc(lbl)+'"':"")+'><span>'+bugPct(a/t*100)+'</span><i style="background:'+esc(ch)+'"><u style="width:'+wa.toFixed(1)+"%;background:"+esc(ca)+'"></u>'+(wd?'<s style="left:'+wa.toFixed(1)+"%;width:"+wd.toFixed(1)+'%"></s>':"")+"</i><span>"+bugPct(h/t*100)+"</span></div>"+(d?'<div class="bgd">Draw '+bugPct(d/t*100)+"</div>":"")}
+function bugBar(a,h,d,ca,ch,pre,lbl){if(a==null||h==null)return"";var t=a+h+(d||0)||1,wa=Math.max(2,a/t*100),wd=d?d/t*100:0;return'<div class="bgb'+(pre?" pre":"")+'"'+(lbl?' title="'+esc(lbl)+'"':"")+'><span style="color:color-mix(in srgb,'+esc(ca)+' 50%,#fff)">'+bugPct(a/t*100)+'</span><i style="background:'+esc(ch)+'"><u style="width:'+wa.toFixed(1)+"%;background:"+esc(ca)+'"></u>'+(wd?'<s style="left:'+wa.toFixed(1)+"%;width:"+wd.toFixed(1)+'%"></s>':"")+"</i><span style=\"color:color-mix(in srgb,"+esc(ch)+" 50%,#fff)\">"+bugPct(h/t*100)+"</span></div>"+(d?'<div class="bgd">Draw '+bugPct(d/t*100)+"</div>":"")}
 function bugTeam(g,sd,lo,nm){var ab=sd==="a"?g.a:g.h,rk=sd==="a"?g.ar:g.hr,c=sd==="a"?g.ac:g.hc,rc="";try{rc=recOf(g.sp,ab,c)}catch(e){}var L=g.live&&isLiveG(g)?g.live:null;return'<div class="bgt'+(lo?" lo":"")+'">'+shield(ab,colors(g.sp,ab,c))+"<b>"+(rk?"<sup>"+esc(rk)+"</sup>":"")+esc((function(){var n=nm||(sd==="a"?g.an:g.hn)||ab;if(!nm&&String(n).length>10){var t=tname(g.sp,ab);if(t&&t.length<n.length)n=t}return n})())+"</b>"+(L?pb(L,sd):"")+(rc?"<small>"+esc(rc)+"</small>":"")+"</div>"}
 function bugMid(g,st,sa,sh,det){if(st==="pre")return'<div class="bgm pre"><span>'+esc(dayWord(g.start))+"</span><b>"+esc(tm(g.start))+"</b>"+(g.tv?"<span>"+esc(g.tv)+"</span>":"")+"</div>";var w3=String(sa==null?"":sa).length>2||String(sh==null?"":sh).length>2;return'<div class="bgm bsc'+(w3?" w3":"")+'"><b>'+esc(String(sa==null?"":sa))+'</b><span>'+(st==="live"?'<i class="lvdot"></i>':"")+esc(det||"")+(st==="live"&&g.tv?"<br>"+esc(g.tv):"")+"</span><b>"+esc(String(sh==null?"":sh))+"</b></div>"}
-function lbug(g,fin,lv,f,pc){try{var ca=barCol(g.sp,g.a,g.ac),ch=barCol(g.sp,g.h,g.hc),st=fin?"fin":lv?"live":"pre",sa=null,sh=null,det="",bar="";
+function lbug(g,fin,lv,f,pc){try{var ca=bugCol(g.sp,g.a,g.ac),ch=bugCol(g.sp,g.h,g.hc),st=fin?"fin":lv?"live":"pre",sa=null,sh=null,det="",bar="";
  if(fin&&f){var sc=String(f.sc||"").split("–");sa=sc[0];sh=sc[1];det="Final"+(f.ot||"")}
  else if(lv){sa=g.live.a;sh=g.live.h;det=sdet(g.live.detail);var lw=g.live.wp;if(lw)bar=bugBar(lw.a,lw.h,null,ca,ch,0,"Live chance to win (ESPN)");else{var pq=mchance(g);if(pq&&pq.d==null)bar=bugBar(pq.a,pq.h,null,ca,ch,1,"Pregame chance to win")}}
  else if(pc)bar=bugBar(pc.a,pc.h,pc.d,ca,ch,0,"Chance to win (betting market)");
  return'<div class="bug">'+bugTeam(g,"a",fin&&f&&f.hw)+bugMid(g,st,sa,sh,det)+bugTeam(g,"h",fin&&f&&f.aw)+"</div>"+bar}catch(e){return""}}
-function mbug(g,L,C,ca,ch){try{var nm=function(sd){var ab=sd==="a"?g.a:g.h;return tname(g.sp,ab)||(sd==="a"?g.an:g.hn)||ab},st=L?"live":"pre",bar="";if(!L&&C)bar=bugBar(C.a,C.h,C.d,barCol(g.sp,g.a,g.ac),barCol(g.sp,g.h,g.hc),0,"Chance to win (betting market)");
+function mbug(g,L,C,ca,ch){try{var nm=function(sd){var ab=sd==="a"?g.a:g.h;return tname(g.sp,ab)||(sd==="a"?g.an:g.hn)||ab},st=L?"live":"pre",bar="";if(!L&&C)bar=bugBar(C.a,C.h,C.d,bugCol(g.sp,g.a,g.ac),bugCol(g.sp,g.h,g.hc),0,"Chance to win (betting market)");
  return'<div class="bug sm">'+bugTeam(g,"a",0,nm("a"))+bugMid(g,st,L?L.a:null,L?L.h:null,L?mtDet(L.detail):"")+bugTeam(g,"h",0,nm("h"))+"</div>"+bar}catch(e){return""}}
 
 function betBug(b,a,h,cA,cH,g){try{var L=null;try{L=liveOf(b.sport,a.abbr,h.abbr,g)}catch(e){}if(L&&!(L.a!=null&&L.h!=null))L=null;
@@ -2120,6 +2120,9 @@ var PKW0="2026-12-07";
 function pkWeek(){try{var W=(J(D.myGames)||{}).wk;if(!W||!W.g||!W.g.length||W.start<PKW0)return null;var t=aDayOf(new Date().toISOString()),end=new Date(W.start+"T12:00:00");end.setDate(end.getDate()+7);if(t<W.start||t>=aDayOf(end.toISOString()))return null;return W}catch(e){return null}}
 function pkSoon(){var W=pkWeek();if(!W)return"";try{var have={};aGamesAll().forEach(function(g){have[g.sp+":"+g.a+"@"+g.h+":"+aDayOf(g.start)]=1});var now=Date.now(),L=W.g.filter(function(x){return!have[x.sp+":"+x.a+"@"+x.h+":"+aDayOf(x.start)]&&Date.parse(x.start)>now});if(!L.length)return"";
  return'<div class="pksoon"><h4>Coming up this week</h4><p class="pksn">These open for picks when the betting line comes out.</p>'+L.map(function(x){return'<div class="pksr'+(x.gow?" gw":"")+'"><span>'+sdot(x.sp)+esc((SPS[x.sp]||"")+" · "+dayWord(x.start)+" "+tm(x.start))+(x.tv?" · "+esc(tvShort(x.tv)):"")+"</span><b>"+esc(x.an+" at "+x.hn)+"</b>"+(x.gow?"<em>Game of the Week · Double Points</em>":"")+"</div>"}).join("")+"</div>"}catch(e){return""}}
+
+/* v1298 (Scott, Fri 6:03 PM): the shared chance bar uses each team's own main color (very dark colors lightened a little, never swapped for white) */
+function bugCol(sp,ab,c){try{var C=colors(sp,ab,c),t=C.team,l=lum(t);if(!/^#[0-9a-f]{3,8}$/i.test(t||""))return barCol(sp,ab,c);if(l!=null&&l<.2)return"color-mix(in srgb,"+t+" 50%,#d3dcea)";return t}catch(e){return barCol(sp,ab,c)}}
 
 load();
 })();
