@@ -2106,7 +2106,7 @@ function lbug(g,fin,lv,f,pc){try{var ca=bugCol(g.sp,g.a,g.ac),ch=bugCol(g.sp,g.h
  else if(pc)bar=bugBar(pc.a,pc.h,pc.d,ca,ch,0,"Chance to win (betting market)");
  return'<div class="bug">'+bugTeam(g,"a",fin&&f&&f.hw)+bugMid(g,st,sa,sh,det)+bugTeam(g,"h",fin&&f&&f.aw)+"</div>"+bar}catch(e){return""}}
 function mbug(g,L,C,ca,ch){try{var nm=function(sd){var ab=sd==="a"?g.a:g.h;return tname(g.sp,ab)||(sd==="a"?g.an:g.hn)||ab},st=L?"live":"pre",bar="";if(!L&&C)bar=bugBar(C.a,C.h,C.d,bugCol(g.sp,g.a,g.ac),bugCol(g.sp,g.h,g.hc),0,"Chance to win (betting market)");
- return'<div class="bug sm">'+bugTeam(g,"a",0,nm("a"))+bugMid(g,st,L?L.a:null,L?L.h:null,L?mtDet(L.detail):"")+bugTeam(g,"h",0,nm("h"))+"</div>"+bar}catch(e){return""}}
+ var mid=L?'<div class="bgm bsc sm2"><b>'+esc(String(L.a))+"</b><b>"+esc(String(L.h))+"</b></div>":bugMid(g,st,null,null,"");return'<div class="bug sm">'+bugTeam(g,"a",0,nm("a"))+mid+bugTeam(g,"h",0,nm("h"))+"</div>"+(L?'<div class="bgdet"><i class="lvdot"></i>'+esc(mtDet(L.detail))+(g.tv?" · "+esc(g.tv):"")+"</div>":"")+bar}/* v1299: on small cards the clock sits under the score so names have room */catch(e){return""}}
 
 function betBug(b,a,h,cA,cH,g){try{var L=null;try{L=liveOf(b.sport,a.abbr,h.abbr,g)}catch(e){}if(L&&!(L.a!=null&&L.h!=null))L=null;
  var tm9=function(t,c,sd){var rc="";try{rc=g?recOf(g.sp,sd==="a"?g.a:g.h,sd==="a"?g.ac:g.hc):""}catch(e){}return'<div class="bgt">'+shield(t.abbr||"",c)+"<b>"+(t.rank?"<sup>"+esc(t.rank)+"</sup>":"")+esc(tname(b.sport,t.abbr)||t.name||t.abbr||"")+"</b>"+(rc?"<small>"+esc(rc)+"</small>":"")+"</div>"};
@@ -2123,6 +2123,10 @@ function pkSoon(){var W=pkWeek();if(!W)return"";try{var have={};aGamesAll().forE
 
 /* v1298 (Scott, Fri 6:03 PM): the shared chance bar uses each team's own main color (very dark colors lightened a little, never swapped for white) */
 function bugCol(sp,ab,c){try{var C=colors(sp,ab,c),t=C.team,l=lum(t);if(!/^#[0-9a-f]{3,8}$/i.test(t||""))return barCol(sp,ab,c);if(l!=null&&l<.2)return"color-mix(in srgb,"+t+" 50%,#d3dcea)";return t}catch(e){return barCol(sp,ab,c)}}
+
+/* v1299 (Scott, Fri 6:46 PM): team names on score-bug cards always show in full; they shrink to fit instead of being cut off */
+(function(){var busy=0;function fit(){busy=0;try{document.querySelectorAll(".bgt b").forEach(function(b){if(!b.offsetParent)return;b.style.removeProperty("font-size");var f=parseFloat(getComputedStyle(b).fontSize)||14,n=0;while((b.scrollWidth>b.clientWidth+.5||b.scrollHeight>f*2.5)&&f>(innerWidth<350?8.5:10)&&n<60){f-=.5;b.style.setProperty("font-size",f+"px","important");n++}})}catch(e){}}
+try{new MutationObserver(function(){if(!busy){busy=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}window.addEventListener("resize",function(){requestAnimationFrame(fit)});setTimeout(fit,0)})();
 
 load();
 })();
