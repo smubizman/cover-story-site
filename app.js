@@ -2261,6 +2261,9 @@ setInterval(function(){var c=document.querySelector("#cfbox .cfclk");if(c){var t
 (function(){var _s=storyHTML;storyHTML=function(ch,C){if(ch==="Play"&&!RCAP&&C&&C.length&&C[0][0]==="Home"&&!C.some(function(c){return c[0]==="CFP"})){var i=C.length;C.push(["CFP",cfHTML()+footer(),"s3 sta","bracket cfp","CFP Bracket"]);C[0]=C[0].slice();C[0][1]=C[0][1].replace('<div class="pgw">','<div class="pgw">'+bigGame("🏈","CFP Bracket",esc(cfTile()),i,1))}
  var h=_s(ch,C);if(ch==="Play"){var m=h.match(/<button type="button" class="pgc[^"]*" data-act="stto" data-i="\d+"><span class="pgi" aria-hidden="true">🏀<\/span>[\s\S]*?<\/button>/),f=h.match(/<button type="button" class="pgc[^"]*" data-act="stto" data-i="\d+"><span class="pgi" aria-hidden="true">🏈<\/span>[\s\S]*?<\/button>/);if(m&&f&&h.indexOf(m[0])<h.indexOf(f[0])){h=h.replace(f[0],"");h=h.replace(m[0],f[0]+m[0])}}return h}})();
 
+/* v1322: a game past its start time with no live score yet says Started, not its kickoff time (Scott, Sat Dec 5: Texas at Georgia) */
+(function(){var _b=bugMid;bugMid=function(g,st,sa,sh,det){if(st==="pre"){try{var t=Date.parse(g.start),n=Date.now();if(t<=n&&n-t<4.5*36e5)return'<div class="bgm pre"><span>Started</span><b class="gstd"><i class="lvdot"></i>In progress</b>'+(g.tv?"<span>"+esc(g.tv)+"</span>":"")+"</div>"}catch(e){}}return _b(g,st,sa,sh,det)}})();
+
 load();
 })();
 

@@ -5698,3 +5698,4 @@ html.light .dots button,html.light :is(#deck .card,.mtg,.lfeat,.cvL) .dots butto
 .cfcd i{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:4px}
 .cflk{margin:0;font-weight:600;color:var(--gold2)}
 .cfor,.cfoh{grid-template-columns:1fr 64px 64px}
+.bgm b.gstd{font-size:13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
