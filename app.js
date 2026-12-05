@@ -2057,7 +2057,7 @@ function dayDetails(day){try{var M=aMap(),L=picksList().filter(function(d){retur
  return'<details class="dcd"><summary>See every pick ('+L.length+')</summary>'+rows+"</details>"}catch(e){return""}}
 
 /*v1281 Today = a summary of the whole app (Scott, Fri 9:24 AM): picks and bets line, results line, slim header, 3 news stories*/
-var TODAYN=0;
+var TODAYN=0,PT9=null;
 function homeSum(){try{var now=Date.now(),td=fmt(new Date(now).toISOString(),{month:"numeric",day:"numeric"}),day=function(t){return fmt(new Date(t).toISOString(),{month:"numeric",day:"numeric"})},tm=function(t){return fmt(t,{hour:"numeric",minute:"2-digit"})};
  var B=((J(D.buyStrip)||{}).live||[]).filter(function(p){return p&&!isVoidP(p)&&p.state!=="post"&&p.start&&Date.parse(p.start)>now-4*36e5&&Date.parse(p.start)<now+36*36e5}),bl;
  var pk=function(p){return String(p.pick||"").replace(/\s*\(.*$/,"")};
@@ -2067,8 +2067,8 @@ function homeSum(){try{var now=Date.now(),td=fmt(new Date(now).toISOString(),{mo
  var C=[];try{C=deckCards().filter(function(c){return c.k==="buy"&&c.bucket==="res"&&c.p&&c.p.game&&c.p.game.wl&&!isVoidP(c.p)})}catch(e){}var w=0,l=0,p=0;C.forEach(function(c){var x=String(c.p.game.wl).toUpperCase();if(x==="W")w++;else if(x==="L")l++;else p++});
  var pb=null;try{pb=pbLedger()}catch(e){}var rl=C.length?"Latest results: "+w+"–"+l+(p?"–"+p:""):"No new results",rs=pb?"Bankroll $"+Math.round(pb.bal).toLocaleString("en-US"):"";
  var card=function(tab,ti,l1,l2){var ic=tabIc(tab);return'<button type="button" class="lnt gr hsc" data-act="tab" data-tab="'+tab+'"><span class="lnti'+(ic?" lntg":"")+'" aria-hidden="true">'+(ic||"›")+'</span><span class="lntt"><b>'+esc(ti)+"</b><small>"+esc(l1)+"</small>"+(l2?'<small class="grw">'+esc(l2)+"</small>":"")+'</span><em aria-hidden="true">›</em></button>'};/* v1291 (Scott, Fri 4:02 PM): Today's summary rows match the Game Room card and wear their tab's icon */
- return'<div class="hsum">'+card("picks","Picks",bl,yl)+card("record","Results",rl,rs)+"</div>"}catch(e){return""}}
-(function(){var _h=homeStory;homeStory=function(){TODAYN=3;var _ln=lastNight,_mt=myTeamsToday;lastNight=function(){return""};myTeamsToday=function(){return _mt.apply(this,arguments)+homeSum()};try{return _h.apply(this,arguments).replace('<div class="hnews">','<div class="hnews hn3">')}finally{TODAYN=0;lastNight=_ln;myTeamsToday=_mt}}})();
+ return'<div class="hsum">'+card("picks","Picks",bl,yl)+card("record","Results",rl,rs)+(typeof PT9==="function"?String(PT9()||"").replace('class="lnt play gr"','class="lnt play gr hsc"'):"")/* v1310 (Scott, Sat 6:03 AM): Game Room sits right under Results */+"</div>"}catch(e){return""}}
+(function(){var _h=homeStory;homeStory=function(){TODAYN=3;var _ln=lastNight,_mt=myTeamsToday,_pt=playTile;PT9=_pt;playTile=function(){return""};lastNight=function(){return""};myTeamsToday=function(){return _mt.apply(this,arguments)+homeSum()};try{return _h.apply(this,arguments).replace('<div class="hnews">','<div class="hnews hn3">')}finally{TODAYN=0;lastNight=_ln;myTeamsToday=_mt;playTile=_pt;PT9=null}}})();
 
 /* v1284 (Scott, Fri 1:44 PM): his bet showed twice on Picks (Your Bets card + a My Bet card in the deck). Today's My Bet cards leave the deck; the Your Bets card keeps the cover bar and now carries any late news. */
 var deckCards0=deckCards;deckCards=function(){var C=deckCards0.apply(this,arguments).filter(function(c){return!(c&&c.k==="me"&&c.bucket==="tod")&&!(c&&c.k==="rad"&&!c.me&&c.x&&c.x.sp==="golf")&&!(c&&c.k==="buy"&&c.p&&(c.p.void||(typeof isVoidP==="function"&&isVoidP(c.p))))/* v1297/v1302 (Scott, Fri 5:49 and 10:24 PM): a pick that was taken down leaves the deck everywhere, Results too (it is not graded) */}/* v1285 (Scott, Fri 2:32 PM): no more $0 golf "for fun" cards */);if(!C.some(function(c){return c.bucket==="tod"}))C.push({k:"none",bucket:"tod"});return C};
