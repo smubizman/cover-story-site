@@ -114,6 +114,81 @@ def week_ten(now):
         top = max(pick, key=lambda x: x["s"]); top["gow"] = 1  # Game of the Week counts double
     return {"start": mon.isoformat(), "g": pick}
 
+
+# Golf in the Games row (Scott, Sat Dec 5 2026 6:50 AM): the PGA event in progress or starting today, with round, TV and the top 5.
+def golf_now(now):
+    d = get(B + "golf/pga/scoreboard")
+    if not d:
+        return None
+    for e in d.get("events", []):
+        st = (e.get("status") or {}).get("type") or {}
+        try:
+            s0 = datetime.datetime.fromisoformat(e.get("date", "").replace("Z", "+00:00"))
+            s1 = datetime.datetime.fromisoformat((e.get("endDate") or e.get("date", "")).replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if not (s0 - datetime.timedelta(hours=30) <= now <= s1 + datetime.timedelta(hours=30)) or st.get("completed"):
+            continue
+        c = (e.get("competitions") or [{}])[0]
+        tv = ", ".join(n for b in (c.get("broadcasts") or []) for n in (b.get("names") or []))[:30]
+        top = []
+        comp = c.get("competitors") or []
+        holes = [[len(l.get("linescores") or []) for l in (p.get("linescores") or [])] for p in comp[:20]]
+        done_r = max((sum(1 for h in hs if h >= 18) for hs in holes), default=0)
+        live_r = any(len(hs) > done_r and hs[done_r] > 0 for hs in holes)
+        label = ("Round %d · live" % (done_r + 1)) if live_r else (("Round %d today" % (done_r + 1)) if done_r < 4 and done_r > 0 else ("Round 1 today" if done_r == 0 else "Final round done"))
+        for p in comp[:5]:
+            ls = p.get("linescores") or []
+            thru = next((len(l.get("linescores") or []) for l in reversed(ls) if l.get("linescores")), 0)
+            top.append({"n": (p.get("athlete") or {}).get("displayName", ""), "sc": str(p.get("score") or "E"), "pos": p.get("order") or len(top) + 1})
+        return {"name": e.get("name", ""), "short": e.get("shortName", ""), "id": e.get("id"), "start": e.get("date"), "end": e.get("endDate"),
+                "round": (c.get("status") or {}).get("period") or 1, "label": label, "state": st.get("state", ""), "detail": st.get("shortDetail") or st.get("detail") or "",
+                "tv": tv, "top": top}
+    return None
+
+# Your teams' next games (Scott, Sat Dec 5 2026 6:49 AM): the next game within 21 days for each team in ui.favs, from ESPN team schedules.
+SPATH = {"nfl": "football/nfl", "cfb": "football/college-football", "nba": "basketball/nba", "nhl": "hockey/nhl",
+         "cbb": "basketball/mens-college-basketball", "mlb": "baseball/mlb"}
+def next_games(now):
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        favs = ((json.load(open(os.path.join(here, "..", "data.json"))).get("ui") or {}).get("favs") or {}).get("teams") or []
+    except Exception:
+        favs = []
+    out = []
+    for t in favs:
+        sp, ab = t.get("sp"), str(t.get("abbr") or "")
+        if sp not in SPATH or not ab:
+            continue
+        d = get(B + SPATH[sp] + "/teams/" + ab.lower() + "/schedule")
+        if not d:
+            continue
+        for e in d.get("events", []):
+            try:
+                t0 = datetime.datetime.fromisoformat(e.get("date", "").replace("Z", "+00:00"))
+            except Exception:
+                continue
+            if t0 < now - datetime.timedelta(hours=4) or t0 > now + datetime.timedelta(days=21):
+                continue
+            c = (e.get("competitions") or [{}])[0]
+            st = ((c.get("status") or {}).get("type") or {}).get("state", "")
+            if st == "post":
+                continue
+            cs = {x.get("homeAway"): x for x in c.get("competitors", [])}
+            if "home" not in cs or "away" not in cs:
+                continue
+            bc = c.get("broadcasts") or []
+            tv = ", ".join((b.get("media") or {}).get("shortName") or "" for b in bc if (b.get("media") or {}).get("shortName"))[:30]
+            A, Hm = team(cs["away"]), team(cs["home"])
+            col = (d.get("team") or {}).get("color")
+            for T in (A, Hm):
+                if col and T["abbr"].upper() == ab.upper():
+                    T["team"] = "#" + col
+            out.append({"sp": sp, "fav": ab, "id": e.get("id"), "start": e.get("date"), "away": A, "home": Hm,
+                        "tv": tv, "n": 1 if c.get("neutralSite") else 0})
+            break
+    return out
+
 def main(out):
     now = datetime.datetime.now(CT)
     days = [now.date(), now.date() + datetime.timedelta(days=1)]
@@ -159,7 +234,20 @@ def main(out):
         wk = week_ten(now)
     except Exception as e:  # the week list is extra; never let it break the schedule
         print("week list skipped:", e); wk = None
-    json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "g": uniq, **({"wk": wk} if wk else {})},
+    extra = {}
+    try:
+        gf = golf_now(datetime.datetime.now(datetime.timezone.utc))
+        if gf:
+            extra["golf"] = gf
+    except Exception as e:
+        print("golf skipped:", e)
+    try:
+        nx = next_games(datetime.datetime.now(datetime.timezone.utc))
+        if nx:
+            extra["nx"] = nx
+    except Exception as e:
+        print("next games skipped:", e)
+    json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "g": uniq, **({"wk": wk} if wk else {}), **extra},
               open(out, "w"), separators=(",", ":"))
     print(f"{len(uniq)} games, {len(set(fails))} leagues failed{': ' + ', '.join(sorted(set(fails))) if fails else ''}")
 
