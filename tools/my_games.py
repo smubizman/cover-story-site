@@ -147,6 +147,8 @@ def main(out):
                         row["line"] = {"side": side, "txt": num, "src": "DraftKings via ESPN"}
                 if ev:
                     row["ev"] = ev
+                if c.get("neutralSite"):  # Scott, Sat Dec 5: neutral-site games say "vs", not "at"
+                    row["n"] = 1
                 rows.append(row)
     seen, uniq = set(), []
     for r in rows:
