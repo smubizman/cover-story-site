@@ -2197,6 +2197,20 @@ function calIc(){var d=fmt(new Date().toISOString(),{day:"numeric"});return'<svg
 function newsDot(){try{var now=Date.now(),on=(J(D.stories).items||[]).some(function(x){var t=Date.parse(x&&x.t)||0;return x&&isBrk(x)&&t&&now-t<12*36e5});[].forEach.call(document.querySelectorAll('[data-tab="news"]'),function(b){if(b.closest("nav,#tabs,.tabs"))b.classList.toggle("nbrk",on)})}catch(e){}}
 (function(){var _r=render;render=function(){var r=_r.apply(this,arguments);newsDot();return r}})();
 
+/* v1318 (Scott, Sat 9:23 AM, option A): News is a front page. Top Stories (breaking first, then stories about your teams, our picks or your bets), then one sideways row per sport, sports with games today first. A sport chip opens that sport's full list. */
+var NSPORD=["nfl","cfb","nba","cbb","nhl","soc","golf","mlb"],NSPNM={nfl:"NFL",cfb:"College Football",nba:"NBA",cbb:"College Basketball",nhl:"NHL",soc:"Soccer",golf:"Golf",mlb:"MLB"};
+function newsFront(){try{var it=(J(D.stories).items||[]).map(function(x,i){return{x:x,i:i}}).filter(function(o){return o.x&&o.x.headline}).sort(function(a,b){return(Date.parse(b.x.t)||0)-(Date.parse(a.x.t)||0)}),K=myNewsKeys(),now=Date.now();
+ var top=it.filter(function(o){return isBrk(o.x)&&now-(Date.parse(o.x.t)||0)<36*36e5}).concat(it.filter(function(o){return isMyNews(o.x,K)})),seen={},T=[];top.forEach(function(o){if(!seen[o.i]&&T.length<3){seen[o.i]=1;o.bk=isBrk(o.x);T.push(o)}});
+ var tod={};try{var td=fmt(new Date(now).toISOString(),{month:"numeric",day:"numeric"});games().forEach(function(g){if(fmt(g.start,{month:"numeric",day:"numeric"})===td)tod[g.sp]=(tod[g.sp]||0)+1})}catch(e){}
+ var by={};it.forEach(function(o){if(seen[o.i])return;var sp=String(o.x.sport||"").toLowerCase();(by[sp]=by[sp]||[]).push(o)});
+ var ord=Object.keys(by).sort(function(a,b){var ta=tod[a]?0:1,tb=tod[b]?0:1;return ta-tb||((NSPORD.indexOf(a)+99)%99)-((NSPORD.indexOf(b)+99)%99)});
+ var card=function(o){var x=o.x,sp=String(x.sport||"").toLowerCase(),ob=OBJ[OBJSP[sp]],k=String(x.kind||""),hot=/injur|lineup|trade|out\b|fired|hire/i.test(k)||/fire|hire|trade|ruled out|injur/i.test(x.headline||""),np=newsPick(x);return'<button type="button" class="nwc" data-act="news" data-k="'+o.i+'">'+(ob?'<img class="nwob" src="'+ob+'" alt="">':"")+'<span class="nwm">'+(np?'<em class="fpk fpp">🎯 '+esc(np)+"</em>":hot&&k?'<em class="fpk">'+esc(k)+"</em>":"")+'<span class="fpt">'+esc(ago(x.t).replace(" ago",""))+'</span></span><span class="nwh">'+esc(x.headline)+"</span>"+(x.src?'<span class="nws">'+esc(x.src)+"</span>":"")+"</button>"};
+ var h=T.length?'<div class="nwsec"><h3 class="nwt">Top Stories</h3>'+newsFP(T)+"</div>":"";
+ ord.forEach(function(sp){var L=by[sp];if(!L||!L.length)return;h+='<div class="nwsec"><div class="nwhd"><div class="nwtt"><h3 class="nwt">'+sdot(sp)+esc(NSPNM[sp]||String(sp).toUpperCase())+'</h3>'+(tod[sp]?'<small class="nwtd">'+tod[sp]+" game"+(tod[sp]>1?"s":"")+" today</small>":"")+'</div><button type="button" class="nchip nall" data-nsp="'+esc(sp)+'">All '+esc(SPS[sp]||sp.toUpperCase())+' ›</button></div><div class="nwrow">'+L.slice(0,6).map(card).join("")+"</div></div>"});
+ return h||'<p class="soon">No news right now.</p>'}catch(e){return""}}
+var _newsStory1=newsStory;newsStory=function(){if((NSP||"all")!=="all")return _newsStory1();var S=[["all","All"],["nfl","NFL"],["cfb","CFB"],["nba","NBA"],["cbb","CBB"],["nhl","NHL"],["soc","Soccer"],["golf","Golf"]];var chips='<div class="nchips" role="group" aria-label="Pick a sport">'+S.map(function(s){return'<button type="button" class="nchip'+((NSP||"all")===s[0]?" on":"")+'" data-nsp="'+s[0]+'">'+s[1]+"</button>"}).join("")+"</div>";return storyHTML("News",[["News",chips+'<div class="nfront">'+newsFront()+"</div>"+footer(),"s2 stw","news","News"]])};
+document.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest(".nchip");if(!c||TAB!=="news")return;ev.preventDefault();ev.stopPropagation();NSP=c.getAttribute("data-nsp")||"all";render();window.scrollTo(0,0)},true);
+
 load();
 })();
 

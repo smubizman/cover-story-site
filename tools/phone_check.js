@@ -36,7 +36,7 @@ for(const tb of tabs){await p.click('#tabs button[data-tab='+tb+']');await p.wai
    for(const im of ims){let op=1,e=im;while(e&&e!==document.body){op*=+getComputedStyle(e).opacity;e=e.parentElement}if(op<.05)continue;
     im.scrollIntoView({block:'center'});const R=im.getBoundingClientRect();let cov=0,by='';
     for(const [fx,fy] of [[.5,.5],[.3,.3],[.7,.3],[.3,.7],[.7,.7]]){const L=document.elementsFromPoint(R.left+R.width*fx,R.top+R.height*fy);const i=L.indexOf(im);if(i>0&&!L[0].closest('#tabs,.stbar,#srchb,#thb,.mmtabs,.slimbar')){cov++;by=L[0].tagName+'.'+String(L[0].className).slice(0,20)}}
-    const nm=String(im.className)||'img';if(/\b(lfob|mtob)\b/.test(nm))continue;/* v1294: faint full-card sport art is meant to be faded (Scott, Dec 4) */if(op<.6)out.push(nm+' is faded ('+op.toFixed(2)+')');if(cov>=2)out.push(nm+' is covered by '+by)}
+    const nm=String(im.className)||'img';if(/\b(lfob|mtob|nwob)\b/.test(nm))continue;/* v1294: faint full-card sport art is meant to be faded (Scott, Dec 4) */if(op<.6)out.push(nm+' is faded ('+op.toFixed(2)+')');if(cov>=2)out.push(nm+' is covered by '+by)}
    ims.forEach(im=>im.style.pointerEvents='');return [...new Set(out)].slice(0,6)});
   ib.forEach(x=>bad.push(where+': '+x));
   /* broken words on screen, and games with no win chance (added Dec 4) */
