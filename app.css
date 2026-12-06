@@ -5760,3 +5760,17 @@ html.light .z2sh b{color:#8A6A1F}
 html.light .z2b{background:rgba(19,35,63,.05);border-color:rgba(19,35,63,.12)}
 .lf[data-act="mybets"],.cltg{display:none!important}
 .board>.tile:has(.lf[data-act="mybets"]),.board>.tile:has(.lf[data-act="mybets"])+.vs{display:none!important}
+.hA{display:flex!important;align-items:center;gap:12px;padding:0 0 12px!important;margin:4px 0 14px!important;border-bottom:2px solid rgba(240,218,152,.55)!important;background:none!important;min-height:0!important;clip-path:none!important;box-shadow:none!important;flex-wrap:wrap}
+.hA .hic{flex:none;width:44px;height:44px;border-radius:12px;background:linear-gradient(160deg,#F7E7B4,#D4B15A);display:grid;place-items:center;font-size:24px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hA .hic svg{width:32px;height:32px;display:block}
+.hA .hAt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hA .hAt b{font:800 25px/1.1 Inter,var(--sys),sans-serif!important;letter-spacing:-.01em;color:#fff!important;background:none!important;padding:0!important;clip-path:none!important;box-shadow:none!important;white-space:normal!important;text-wrap:balance}
+.hA .hAt small{font:600 13px/1.3 Inter,var(--sys),sans-serif;color:#F0DA98}
+.hA>button{flex:none;margin-left:auto;font:700 15px/1 Inter,var(--sys),sans-serif!important;color:#F0DA98!important;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer}
+.hA .hAx{flex:1 0 100%}
+#story .stcard .stt.hA::before{content:none!important;display:none!important}
+.stt.hA .hAt b{font-size:27px!important}
+html.light .hA{border-bottom-color:rgba(176,138,52,.55)!important}
+html.light .hA .hAt b{color:#13233F!important}
+html.light .hA .hAt small,html.light .hA>button{color:#8A6A1F!important}
+html.light :is(#deck .card,.mtg,.lfeat,.cvL) .hA .hAt b{color:#fff!important}
