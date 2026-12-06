@@ -1,0 +1,73 @@
+// Cover Story tab sweep: opens every tab and every sub-page (chips) on a phone or computer
+// and prints one line per problem it finds. No output lines starting with "PROBLEM" = clean.
+// Usage: node tools/tab_sweep.js <site_dir> [phone|desk]
+// Added Sun Dec 6 2026 (Scott OK'd) after a review found a crushed Friends card, a doubled
+// sign-in note and a grayed-out tile that the scroll check could not see.
+const {chromium, devices} = require('playwright');
+const path = require('path'), fs = require('fs');
+const dir = path.resolve(process.argv[2] || '.'), dev = process.argv[3] || 'phone';
+(async () => {
+  const b = await chromium.launch();
+  const opt = dev === 'phone' ? {...devices['iPhone 13'], deviceScaleFactor: 1} : {viewport: {width: 1280, height: 900}};
+  const c = await b.newContext({...opt, timezoneId: 'America/Chicago'});
+  const p = await c.newPage(), probs = [];
+  p.on('pageerror', e => probs.push('script error: ' + e.message.slice(0, 160)));
+  await p.route('https://site.test/**', r => {
+    const u = new URL(r.request().url());
+    const f = path.join(dir, u.pathname.replace(/^\//, '') || 'index.html');
+    const ff = fs.existsSync(f) && fs.statSync(f).isFile() ? f : path.join(dir, 'index.html');
+    r.fulfill({body: fs.readFileSync(ff), contentType: ff.endsWith('.js') ? 'application/javascript' : ff.endsWith('.css') ? 'text/css' : ff.endsWith('.json') ? 'application/json' : 'text/html'});
+  });
+  await p.goto('https://site.test/index.html');
+  await p.waitForTimeout(9000);
+  const scan = async name => {
+    await p.waitForTimeout(900);
+    const out = await p.evaluate(() => {
+      const R = [], vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05; };
+      const card = document.querySelector('.stcard.on') || document.querySelector('#story') || document.body;
+      const txt = card.innerText;
+      txt.split('\n').forEach(l => { if (/\bundefined\b|\bNaN\b|\[object |\bInfinity\b/.test(l)) R.push('bad value: "' + l.trim().slice(0, 80) + '"'); });
+      // squeezed text: a block of words forced into a very narrow column
+      card.querySelectorAll('div,span,p,small').forEach(e => {
+        if (!vis(e) || e.children.length > 3) return;
+        const t = (e.innerText || '').trim(), r = e.getBoundingClientRect();
+        if (t.length > 50 && r.width < 110 && r.height > 120 && t.split(/\s+/).length > 8) R.push('squeezed text (' + Math.round(r.width) + 'px wide): "' + t.slice(0, 50).replace(/\s+/g, ' ') + '…"');
+      });
+      // the same notice shown twice
+      const seen = {};
+      card.querySelectorAll('.soon b,.aempty b,h2,h3').forEach(e => { if (!vis(e)) return; const t = e.innerText.trim(); if (t.length > 12) { if (seen[t]) R.push('shown twice: "' + t.slice(0, 60) + '"'); seen[t] = 1; } });
+      // a tappable tile or button that looks switched off (faded) without being disabled
+      card.querySelectorAll('button,a').forEach(e => {
+        if (!vis(e) || e.disabled) return;
+        const o = +getComputedStyle(e).opacity, bs = e.querySelectorAll('b');
+        let inner = bs.length ? 0 : 1; // every bold label in it faded = the whole tile looks off (a faded losing team alone is fine)
+        bs.forEach(x => { inner = Math.max(inner, +getComputedStyle(x.parentElement).opacity); });
+        if ((o < 0.6 || inner < 0.6) && (e.innerText || '').trim().length > 12 && e.getBoundingClientRect().height > 50) R.push('looks switched off: "' + e.innerText.trim().slice(0, 40).replace(/\s+/g, ' ') + '"');
+      });
+      // pictures and icons that did not load
+      card.querySelectorAll('img').forEach(e => { if (vis(e) && e.complete && e.naturalWidth === 0) R.push('picture did not load: ' + (e.alt || e.src.split('/').pop()).slice(0, 50)); });
+      // team shields with no team letters on them
+      card.querySelectorAll('svg').forEach(e => { const r = e.getBoundingClientRect(); if (vis(e) && r.width > 30 && r.height > 30 && !e.querySelector('path,circle,rect,polygon,polyline,line,ellipse,text,use,image')) R.push('blank icon'); });
+      if (txt.trim().length < 80) R.push('page is nearly empty');
+      return [...new Set(R)].slice(0, 6);
+    });
+    out.forEach(x => probs.push(name + ': ' + x));
+  };
+  const tabs = await p.$$eval('nav [data-tab]', a => a.map(x => x.getAttribute('data-tab')));
+  const label = {today: 'Today', picks: 'Picks', wire: 'Scores', arena: 'Game Room', news: 'News'};
+  for (const t of tabs) {
+    await p.click(`nav [data-tab="${t}"]`);
+    await p.evaluate(() => window.scrollTo(0, 0));
+    const chips = await p.$$eval('.stm button', a => a.map(x => x.innerText.trim()));
+    await scan((label[t] || t) + (chips[0] ? ' › ' + chips[0] : ''));
+    for (let i = 1; i < chips.length; i++) {
+      const bt = await p.$$('.stm button');
+      await bt[i].click();
+      await p.evaluate(() => window.scrollTo(0, 0));
+      await scan((label[t] || t) + ' › ' + chips[i]);
+    }
+  }
+  [...new Set(probs)].forEach(x => console.log('PROBLEM ' + dev + ' · ' + x));
+  console.log(dev + ' tab sweep: ' + tabs.length + ' tabs, ' + (probs.length ? probs.length + ' problems' : 'no problems'));
+  await b.close();
+})().catch(e => { console.log('PROBLEM tab sweep could not run: ' + e.message.slice(0, 160)); process.exit(1); });
