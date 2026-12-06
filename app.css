@@ -5758,3 +5758,5 @@ html.light .z2chips button{border-color:rgba(19,35,63,.14);background:rgba(19,35
 html.light .z2chips button.on{background:#F0DA98;border-color:#D4B15A;color:#0B2340}
 html.light .z2sh b{color:#8A6A1F}
 html.light .z2b{background:rgba(19,35,63,.05);border-color:rgba(19,35,63,.12)}
+.lf[data-act="mybets"],.cltg{display:none!important}
+.board>.tile:has(.lf[data-act="mybets"]),.board>.tile:has(.lf[data-act="mybets"])+.vs{display:none!important}
