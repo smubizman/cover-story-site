@@ -5810,3 +5810,9 @@ html.light :is(#deck .card,.mtg,.lfeat,.cvL) .hA .hAt b{color:#fff!important}
 .bgbl{display:block;margin:3px 0 0;font:600 11px/1.2 Inter,var(--sys),sans-serif;letter-spacing:.02em;color:color-mix(in srgb,var(--fg,#EEF2F8) 60%,transparent);text-align:center;position:relative;z-index:1}
 /* v1338 (Scott, Sun Dec 6 1:08 PM): team records sit centered under the name on Game Day cards (a padded pick-line style was leaking into them) */
 html body .mtg .bgt small{display:block;padding-left:0;text-align:center}
+/* v1339 backup card */
+.csbk .csbkp{margin:10px 0 6px;font-size:13px;line-height:1.45;opacity:.85}
+.csbk .csbkb{display:block;width:100%;margin:6px 0;padding:11px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold,#E8D59A) 55%,transparent);background:transparent;color:var(--gold,#E8D59A);font:600 14px/1.2 Inter,var(--sys),sans-serif}
+.csbk .csbkt{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;font:12px/1.4 ui-monospace,Menlo,monospace;word-break:break-all}
+.csbk .csbkt[hidden],.csbk .csbkb[hidden]{display:none}
+.csnote{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;max-width:min(92vw,420px);padding:12px 16px;border-radius:14px;background:#16213a;color:#EEF2F8;border:1px solid rgba(232,213,154,.5);box-shadow:0 8px 24px rgba(0,0,0,.4);font:500 13px/1.4 Inter,system-ui,sans-serif}.csnote b{display:block;color:#E8D59A;margin-bottom:2px}

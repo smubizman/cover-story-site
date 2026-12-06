@@ -238,6 +238,18 @@
    "name": "Game Day: team records centered under the team name (v1338)",
    "code": "html body \\.mtg \\.bgt small\\{display:block;padding-left:0",
    "file": "app.css"
+  },
+  {
+   "name": "Fantasy and bracket saves mirrored to a second store and put back if wiped (v1339)",
+   "code": "var SAFE=\\[\"cs-ff-v1\",\"cs-mm26\",\"cs-cfp26r\"\\]"
+  },
+  {
+   "name": "Back up my league card on the Fantasy page (v1339)",
+   "code": "window\\.csBackupCard\\?window\\.csBackupCard\\(\\)"
+  },
+  {
+   "name": "Back up my picks card under both brackets (v1339)",
+   "code": "cfInner=function\\(\\)\\{return a\\.apply\\(this,arguments\\)\\+window\\.csBackupCard"
   }
  ]
 }

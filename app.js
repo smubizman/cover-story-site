@@ -1672,7 +1672,7 @@ function ffStarted(w){var d=ffD();return Object.keys(d.games).some(function(g){v
 function ffPage(){var d=ffD();if(!d)return'<div class="soon aempty"><b>Fantasy is warming up</b><span>Player projections post with the next update.</span></div>';
  var seg='<div class="ffseg"><button type="button" data-ff="v" data-k="week" aria-pressed="'+(FFV==="week")+'">Weekly</button><button type="button" data-ff="v" data-k="league" aria-pressed="'+(FFV==="league")+'">My League</button></div>';
  var body=FFV==="league"?ffLeague():(FFSLOT>=0?ffList("week"):ffWeekly()+'<details class="ffcard"><summary><b>🔎 All players this week</b><span>projections and salaries</span></summary>'+ffList("week")+"</details>");
- return seg+body+'<p class="ffsrc">Projections: our model (recent usage, betting-line team totals, opponent defense, injuries)'+(Object.keys(d.pl).some(function(k){return d.pl[k].es!=null})?", blended with ESPN’s for top players":"")+". Range = likely low–high week. Updated "+esc(dayWord(d.upd)+" "+tm(d.upd))+". Just for fun: no money, no prizes.</p>"}
+ return seg+body+'<p class="ffsrc">Projections: our model (recent usage, betting-line team totals, opponent defense, injuries)'+(Object.keys(d.pl).some(function(k){return d.pl[k].es!=null})?", blended with ESPN’s for top players":"")+". Range = likely low–high week. Updated "+esc(dayWord(d.upd)+" "+tm(d.upd))+". Just for fun: no money, no prizes.</p>"+(window.csBackupCard?window.csBackupCard():"")}
 function ffTile(){try{var d=ffD();if(!d)return"Weekly + season";var me=ffMe(),x=me.wk[String(d.week)],n=x&&x.lu?x.lu.filter(function(y){return y}).length:0;return"Week "+d.week+" · "+(n>=d.slots.length?"lineup set":n?n+" of "+d.slots.length+" picked":"set lineup")}catch(e){return"Weekly + season"}}
 function ffStory(){if(PUB)return[];try{ffInit()}catch(e){}return[["Fantasy",'<section class="wire arena"><div class="ffw">'+ffPage()+"</div></section>","s3 sta","fantasy","Fantasy Football"]]}
 document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("[data-ff]");if(!el||el.disabled)return;var a=el.getAttribute("data-ff"),k=el.getAttribute("data-k"),i=+el.getAttribute("data-i");e.preventDefault();
@@ -2360,3 +2360,47 @@ try{new MutationObserver(soon).observe(document.documentElement,{childList:true,
 document.addEventListener("DOMContentLoaded",soon);setTimeout(soon,300);setTimeout(soon,1500)})();
 
 document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("[data-lbs]");if(!el)return;e.preventDefault();e.stopPropagation();LBS=el.getAttribute("data-lbs");render()},true);
+
+/* v1339 (Scott OK, Sun Dec 6 2026 2:40 PM, after his fantasy league and lineup vanished from the phone):
+   keep the league, lineups and bracket picks safe. (1) ask the browser to keep this site's saved data,
+   (2) mirror those saves to a second store (IndexedDB) and put them back if the main one is wiped,
+   (3) check every save stuck and warn if not, (4) a backup code he can save and restore on any device. */
+(function(){
+function note(t,x){try{if(typeof toast==="function")return toast(t,x)}catch(e){}try{var d=document.createElement("div");d.className="csnote";d.innerHTML="<b></b><span></span>";d.firstChild.textContent=t;d.lastChild.textContent=x;document.body.appendChild(d);setTimeout(function(){d.remove()},4200)}catch(e){}}
+function ffReset(){try{if(typeof FF!=="undefined")FF.me=null}catch(e){}}
+var SAFE=["cs-ff-v1","cs-mm26","cs-cfp26r"],IDB=null;
+function isSafe(k){return SAFE.indexOf(k)>=0||/^cs-ffc-/.test(k)}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function idb(){if(IDB)return IDB;IDB=new Promise(function(ok,no){try{var r=indexedDB.open("cs-safe",1);r.onupgradeneeded=function(){r.result.createObjectStore("kv")};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}}catch(e){no(e)}});return IDB}
+function idbPut(k,v){idb().then(function(d){var t=d.transaction("kv","readwrite");v==null?t.objectStore("kv").delete(k):t.objectStore("kv").put(v,k)}).catch(function(){})}
+function idbAll(){return idb().then(function(d){return new Promise(function(ok){var o={},t=d.transaction("kv","readonly"),s=t.objectStore("kv"),c=s.openCursor();c.onsuccess=function(){var x=c.result;if(x){o[x.key]=x.value;x.continue()}else ok(o)};c.onerror=function(){ok(o)}})}).catch(function(){return{}})}
+var warned=0;
+try{var P=Storage.prototype,set0=P.setItem,rm0=P.removeItem;
+P.setItem=function(k,v){var err=null;try{set0.call(this,k,v)}catch(e){err=e}
+ if(this===window.localStorage&&isSafe(k)){idbPut(k,String(v));var back=null;try{back=window.localStorage.getItem(k)}catch(e){}
+  if(back!==String(v)&&!warned){warned=1;try{note("Not saved on this phone","Your fantasy or bracket change didn’t stick. Tap Back up my league in the Game Room to keep a copy.")}catch(e){}}}
+ if(err)throw err};
+P.removeItem=function(k){rm0.call(this,k);if(this===window.localStorage&&isSafe(k))idbPut(k,null)}}catch(e){}
+// put back anything the main store lost; mirror anything only the main store has
+idbAll().then(function(o){var put=0;
+ Object.keys(o).forEach(function(k){if(!isSafe(k))return;var cur=null;try{cur=localStorage.getItem(k)}catch(e){}if(cur==null&&o[k]!=null){try{localStorage.setItem(k,o[k]);put++}catch(e){}}});
+ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(isSafe(k)&&o[k]==null)idbPut(k,localStorage.getItem(k))}
+ if(put){ffReset();try{if(!sessionStorage.getItem("cs-restored")){sessionStorage.setItem("cs-restored","1");location.reload()}}catch(e){}}});
+function pack(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(isSafe(k))o[k]=localStorage.getItem(k)}return"CS1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function unpack(s){s=String(s||"").trim().replace(/\s+/g,"");if(s.indexOf("CS1:")!==0)throw 0;var o=JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))));var n=0;Object.keys(o).forEach(function(k){if(isSafe(k)&&typeof o[k]==="string"){localStorage.setItem(k,o[k]);n++}});return n}
+window.csBackupCard=function(t){
+ return '<details class="ffcard csbk"><summary><b>💾 '+(t||"Back up my league")+'</b><span>Keep a copy of your league, lineups and bracket picks</span></summary>'
+ +'<p class="csbkp">Your league is saved on this device. Save this code in Notes; paste it below on any phone or computer to bring everything back.</p>'
+ +'<button type="button" class="csbkb" data-csbk="make">Make my backup code</button><textarea class="csbkt csbkout" readonly rows="3" hidden></textarea>'
+ +'<button type="button" class="csbkb" data-csbk="copy" hidden>Copy code</button>'
+ +'<p class="csbkp"><b>Restore</b> · paste a backup code</p><textarea class="csbkt csbkin" rows="3" placeholder="CS1:…"></textarea>'
+ +'<button type="button" class="csbkb" data-csbk="load">Restore from code</button></details>'};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-csbk]");if(!b)return;e.preventDefault();var a=b.getAttribute("data-csbk"),K=b.closest(".csbk");
+ if(a==="make"){var t=K.querySelector(".csbkout");t.value=pack();t.hidden=false;var c=K.querySelector('[data-csbk="copy"]');if(c)c.hidden=false;t.select()}
+ if(a==="copy"){var t2=K.querySelector(".csbkout");try{navigator.clipboard.writeText(t2.value).then(function(){note("Copied","Paste it into Notes to keep it.")},function(){t2.select()})}catch(x){t2.select()}}
+ if(a==="load"){try{var n=unpack(K.querySelector(".csbkin").value);ffReset();note("Restored","Brought back "+n+" saved item"+(n===1?"":"s")+".");setTimeout(function(){location.reload()},900)}catch(x){note("That code didn’t work","Copy the whole code, starting with CS1:")}}
+},true);
+})();
+
+/* v1339: the same backup card under both brackets (Scott: keep all the bracket information too) */
+(function(){try{var a=cfInner;cfInner=function(){return a.apply(this,arguments)+window.csBackupCard("Back up my picks")}}catch(e){}try{var b=mmInner;mmInner=function(){return b.apply(this,arguments)+window.csBackupCard("Back up my picks")}}catch(e){}})();
