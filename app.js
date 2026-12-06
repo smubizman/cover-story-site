@@ -2289,6 +2289,22 @@ var LNALL=0;document.addEventListener("click",function(e){var b=e.target.closest
 epRadar=function(){return""};
 (function(){var _b=buyList;buyList=function(){var h=_b(),x=lnSec();if(!x)return h;var k=h.indexOf('</div><aside class="side"');return k<0?h+x:h.slice(0,k)+x+h.slice(k)}})();
 
+/* v1330 Today's Leans redesign (Scott, Sun Dec 6 8:58 AM, "go with your pick"): sport chips, ball icons, team shields, the leaned team bright with a pill in its colors */
+var LNSP="all",LNBALL={soc:"⚽",nfl:"🏈",cfb:"🏈",nba:"🏀",cbb:"🏀",nhl:"🏒",mlb:"⚾",golf:"⛳"};
+function lnSide(g){var a=String(g.ats||""),an=String(g.an||""),hn=String(g.hn||"");if(hn&&a.indexOf(hn)===0&&(!an||a.indexOf(an)!==0||hn.length>=an.length))return"h";if(an&&a.indexOf(an)===0)return"a";return""}
+function lnRow(g){GC.push(g);var k=GC.length-1,s=/Strong|Moderate/.test(String(g.tier||""))?2:1,sd=lnSide(g),ca=colors(g.sp,g.a,g.ac),ch=colors(g.sp,g.h,g.hc),nm=sd==="h"?g.hn:sd==="a"?g.an:"",line=nm?String(g.ats).slice(String(nm).length).trim():String(g.ats||""),lab=sd?((sd==="h"?g.h:g.a)+" "+line):line,lc=sd==="h"?ch:ca;
+ return'<button type="button" class="z2r" data-act="game" data-k="'+k+'"><span class="z2b" aria-hidden="true">'+(LNBALL[g.sp]||"•")+'</span><span class="z2g"><span class="z2t'+(sd!=="h"?" on":"")+'"><i class="z2s">'+shield(g.a,ca)+'</i><b>'+esc(g.an)+'</b></span><span class="z2t'+(sd!=="a"?" on":"")+'"><i class="z2s">'+shield(g.h,ch)+'</i><b>'+esc(g.hn)+'</b></span></span><span class="z2r2"><small>'+esc(tm(g.start))+'</small><em class="z2p'+(s===2?" s2":"")+'" style="--lc:'+esc(sd?lc.team:"#133A66")+'">'+esc(lab)+'</em>'+(s===2?'<small class="z2st">Strong lean</small>':"")+"</span></button>"}
+lnSec=function(){try{var now=Date.now(),td=dkey(now),lab="Today’s Leans",G=games().filter(function(g){var t=Date.parse(g.start);return g.ats&&!g.buy&&t>now-10*6e4&&dkey(t)===td&&!(g.res&&g.res.chip&&g.res.chip!=="Pending")});
+ if(!G.length){var tm2=dkey(new Date(now+864e5));G=games().filter(function(g){return g.ats&&!g.buy&&dkey(Date.parse(g.start))===tm2});if(!G.length)return"";lab="Tomorrow’s Leans"}
+ var st=function(g){return/Strong|Moderate/.test(String(g.tier||""))?2:1};G.sort(function(a,b){return st(b)-st(a)||Date.parse(a.start)-Date.parse(b.start)});
+ var S=J(D.apSummary)||{},rec=String(S.atsAll||"").split("–"),rs=rec.length>=2?(rec[0]+"–"+rec[1]+" ("+Math.round(100*+rec[0]/((+rec[0]+ +rec[1])||1))+"%)"):"";
+ var by={},ord=[];G.forEach(function(g){if(!by[g.sp]){by[g.sp]=[];ord.push(g.sp)}by[g.sp].push(g)});if(LNSP!=="all"&&!by[LNSP])LNSP="all";
+ var nm=function(sp){return SPL[sp]||String(sp).toUpperCase()};
+ var chips='<div class="z2chips" role="tablist"><button type="button" data-act="lnsp" data-k="all" class="'+(LNSP==="all"?"on":"")+'">All <u>'+G.length+"</u></button>"+ord.map(function(sp){return'<button type="button" data-act="lnsp" data-k="'+sp+'" class="'+(LNSP===sp?"on":"")+'">'+(LNBALL[sp]||"")+" "+esc(nm(sp).replace("College ","C"))+" <u>"+by[sp].length+"</u></button>"}).join("")+"</div>";
+ var body=ord.filter(function(sp){return LNSP==="all"||LNSP===sp}).map(function(sp){var L=by[sp],cap=LNSP==="all"?4:99;return'<div class="z2sh"><span aria-hidden="true">'+(LNBALL[sp]||"")+'</span><b>'+esc(nm(sp))+'</b><small>'+L.length+(L.length===1?" game":" games")+'</small></div><div class="zll">'+L.slice(0,cap).map(lnRow).join("")+"</div>"+(L.length>cap?'<button type="button" class="zlmore" data-act="lnsp" data-k="'+sp+'">Show all '+L.length+" "+esc(nm(sp))+" ›</button>":"")}).join("");
+ return'<div class="zlx"><div class="ephd"><b>🎯 '+lab+'</b><small>'+G.length+(G.length===1?" game":" games")+(rs?" · season "+esc(rs):"")+'</small></div><p class="epnote">The model’s side on every game we price. Not Buy List picks, just where we lean.</p>'+chips+body+"</div>"}catch(e){return""}};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-act="lnsp"]');if(!b)return;e.preventDefault();e.stopPropagation();LNSP=b.getAttribute("data-k")||"all";var y=window.scrollY;render();try{var x=document.querySelector(".zlx");if(x&&b.classList.contains("zlmore"))x.scrollIntoView({block:"start"});else window.scrollTo(0,y)}catch(e2){}},true);
+
 load();
 })();
 
