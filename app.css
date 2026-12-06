@@ -5774,3 +5774,9 @@ html.light .hA{border-bottom-color:rgba(176,138,52,.55)!important}
 html.light .hA .hAt b{color:#13233F!important}
 html.light .hA .hAt small,html.light .hA>button{color:#8A6A1F!important}
 html.light :is(#deck .card,.mtg,.lfeat,.cvL) .hA .hAt b{color:#fff!important}
+.spb{font-style:normal;display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:linear-gradient(160deg,#F7E7B4,#D4B15A);font-size:17px;line-height:1;margin-right:10px;vertical-align:middle;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.hscr{display:flex!important;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 12px;margin:0 -2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.hscr::-webkit-scrollbar{display:none}
+.hscr>*{flex:0 0 86%!important;max-width:86%!important;scroll-snap-align:start;margin:0!important;min-width:0}
+@media(min-width:900px){.hscr>*{flex:0 0 calc(33.333% - 8px)!important;max-width:calc(33.333% - 8px)!important}}
+.wl .hscr{grid-column:1/-1;min-width:0}
