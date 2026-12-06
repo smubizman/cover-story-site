@@ -29,6 +29,10 @@ norm () { sed -E 's/[0-9]+(\.[0-9]+)?/#/g' "$1" | sort -u; }
   ERR_A=$(grep -o 'errors: .*' "$W/after.phone" "$W/after.guard" 2>/dev/null | sed 's/.*errors: //' | sort -u)
   NEW_ERR=$(comm -13 <(echo "$ERR_B" | grep -v '^none$') <(echo "$ERR_A" | grep -v '^none$'))
   CANT=$(grep -h -E 'could not run|^guard could not' "$W"/after.* || true)
+  STAMP=$(cd "$A" && python3 -I -c "import hashlib;print(hashlib.md5(open('app.js','rb').read()+open('app.css','rb').read()).hexdigest()[:8])")
+  N=$(grep -o "$STAMP" "$A/index.html" | wc -l); grep -q "\"$STAMP\"" "$A/version.json" || N=0
+  [ "$N" -ge 3 ] || CANT="$CANT${CANT:+
+}version stamp out of step: index.html/version.json should say $STAMP (phones would not get the new version)"
   echo "Don't-break list (after): $(tail -1 "$W/after.guard")"
   [ -n "$NEW_MISSING" ] && { echo; echo "WORKED BEFORE, MISSING NOW:"; echo "$NEW_MISSING" | sed 's/^MISSING */  - /'; }
   [ -n "$NEW_SWEEP" ]   && { echo; echo "NEW PROBLEMS ON THE TAB SWEEP:"; echo "$NEW_SWEEP" | sed 's/^/  - /'; }

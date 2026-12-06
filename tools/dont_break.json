@@ -223,6 +223,12 @@
   {
    "name": "Pick'em shows the final as soon as ESPN has it (v1329)",
    "code": "g\\.final\\|\\|\\(function\\(\\)\\{try\\{return espnFin\\(g\\)"
+  },
+  {
+   "name": "Today: sport stripe on game cards matches Picks headers, ball + gold name (v1336)",
+   "page": "today",
+   "sel": ".mtsp.v1336 b",
+   "text": "^(NFL|NBA|NHL|MLB|WNBA|Soccer|Golf|College Football|College Basketball|Women’s College Basketball)$"
   }
  ]
 }
