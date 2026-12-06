@@ -3681,7 +3681,7 @@ html:has(.story.scm),html:has(.story.scm) body{overscroll-behavior-y:auto!import
 .pgw{display:grid;gap:12px}
 @media(min-width:900px){.pgw{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pgc{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;border:1px solid rgba(240,218,152,.28);background:radial-gradient(120% 140% at 0% 0%,rgba(29,79,160,.55),transparent 60%),#0B1C36;cursor:pointer;min-height:84px}
-.pgc.hot{border-color:#F0DA98}
+.pgc.pghot{border-color:#F0DA98}
 .pgi{font-size:34px;flex:none}.pgt{flex:1;min-width:0}.pgt b{display:block;font:700 20px/1.15 Newsreader,Georgia,serif;color:#F3E3B0}.pgt small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:#C9D6E8}.pgc em{font-style:normal;font-size:24px;color:#E6C877}
 .pkh{margin:18px 0 6px;font:700 18px/1.2 Newsreader,Georgia,serif;color:#F3E3B0}
 .pksub .agseg,.pkst .agseg{display:none}
@@ -5721,15 +5721,15 @@ html.light .dots button,html.light :is(#deck .card,.mtg,.lfeat,.cvL) .dots butto
 .epl span i{font-style:normal;font-weight:700;margin-right:4px}.epl .ok i{color:var(--up)}.epl .no i{color:var(--dn)}
 .deck .card.none{justify-content:center;gap:10px}
 
-.lvx{margin-top:16px;display:flex;flex-direction:column;gap:8px;text-align:left}
-.lvl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.lvr{display:flex;align-items:center;gap:10px;padding:10px 12px;background:none;border:0;border-top:1px solid var(--line);color:var(--fg);text-align:left;font:inherit;cursor:pointer;width:100%}
-.lvr:first-child{border-top:0}
-.lvt{flex:0 0 64px;display:flex;flex-direction:column;font-size:12px;color:var(--soft)}
-.lvt .lvsp{font-size:10.5px;letter-spacing:.06em;color:var(--mut);background:none;padding:0;border:0;width:auto;height:auto}
-.lvm{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
-.lvm b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lvm small{font-size:12.5px;color:var(--soft)}
-.lvs{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
-.lvs.s2{color:var(--gold2);border-color:rgba(212,177,90,.55)}
-.lvmore{align-self:center;background:none;border:0;color:var(--gold2);font:inherit;font-weight:600;cursor:pointer;padding:6px}
+.zlx{margin-top:16px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.zll{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.zlr{display:flex;align-items:center;gap:10px;padding:10px 12px;background:none;border:0;border-top:1px solid var(--line);color:var(--fg);text-align:left;font:inherit;cursor:pointer;width:100%}
+.zlr:first-child{border-top:0}
+.zlt{flex:0 0 64px;display:flex;flex-direction:column;font-size:12px;color:var(--soft)}
+.zlt .zlsp{font-size:10.5px;letter-spacing:.06em;color:var(--mut);background:none;padding:0;border:0;width:auto;height:auto}
+.zlm{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.zlm b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zlm small{font-size:12.5px;color:var(--soft)}
+.zls{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.zls.s2{color:var(--gold2);border-color:rgba(212,177,90,.55)}
+.zlmore{align-self:center;background:none;border:0;color:var(--gold2);font:inherit;font-weight:600;cursor:pointer;padding:6px}
