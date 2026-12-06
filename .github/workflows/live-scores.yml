@@ -1,0 +1,32 @@
+# Backup live scores for the Cover Story website (approved by Scott, Sun Dec 6 2026).
+# Every 5 minutes: copy ESPN's free scoreboards into live.json on the "live" branch.
+# The site reads it only when a browser cannot reach ESPN (for example, behind a VPN).
+name: live scores
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: live-scores
+  cancel-in-progress: true
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: tools
+      - name: Build live.json
+        run: mkdir -p out && python3 tools/live_feed.py out/live.json
+      - name: Publish to the live branch
+        run: |
+          cd out
+          git init -q
+          git checkout -q -b live
+          git add live.json
+          git -c user.name="cover-story-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "live scores"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" live
