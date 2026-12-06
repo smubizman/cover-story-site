@@ -233,6 +233,11 @@
   {
    "name": "Game Day: live games keep the chance bar, from ESPN's live win chance (v1337)",
    "code": "else if\\(L&&!L\\.fin9&&L\\.wp.{0,200}Live chance to win \\(ESPN\\)"
+  },
+  {
+   "name": "Game Day: team records centered under the team name (v1338)",
+   "code": "html body \\.mtg \\.bgt small\\{display:block;padding-left:0",
+   "file": "app.css"
   }
  ]
 }

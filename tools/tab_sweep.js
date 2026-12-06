@@ -48,6 +48,21 @@ const dir = path.resolve(process.argv[2] || '.'), dev = process.argv[3] || 'phon
       card.querySelectorAll('img').forEach(e => { if (vis(e) && e.complete && e.naturalWidth === 0) R.push('picture did not load: ' + (e.alt || e.src.split('/').pop()).slice(0, 50)); });
       // team shields with no team letters on them
       card.querySelectorAll('svg').forEach(e => { const r = e.getBoundingClientRect(); if (vis(e) && r.width > 30 && r.height > 30 && !e.querySelector('path,circle,rect,polygon,polyline,line,ellipse,text,use,image')) R.push('blank icon'); });
+      // game cards: every team has a record, centered under its name (added Sun Dec 6 2026 after UTSA showed no record and records sat off center)
+      card.querySelectorAll('.bug .bgt').forEach(e => {
+        if (!vis(e)) return;
+        const nm = e.querySelector('b'), rc = e.querySelector('small');
+        const who = (nm && nm.innerText.trim()) || '?';
+        if (!rc || !rc.innerText.trim()) { if (!e.closest('.lfeat,.golf')) R.push('team with no record: ' + who); return; }
+        const a = nm.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(rc); const b = r.getBoundingClientRect();
+        if (a.width && b.width && Math.abs((a.left + a.width / 2) - (b.left + b.width / 2)) > 5) R.push('record off center under ' + who + ' (' + Math.round((b.left + b.width / 2) - (a.left + a.width / 2)) + 'px)');
+      });
+      // a game that has a betting line but no chance bar
+      card.querySelectorAll('.mtg').forEach(e => {
+        if (!vis(e) || !e.querySelector('.bgm.pre') || e.querySelector('.bgb')) return;
+        const c2 = e.cloneNode(true); c2.querySelectorAll('.mtm,.mtsp,.nxinfo').forEach(x => x.remove());
+        if (/\b[A-Z]{2,5} ?[−+-]\d/.test(c2.textContent)) R.push('game with a line but no chance bar: ' + e.innerText.replace(/\s+/g, ' ').slice(0, 40));
+      });
       if (txt.trim().length < 80) R.push('page is nearly empty');
       return [...new Set(R)].slice(0, 6);
     });

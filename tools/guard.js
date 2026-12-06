@@ -34,7 +34,7 @@ const list = JSON.parse(fs.readFileSync(process.argv[3] || path.join(__dirname, 
   const APP = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
   for (const it of list) {
     let res;
-    if (it.code) { res = new RegExp(it.code).test(APP) ? 'OK' : 'MISSING (rule no longer in app.js)'; if (res !== 'OK') bad++; console.log((res === 'OK' ? 'OK      ' : 'MISSING ') + it.name + (res === 'OK' ? '' : '  ' + res.slice(8))); continue; }
+    if (it.code) { res = new RegExp(it.code).test(it.file ? fs.readFileSync(path.join(dir, it.file), 'utf8') : APP) ? 'OK' : 'MISSING (rule no longer in app.js)'; if (res !== 'OK') bad++; console.log((res === 'OK' ? 'OK      ' : 'MISSING ') + it.name + (res === 'OK' ? '' : '  ' + res.slice(8))); continue; }
     try {
       await go(it.page);
       res = await p.evaluate(({sel, text, min, absent, optional}) => {

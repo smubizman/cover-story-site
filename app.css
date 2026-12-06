@@ -5808,3 +5808,5 @@ html.light :is(#deck .card,.mtg,.lfeat,.cvL) .hA .hAt b{color:#fff!important}
 
 /* v1337 live chance caption */
 .bgbl{display:block;margin:3px 0 0;font:600 11px/1.2 Inter,var(--sys),sans-serif;letter-spacing:.02em;color:color-mix(in srgb,var(--fg,#EEF2F8) 60%,transparent);text-align:center;position:relative;z-index:1}
+/* v1338 (Scott, Sun Dec 6 1:08 PM): team records sit centered under the name on Game Day cards (a padded pick-line style was leaking into them) */
+html body .mtg .bgt small{display:block;padding-left:0;text-align:center}

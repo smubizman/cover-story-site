@@ -150,10 +150,11 @@ def golf_now(now):
 SPATH = {"nfl": "football/nfl", "cfb": "football/college-football", "nba": "basketball/nba", "nhl": "hockey/nhl",
          "cbb": "basketball/mens-college-basketball", "mlb": "baseball/mlb"}
 TINFO = {}
-def tinfo(sp, abbr):
+def tinfo(sp, abbr, tid=None):
     k = sp + ":" + abbr
     if k not in TINFO:
-        d = get(B + SPATH[sp] + "/teams/" + abbr.lower()) or {}
+        # ESPN's team id works for every team; the abbreviation fails for some (UTSA, Sun Dec 6 2026: no record on the card)
+        d = (get(B + SPATH[sp] + "/teams/" + str(tid)) if tid else None) or get(B + SPATH[sp] + "/teams/" + abbr.lower()) or {}
         t = d.get("team") or {}
         items = ((t.get("record") or {}).get("items") or [])
         TINFO[k] = {"color": t.get("color"), "rec": (items[0].get("summary") if items else "")}
@@ -190,8 +191,8 @@ def next_games(now):
             bc = c.get("broadcasts") or []
             tv = ", ".join((b.get("media") or {}).get("shortName") or "" for b in bc if (b.get("media") or {}).get("shortName"))[:30]
             A, Hm = team(cs["away"]), team(cs["home"])
-            for T in (A, Hm):  # record and color for both teams (Scott, Sat Dec 5 7:24 AM: the next-game cards looked empty)
-                info = tinfo(sp, T["abbr"])
+            for T, X in ((A, cs["away"]), (Hm, cs["home"])):  # record and color for both teams (Scott, Sat Dec 5 7:24 AM: the next-game cards looked empty)
+                info = tinfo(sp, T["abbr"], (X.get("team") or {}).get("id"))
                 if info.get("color"):
                     T["team"] = "#" + info["color"]
                 if info.get("rec"):
