@@ -1,32 +1,36 @@
 # Backup live scores for the Cover Story website (approved by Scott, Sun Dec 6 2026).
-# Every 5 minutes: copy ESPN's free scoreboards into live.json on the "live" branch.
-# The site reads it only when a browser cannot reach ESPN (for example, behind a VPN).
+# GitHub starts scheduled jobs late and unevenly, so each run stays up for about 55 minutes
+# and refreshes live.json every 3 minutes; the next run waits in line and takes over.
+# Public repo: GitHub Actions minutes are free. The site reads this only when a browser
+# cannot reach ESPN (for example, behind a VPN).
 name: live scores
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
   group: live-scores
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   feed:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 59
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           sparse-checkout: tools
-      - name: Build live.json
-        run: mkdir -p out && python3 tools/live_feed.py out/live.json
-      - name: Publish to the live branch
+      - name: Refresh live.json every 3 minutes for about 55 minutes
         run: |
-          cd out
-          git init -q
-          git checkout -q -b live
-          git add live.json
-          git -c user.name="cover-story-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "live scores"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" live
+          end=$(( $(date +%s) + 55*60 ))
+          mkdir -p out && cd out && git init -q && git checkout -q -b live
+          while [ "$(date +%s)" -lt "$end" ]; do
+            if python3 ../tools/live_feed.py live.json; then
+              git add live.json
+              git -c user.name="cover-story-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "live scores" --amend --allow-empty 2>/dev/null || git -c user.name="cover-story-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "live scores"
+              git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" live || echo "push failed, will retry"
+            fi
+            sleep 180
+          done
