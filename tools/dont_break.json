@@ -229,6 +229,10 @@
    "page": "today",
    "sel": ".mtsp.v1336 b",
    "text": "^(NFL|NBA|NHL|MLB|WNBA|Soccer|Golf|College Football|College Basketball|Women’s College Basketball)$"
+  },
+  {
+   "name": "Game Day: live games keep the chance bar, from ESPN's live win chance (v1337)",
+   "code": "else if\\(L&&!L\\.fin9&&L\\.wp.{0,200}Live chance to win \\(ESPN\\)"
   }
  ]
 }

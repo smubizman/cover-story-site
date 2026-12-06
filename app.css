@@ -5805,3 +5805,6 @@ html.light :is(#deck .card,.mtg,.lfeat,.cvL) .hA .hAt b{color:#fff!important}
 .mtg.hasb>.mtsp.v1336,.mtsp.v1336{justify-content:flex-start!important;gap:8px!important;padding:7px 12px!important;background:linear-gradient(180deg,rgba(10,20,42,.96),rgba(10,20,42,.88))!important;border-bottom:1px solid rgba(212,177,90,.45)!important;color:#E6C877!important;font:700 15px/1.2 var(--disp)!important;letter-spacing:.01em!important;text-transform:none!important}
 .mtsp.v1336 b{font:inherit;color:#E6C877!important;-webkit-text-fill-color:currentColor;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mtsp.v1336 i{font-style:normal;font-size:16px;line-height:1;display:inline-flex;flex:none}
+
+/* v1337 live chance caption */
+.bgbl{display:block;margin:3px 0 0;font:600 11px/1.2 Inter,var(--sys),sans-serif;letter-spacing:.02em;color:color-mix(in srgb,var(--fg,#EEF2F8) 60%,transparent);text-align:center;position:relative;z-index:1}
