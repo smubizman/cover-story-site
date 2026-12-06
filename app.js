@@ -2331,6 +2331,24 @@ function sball(sp){return BALL9[sp]?'<i class="spb" aria-hidden="true">'+BALL9[s
 function scWrap(){try{document.querySelectorAll(".wire .wl .lsec:not([data-w])").forEach(function(h){h.setAttribute("data-w","1");var n=h.nextElementSibling,L=[];while(n&&!n.classList.contains("lsec")&&!n.classList.contains("wday")&&!n.classList.contains("hscr")&&!/^(P|H4|H3)$/.test(n.tagName)){L.push(n);n=n.nextElementSibling}if(L.length<1)return;var row=document.createElement("div");row.className="hscr";h.after(row);L.forEach(function(x){row.appendChild(x)})})}catch(e){}}
 (function(){var q=0;try{new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(function(){q=0;scWrap()})}}).observe(document.body,{childList:true,subtree:true})}catch(e){}})();
 
+/* v1335 CFP Bracket drawn as a real bracket like March Madness (Scott, Sun Dec 6 12:17 PM), with "List with notes" one tap away; plus a right-picks count, you vs the model */
+function cfBRow(k,t,o,pk,lk){var T=CFP.teams[t],sel=pk[k]===t,cls="mmbt"+(sel?" on":""),mk="";if(sel&&CFACT.w[k]){cls+=CFACT.w[k]===t?" ok":" no";mk=CFACT.w[k]===t?'<i class="mmok">✓</i>':'<i class="mmno">✗</i>'}
+ var pr=o?cfP(k,t,o):null,mb=CFMODEL[k]===t&&o?'<i class="cfbm" title="The model’s pick">M</i>':"";
+ return'<button type="button" class="'+cls+'"'+(lk?" disabled":"")+' data-cf="pick" data-k="'+k+'" data-t="'+t+'"><small>'+T.seed+"</small><b>"+esc(T.n)+"</b>"+mb+mk+(pr!=null?"<em>"+mmPct(pr)+"</em>":"")+"</button>"}
+function cfBGame(k,pk,lk){var t=cfTeams(k,pk),r=cfR(k),h='<div class="mmbg">';[0,1].forEach(function(j){h+=t[j]?cfBRow(k,t[j],t[1-j],pk,lk):'<div class="mmbt tbd"><b class="cfbtbd">'+(r===2?"First-round winner":"Winner")+"</b></div>"});if(CFACT.g[k]){var g=CFACT.g[k];h+='<div class="mmbr8">'+esc(CFP.teams[g.w].ab)+" "+g.ws+"–"+g.ls+" "+esc(CFP.teams[g.l].ab)+"</div>"}return h+"</div>"}
+function cfBracket(pk,lk){var c=pk["4-0"],cols=[[1,[["1-0"],["1-1"],["1-2"],["1-3"]]],[2,[["2-0","2-1"],["2-2","2-3"]]],[3,[["3-0","3-1"]]],[4,[["4-0"]]]];
+ var h='<div class="mmbw cfbw"><div class="mmbx cfbx">'+cols.map(function(cl){var r=cl[0];return'<div class="mmbc r'+r+'"><h4 class="mmrh">'+CFR[r-1][0]+'<small class="cfrd">'+CFR[r-1][1]+'</small></h4><div class="mmbs">'+cl[1].map(function(pr){return'<div class="mmpair'+(pr.length===1?" solo":"")+'">'+pr.map(function(k){return'<div class="mmslot">'+cfBGame(k,pk,lk)+"</div>"}).join("")+"</div>"}).join("")+(r===4&&c?'<div class="cfbch">'+shield(CFP.teams[c].ab,{team:CFP.teams[c].c,ink:"#FFFFFF"})+"<b>"+esc(CFP.teams[c].n)+"</b><small>Your champion</small></div>":"")+"</div></div>"}).join("")+"</div></div>";
+ return h+'<p class="mmfine mmswipe">Swipe sideways for later rounds. Tap a team to pick it. M marks the model’s pick.</p>'}
+function cfRight(pk){var y=0,m=0,n=0;cfKeys().forEach(function(k){var w=CFACT.w[k];if(!w)return;n++;if(pk[k]===w)y++;if(CFMODEL[k]===w)m++});return{y:y,m:m,n:n}}
+(function(){var _i=cfInner;cfInner=function(){var h=_i(),pk=CFS.picks,lk=cfLocked(),R=cfRight(pk);
+ var lay='<div class="mmlay cflay"><button type="button" class="mmseg'+(CFS.lay!=="list"?" on":"")+'" data-cfl="br">Bracket</button><button type="button" class="mmseg'+(CFS.lay==="list"?" on":"")+'" data-cfl="list">List with notes</button></div>';
+ var vs=R.n?'<div class="cfvs"><b>Right picks</b><span>You <strong>'+R.y+"</strong> of "+R.n+"</span><span>Model <strong>"+R.m+"</strong> of "+R.n+"</span></div>":'<div class="cfvs"><b>Right picks</b><span>You vs the model, counted as each game ends</span></div>';
+ var a=h.indexOf('<div class="mmrg cfrg">'),b=h.indexOf('<div class="mmodds">');if(a<0||b<0)return h;
+ return h.slice(0,a)+vs+lay+'<div class="cfonly-b'+(CFS.lay==="list"?" off":"")+'">'+cfBracket(pk,lk)+'</div><div class="cfonly-l'+(CFS.lay==="list"?" on":"")+'">'+h.slice(a,b)+"</div>"+h.slice(b)}})();
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cfl]");if(!b)return;e.preventDefault();e.stopPropagation();CFS.lay=b.getAttribute("data-cfl")==="list"?"list":"br";cfSave();var box=document.getElementById("cfbox");if(box){var y=window.scrollY;box.innerHTML=cfInner();window.scrollTo(0,y)}},true);
+/* March Madness: the same right-picks count once results show */
+(function(){var _i=mmInner;mmInner=function(){var h=_i();try{if(!MMS.reveal)return h;var pk=MMS.picks,mp=mmFill("model",MMS.pool),y=0,m=0,n=0;mmKeys().forEach(function(k){var w=MMACT.w[k];if(!w)return;n++;if(pk[k]===w)y++;if(mp[k]===w)m++});var vs='<div class="cfvs"><b>Right picks</b><span>You <strong>'+y+"</strong> of "+n+"</span><span>Model <strong>"+m+"</strong> of "+n+"</span></div>";return h.replace('<div class="mmlay">',vs+'<div class="mmlay">')}catch(e){return h}}})();
+
 load();
 })();
 

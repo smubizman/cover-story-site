@@ -5787,3 +5787,16 @@ html.light :is(#deck .card,.mtg,.lfeat,.cvL) .hA .hAt b{color:#fff!important}
 .hscr>*{flex:0 0 86%!important;max-width:86%!important;scroll-snap-align:start;margin:0!important;min-width:0}
 @media(min-width:900px){.hscr>*{flex:0 0 calc(33.333% - 8px)!important;max-width:calc(33.333% - 8px)!important}}
 .wl .hscr{grid-column:1/-1;min-width:0}
+.cflay{display:flex!important;margin:10px 0 8px}
+.cfonly-b.off{display:none}.cfonly-l{display:none}.cfonly-l.on{display:block}
+.cfbx{grid-template-columns:repeat(4,168px)!important}
+.cfbx .mmbs{justify-content:space-around}
+.cfbx .r1 .mmpair::after{top:50%!important;bottom:auto!important;height:0;border-left:0;border-right:0!important;border-bottom:0;border-radius:0!important;border-top:1.5px solid var(--gold)}
+.cfbx .r4 .mmbs{justify-content:center}
+.cfbm{font-style:normal;font:700 9.5px/1 Inter,var(--sys),sans-serif;color:#0B2340;background:#F0DA98;border-radius:4px;padding:2px 4px}
+.cfbtbd{color:var(--mut)!important;font-weight:500!important;font-size:12px}
+.cfbch{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:10px;text-align:center}
+.cfbch svg{width:36px;height:42px}.cfbch b{font-size:14px;color:#F0DA98}.cfbch small{font-size:11px;color:var(--mut)}
+.cfvs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:12px 0 4px;padding:10px 12px;border:1px solid rgba(240,218,152,.35);border-radius:12px;background:rgba(240,218,152,.07);font-size:13px;color:var(--soft)}
+.cfvs b{color:#F0DA98;font-size:13px}.cfvs strong{color:var(--fg);font-size:15px}
+@media(min-width:900px){.cfbx{grid-template-columns:repeat(4,minmax(170px,1fr))!important;width:100%!important}}
