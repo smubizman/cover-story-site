@@ -31,14 +31,18 @@ const list = JSON.parse(fs.readFileSync(process.argv[3] || path.join(__dirname, 
     }
   };
   let bad = 0;
+  const APP = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
   for (const it of list) {
     let res;
+    if (it.code) { res = new RegExp(it.code).test(APP) ? 'OK' : 'MISSING (rule no longer in app.js)'; if (res !== 'OK') bad++; console.log((res === 'OK' ? 'OK      ' : 'MISSING ') + it.name + (res === 'OK' ? '' : '  ' + res.slice(8))); continue; }
     try {
       await go(it.page);
-      res = await p.evaluate(({sel, text, min}) => {
+      res = await p.evaluate(({sel, text, min, absent, optional}) => {
         const els = [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
         const rx = text ? new RegExp(text) : null;
         const hits = rx ? els.filter(e => rx.test(e.innerText.trim())) : els;
+        if (absent) return hits.length ? 'MISSING (should be gone but ' + hits.length + ' still showing)' : 'OK';
+        if (optional && !hits.length) return 'OK';
         return hits.length >= (min || 1) ? 'OK' : 'MISSING (' + hits.length + ' found)';
       }, it);
     } catch (e) { res = 'MISSING (' + e.message.slice(0, 60) + ')'; }

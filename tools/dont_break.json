@@ -1,5 +1,5 @@
 {
- "about": "Things Scott approved that must never quietly disappear. tools/guard.js checks each one on a phone screen. Add a line whenever Scott approves a new feature or a fix. 'page' is the bottom-bar tab and the chip inside it; 'sel' is what must be on screen; 'min' how many at least; 'text' (optional) words that must appear in it.",
+ "about": "Things Scott approved that must never quietly disappear. tools/guard.js checks each one on a phone screen. Add a line whenever Scott approves a new feature or a fix. 'page' is the bottom-bar tab and the chip inside it; 'sel' is what must be on screen; 'min' how many at least; 'text' (optional) words that must appear in it. Optional keys: 'absent': true means the item must NOT be on screen; 'optional': true means it only counts when today's data has it (missing is fine); 'code' is a pattern that must stay in app.js (for rules you can't see on screen).",
  "items": [
   {
    "name": "Bottom bar: Today, Picks, Scores, Game Room, News",
@@ -90,7 +90,7 @@
   {
    "name": "Scores: sport balls instead of colored dots (v1333)",
    "page": "wire|Upcoming",
-   "sel": ".spball"
+   "sel": ".lsec .spb"
   },
   {
    "name": "Game Room: home page",
@@ -123,9 +123,9 @@
    "text": "Friends"
   },
   {
-   "name": "Game Room: CFP bracket games",
+   "name": "Game Room: CFP bracket games (bracket or list view)",
    "page": "arena|CFP",
-   "sel": ".cfg"
+   "sel": ".cfg, .cfbx .mmbg"
   },
   {
    "name": "Game Room: CFP Beat the Model",
@@ -154,6 +154,75 @@
    "name": "News: sport balls on section labels (v1333)",
    "page": "news",
    "sel": ".spb"
+  },
+  {
+   "name": "Today: section headers in the gold-tile style (v1332)",
+   "page": "today",
+   "sel": ".hA",
+   "min": 2
+  },
+  {
+   "name": "Today: sport banner across the top of Game Day cards (v1326)",
+   "page": "today",
+   "sel": ".tgr .mtsp"
+  },
+  {
+   "name": "Picks: section headers in the gold-tile style (v1332)",
+   "page": "picks|Record",
+   "sel": ".stt.hA"
+  },
+  {
+   "name": "Scores: sport filter button visible (lost Dec 3, back v1328)",
+   "page": "wire|Upcoming",
+   "sel": "#stflt .lg"
+  },
+  {
+   "name": "Picks: Today's Leans with sport chips and team shields (v1330)",
+   "page": "picks|Picks",
+   "sel": ".zlx .z2chips",
+   "optional": true
+  },
+  {
+   "name": "Game Room: CFP drawn as a real bracket like March Madness (v1335)",
+   "page": "arena|CFP",
+   "sel": ".cfbx .mmbc",
+   "min": 4
+  },
+  {
+   "name": "Game Room: CFP right picks, you vs the model (v1335)",
+   "page": "arena|CFP",
+   "sel": ".cfvs",
+   "text": "Right picks"
+  },
+  {
+   "name": "No real-money bankroll: no All your bets / My Bets (v1331)",
+   "page": "picks|Record",
+   "sel": ".lf[data-act=\"mybets\"]",
+   "absent": true
+  },
+  {
+   "name": "Live scores include all six soccer leagues (v1327)",
+   "code": "SOCL9=\\[\"eng\\.1\",\"esp\\.1\",\"ita\\.1\",\"ger\\.1\",\"fra\\.1\",\"usa\\.1\"\\]"
+  },
+  {
+   "name": "Live scores: ESPN first, GitHub backup feed second (v1323/v1327)",
+   "code": "raw\\.githubusercontent\\.com/smubizman/cover-story-site/live/live\\.json"
+  },
+  {
+   "name": "Finals stay on Game Day: your teams until noon, others until 6 AM (v1325)",
+   "code": "isFavGame\\(g\\)\\?12:6"
+  },
+  {
+   "name": "Only special-site games show a location (v1320)",
+   "code": "vn9:r\\.n\\?"
+  },
+  {
+   "name": "Breaking label fades after 8 hours (v1329)",
+   "code": "8\\*36e5\\);/\\* v1329 \"Breaking\""
+  },
+  {
+   "name": "Pick'em shows the final as soon as ESPN has it (v1329)",
+   "code": "g\\.final\\|\\|\\(function\\(\\)\\{try\\{return espnFin\\(g\\)"
   }
  ]
 }
