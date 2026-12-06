@@ -5720,3 +5720,16 @@ html.light .dots button,html.light :is(#deck .card,.mtg,.lfeat,.cvL) .dots butto
 .epl{display:flex;flex-wrap:wrap;gap:6px}.epl span{font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--fg)}
 .epl span i{font-style:normal;font-weight:700;margin-right:4px}.epl .ok i{color:var(--up)}.epl .no i{color:var(--dn)}
 .deck .card.none{justify-content:center;gap:10px}
+
+.lvx{margin-top:16px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.lvl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lvr{display:flex;align-items:center;gap:10px;padding:10px 12px;background:none;border:0;border-top:1px solid var(--line);color:var(--fg);text-align:left;font:inherit;cursor:pointer;width:100%}
+.lvr:first-child{border-top:0}
+.lvt{flex:0 0 64px;display:flex;flex-direction:column;font-size:12px;color:var(--soft)}
+.lvt .lvsp{font-size:10.5px;letter-spacing:.06em;color:var(--mut);background:none;padding:0;border:0;width:auto;height:auto}
+.lvm{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lvm b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvm small{font-size:12.5px;color:var(--soft)}
+.lvs{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.lvs.s2{color:var(--gold2);border-color:rgba(212,177,90,.55)}
+.lvmore{align-self:center;background:none;border:0;color:var(--gold2);font:inherit;font-weight:600;cursor:pointer;padding:6px}

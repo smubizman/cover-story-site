@@ -2279,6 +2279,16 @@ function epLast(){try{var I=(J(D.pretend).items||[]).filter(function(x){return x
  return'<div class="eplast"><div class="ephd"><b>Last Buy List Day</b><small>'+esc(lab)+"</small></div><div class=\"eprec\"><b>"+w+"–"+l+(p?"–"+p:"")+'</b><span>'+(w>l?"Winning day":w<l?"Rough day":"Even day")+'</span></div><div class="epl">'+day.map(function(x){return'<span class="'+(x.r==="W"?"ok":x.r==="L"?"no":"")+'"><i>'+(x.r==="W"?"✓":x.r==="L"?"✗":"–")+"</i>"+esc(x.pick)+"</span>"}).join("")+"</div></div>"}catch(e){return""}}
 (function(){var _b=buyList;buyList=function(){var h=_b();if(h.indexOf("until picks")<0)return h;var x='<div class="epx">'+epRadar()+epLast()+"</div>";var k=h.indexOf('</div><aside class="side"');return k<0?h:h.slice(0,k)+x+h.slice(k)}})();
 
+/* v1326 Picks tab: three tiers (Scott, Sun 1:11 AM, his pick). The Buy List stays strict (the deck above); Proving it cards carry their tag in the deck; Today's Leans lists the model's side on every game we price, with its own season record, so there is always something to look at. */
+function lnSec(){try{var now=Date.now(),td=dkey(now),G=games().filter(function(g){var t=Date.parse(g.start);return g.ats&&!g.buy&&t>now-10*6e4&&dkey(t)===td&&!(g.res&&g.res.chip&&g.res.chip!=="Pending")});
+ if(!G.length){var t2=new Date(now+864e5),tm2=dkey(t2);G=games().filter(function(g){return g.ats&&!g.buy&&dkey(Date.parse(g.start))===tm2});if(!G.length)return"";var lab="Tomorrow’s Leans"}else lab="Today’s Leans";
+ var st=function(g){var x=String(g.tier||"");return/Strong|Moderate/.test(x)?2:1};G.sort(function(a,b){return st(b)-st(a)||Date.parse(a.start)-Date.parse(b.start)});var n=G.length;G=G.slice(0,LNALL?60:10);
+ var S=J(D.apSummary)||{},rec=String(S.atsAll||"").split("–");var rs=rec.length>=2?(rec[0]+"–"+rec[1]+" ("+Math.round(100*+rec[0]/((+rec[0]+ +rec[1])||1))+"%)"):"";
+ return'<div class="lvx"><div class="ephd"><b>'+lab+'</b><small>'+n+(n===1?" game":" games")+(rs?" · season "+esc(rs):"")+'</small></div><p class="epnote">The model’s side on every game we price. Not Buy List picks: just where we lean. Strong leans first.</p><div class="lvl">'+G.map(function(g){GC.push(g);var k=GC.length-1,s=st(g);return'<button type="button" class="lvr" data-act="game" data-k="'+k+'"><span class="lvt">'+esc(tm(g.start))+'<small class="lvsp">'+esc((SPL[g.sp]||g.sp.toUpperCase()).replace("College ","C"))+'</small></span><span class="lvm"><b>'+esc(g.an)+" @ "+esc(g.hn)+'</b><small>Lean: '+esc(g.ats)+'</small></span><em class="lvs'+(s===2?" s2":"")+'">'+(s===2?"Strong lean":"Lean")+"</em></button>"}).join("")+"</div>"+(n>10&&!LNALL?'<button type="button" class="lvmore" data-act="lnall">Show all '+n+" ›</button>":"")+"</div>"}catch(e){return""}}
+var LNALL=0;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-act="lnall"]');if(!b)return;e.preventDefault();e.stopPropagation();LNALL=1;render()},true);
+epRadar=function(){return""};
+(function(){var _b=buyList;buyList=function(){var h=_b(),x=lnSec();if(!x)return h;var k=h.indexOf('</div><aside class="side"');return k<0?h+x:h.slice(0,k)+x+h.slice(k)}})();
+
 load();
 })();
 
