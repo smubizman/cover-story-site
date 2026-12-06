@@ -5699,3 +5699,24 @@ html.light .dots button,html.light :is(#deck .card,.mtg,.lfeat,.cvL) .dots butto
 .cflk{margin:0;font-weight:600;color:var(--gold2)}
 .cfor,.cfoh{grid-template-columns:1fr 64px 64px}
 .bgm b.gstd{font-size:13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+
+.epx{display:flex;flex-direction:column;gap:14px;margin-top:14px}.eprad,.eplast{text-align:left;display:flex;flex-direction:column;gap:8px}
+.ephd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ephd b{font-family:var(--disp);font-size:16px;color:var(--gold2);letter-spacing:.02em}
+.ephd small{color:var(--mut);font-size:12px}
+.epsp{display:flex;gap:6px}.epsp span{font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.eprow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.eprow::-webkit-scrollbar{display:none}
+.epc{flex:0 0 min(66%,210px);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(212,177,90,.10),rgba(159,179,207,.05))}
+.epc>small{color:var(--mut);font-size:11.5px}
+.epm{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.epm span{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.epm svg{width:34px;height:37px}.epm b{font-size:13px}.epm i{font-style:normal;color:var(--mut);font-size:12px}
+.epc p{margin:0;font-size:13px;color:var(--soft)}.epc p b{color:var(--fg)}
+.epbar{height:6px;border-radius:4px;background:rgba(159,179,207,.18);overflow:hidden}.epbar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.epnote,.epnone{margin:0;color:var(--mut);font-size:12px}
+.eplast{padding:12px;border-radius:14px;border:1px solid var(--line)}
+.eprec{display:flex;align-items:baseline;gap:8px}.eprec b{font-family:var(--disp);font-size:26px;color:var(--fg)}.eprec span{color:var(--soft);font-size:13px}
+.epl{display:flex;flex-wrap:wrap;gap:6px}.epl span{font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--fg)}
+.epl span i{font-style:normal;font-weight:700;margin-right:4px}.epl .ok i{color:var(--up)}.epl .no i{color:var(--dn)}
+.deck .card.none{justify-content:center;gap:10px}
