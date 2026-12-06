@@ -1,0 +1,62 @@
+# Cover Story safety check (approved by Scott, Sun Dec 6 2026).
+# Every push that changes the app (app.js, app.css, index.html) is checked on a phone and a
+# computer against the version before it. If anything that worked before is now broken, the
+# app files go back to the previous version (the day's data is kept) and an issue is opened
+# so Scott gets an email. Data-only pushes from the scheduled runs are not checked here.
+name: safety check
+on:
+  push:
+    branches: [main]
+    paths: [app.js, app.css, index.html, tools/guard.js, tools/dont_break.json, tools/compare.sh, tools/tab_sweep.js, tools/phone_check.js, .github/workflows/guard.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: safety-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install the test browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Before and after
+        id: cmp
+        run: |
+          git worktree add ../before HEAD^
+          set +e
+          NODE_PATH=$PWD/node_modules bash tools/compare.sh ../before . report.txt
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+      - name: Put the app back if something got worse
+        if: steps.cmp.outputs.rc != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SHA=$(git rev-parse HEAD)
+          git fetch --depth=2 origin main
+          ACT="did NOT change anything (see below)"
+          if git diff --quiet HEAD^ HEAD -- app.js app.css index.html; then
+            ACT="did not change the app: only the checks changed in this push"
+          elif git diff --quiet "$SHA" origin/main -- app.js app.css index.html; then
+            git config user.name "cover-story safety check"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout origin/main -B fix
+            git checkout "$SHA^" -- app.js app.css index.html
+            git commit -m "Safety check: put the app back to the version before ${SHA:0:7} (something that worked got broken; data kept)"
+            git push origin fix:main && ACT="put app.js, app.css and index.html back to the version before ${SHA:0:7}; the site is back to the last good version"
+          else
+            ACT="did NOT put the app back, because a newer app change was pushed after it; a person needs to look"
+          fi
+          { echo "The safety check found that push ${SHA:0:7} broke something that worked before."; echo; echo "What it did: $ACT."; echo; echo '```'; cat report.txt; echo '```'; echo; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > issue.md
+          gh issue create --title "Safety check: push ${SHA:0:7} broke something" --body-file issue.md
+          exit 1

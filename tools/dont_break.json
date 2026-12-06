@@ -1,0 +1,159 @@
+{
+ "about": "Things Scott approved that must never quietly disappear. tools/guard.js checks each one on a phone screen. Add a line whenever Scott approves a new feature or a fix. 'page' is the bottom-bar tab and the chip inside it; 'sel' is what must be on screen; 'min' how many at least; 'text' (optional) words that must appear in it.",
+ "items": [
+  {
+   "name": "Bottom bar: Today, Picks, Scores, Game Room, News",
+   "page": "",
+   "sel": "nav",
+   "text": "Today[\\s\\S]*Picks[\\s\\S]*Scores[\\s\\S]*Game Room[\\s\\S]*News"
+  },
+  {
+   "name": "Search button in the header",
+   "page": "",
+   "sel": "#srchb"
+  },
+  {
+   "name": "Today: Game Day header",
+   "page": "today",
+   "sel": ".mtt",
+   "text": "Game Day"
+  },
+  {
+   "name": "Today: month on the Game Day calendar icon (v1326)",
+   "page": "today",
+   "sel": ".mtth .hic",
+   "text": "^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\\s*\\d"
+  },
+  {
+   "name": "Today: your teams first on the Games row (v1311/v1313)",
+   "page": "today",
+   "sel": ".mtt",
+   "text": "Your teams first"
+  },
+  {
+   "name": "Today: score-bug game cards (v1295)",
+   "page": "today",
+   "sel": ".bug"
+  },
+  {
+   "name": "Today: Record & Picks card",
+   "page": "today",
+   "sel": ".lntt",
+   "text": "Record & Picks"
+  },
+  {
+   "name": "Today: Beat the Model card",
+   "page": "today",
+   "sel": ".lntt",
+   "text": "Beat the Model"
+  },
+  {
+   "name": "Picks: Recent / Today / Upcoming deck",
+   "page": "picks|Picks",
+   "sel": ".hdeck",
+   "text": "Recent[\\s\\S]*Today[\\s\\S]*Upcoming"
+  },
+  {
+   "name": "Picks: Our Record page",
+   "page": "picks|Record",
+   "sel": ".stt",
+   "text": "Our Record"
+  },
+  {
+   "name": "Picks: Every Pick calendar",
+   "page": "picks|Every Pick",
+   "sel": ".clhd"
+  },
+  {
+   "name": "Scores: Live Now page",
+   "page": "wire|Live",
+   "sel": ".stt",
+   "text": "Live Now"
+  },
+  {
+   "name": "Scores: Coming Up page",
+   "page": "wire|Upcoming",
+   "sel": ".stt",
+   "text": "Coming Up"
+  },
+  {
+   "name": "Scores: Final Scores page",
+   "page": "wire|Final",
+   "sel": ".stt",
+   "text": "Final Scores"
+  },
+  {
+   "name": "Scores: games grouped by sport in swipe rows (v1333)",
+   "page": "wire|Upcoming",
+   "sel": ".lsec + .hscr"
+  },
+  {
+   "name": "Scores: sport balls instead of colored dots (v1333)",
+   "page": "wire|Upcoming",
+   "sel": ".spball"
+  },
+  {
+   "name": "Game Room: home page",
+   "page": "arena|Home",
+   "sel": ".stt",
+   "text": "Game Room"
+  },
+  {
+   "name": "Game Room: Pick'em with Your Results",
+   "page": "arena|Pick'em",
+   "sel": ".pkh",
+   "text": "Your Results"
+  },
+  {
+   "name": "Game Room: Fantasy Football lineup",
+   "page": "arena|Fantasy",
+   "sel": ".ffhd",
+   "text": "Lineup"
+  },
+  {
+   "name": "Game Room: NFL Survivor",
+   "page": "arena|Survivor",
+   "sel": ".stt",
+   "text": "Survivor"
+  },
+  {
+   "name": "Game Room: Friends",
+   "page": "arena|Friends",
+   "sel": ".stt",
+   "text": "Friends"
+  },
+  {
+   "name": "Game Room: CFP bracket games",
+   "page": "arena|CFP",
+   "sel": ".cfg"
+  },
+  {
+   "name": "Game Room: CFP Beat the Model",
+   "page": "arena|CFP",
+   "sel": ".mmhd",
+   "text": "Beat the Model"
+  },
+  {
+   "name": "Game Room: March Madness bracket slots",
+   "page": "arena|Bracket",
+   "sel": ".mmslot"
+  },
+  {
+   "name": "News: Top Stories front page (v1318)",
+   "page": "news",
+   "sel": ".nwt",
+   "text": "Top Stories"
+  },
+  {
+   "name": "News: sections by sport",
+   "page": "news",
+   "sel": ".nwsec",
+   "min": 3
+  },
+  {
+   "name": "News: sport balls on section labels (v1333)",
+   "page": "news",
+   "sel": ".spb"
+  }
+ ]
+}
