@@ -241,7 +241,7 @@
   },
   {
    "name": "Fantasy and bracket saves mirrored to a second store and put back if wiped (v1339)",
-   "code": "var SAFE=\\[\"cs-ff-v1\",\"cs-mm26\",\"cs-cfp26r\"\\]"
+   "code": "var SAFE=\\[\"cs-ff-v1\",\"cs-mm26\",\"cs-cfp26r\""
   },
   {
    "name": "Back up my league card on the Fantasy page (v1339)",
@@ -289,6 +289,22 @@
   {
    "name": "Pick card status on its own line, spelled out with the check time ('✓ Injury and lineup check done · 8:55 AM') (v1345)",
    "code": "Injury and lineup check done"
+  },
+  {
+   "name": "Play Along: Play along button on pick cards (v1346)",
+   "code": "window\\.paCard\\?window\\.paCard\\(p\\)"
+  },
+  {
+   "name": "Play Along: You vs Cover Story strip on Picks (v1346)",
+   "code": "window\\.paStrip\\?window\\.paStrip\\(\\)"
+  },
+  {
+   "name": "Play Along: button in game pop-ups for leans (v1346)",
+   "code": "window\\.paGame\\?window\\.paGame\\(g\\)"
+  },
+  {
+   "name": "Play Along bets kept by the safety net and online saving (v1346)",
+   "code": "\"cs-pa-v1\"\\]"
   }
  ]
 }
