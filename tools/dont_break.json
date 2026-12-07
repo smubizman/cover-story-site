@@ -260,6 +260,15 @@
    "name": "Buy List deck: bottom fade only when the card is really cut off, never over the Confidence/Why buttons (v1340)",
    "code": "#deck:not\\(\\.csfade\\)::after",
    "file": "app.css"
+  },
+  {
+   "name": "Online saving (Supabase): sign-in link, upload on save, pull newer copy on open (v1341)",
+   "code": "var SB=\"https://hfhjarvjlfuecpkoikwo\\.supabase\\.co\""
+  },
+  {
+   "name": "Sign-in link caught before the app clears the address (v1341)",
+   "code": "cs-sb-hash",
+   "file": "index.html"
   }
  ]
 }

@@ -2411,3 +2411,58 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 var t=0;function soon(){clearTimeout(t);t=setTimeout(deckFade,120)}
 try{new MutationObserver(soon).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["style","class"]})}catch(e){}
 window.addEventListener("resize",soon);setTimeout(deckFade,600)})();
+
+/* v1341 (Scott OK Sun Dec 6 2:56 PM; set up Mon Dec 7): fantasy league, lineups and bracket picks saved ONLINE (Supabase),
+   so they follow him across phone, Safari and computer. Sign in once per device with an emailed link. Each person can only
+   read and change their own rows (row-level security on public.cs_saves). The key below is the public "publishable" key,
+   meant to sit in a website; it cannot read anyone's data without that person's sign-in. Local copies stay as a backup. */
+(function(){
+var SB="https://hfhjarvjlfuecpkoikwo.supabase.co",KEY="sb_publishable_0qCLtTte8j52MK4_6yKYEw_Wpo9-qCx",SK="cs-sb-sess",TK="cs-sbts",SYNC=0;
+function isSafe(k){return k==="cs-ff-v1"||k==="cs-mm26"||k==="cs-cfp26r"||/^cs-ffc-/.test(k)}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sess(){try{return JSON.parse(lsGet(SK)||"null")}catch(e){return null}}
+function setSess(s){SYNC=1;try{s?localStorage.setItem(SK,JSON.stringify(s)):localStorage.removeItem(SK)}catch(e){}SYNC=0}
+function stamps(){try{return JSON.parse(lsGet(TK)||"{}")}catch(e){return{}}}
+function stamp(k,t){var o=stamps();o[k]=t||new Date().toISOString();SYNC=1;try{localStorage.setItem(TK,JSON.stringify(o))}catch(e){}SYNC=0}
+function note(t,x){try{var d=document.createElement("div");d.className="csnote";d.innerHTML="<b></b><span></span>";d.firstChild.textContent=t;d.lastChild.textContent=x;document.body.appendChild(d);setTimeout(function(){d.remove()},4200)}catch(e){}}
+window.csSync={state:"off",email:""};
+function api(path,opt,tok){opt=opt||{};var h={"apikey":KEY,"Content-Type":"application/json"};if(tok)h.Authorization="Bearer "+tok;for(var k in (opt.headers||{}))h[k]=opt.headers[k];
+ return fetch(SB+path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw{status:r.status,body:j||t};return j})})}
+function token(){var s=sess();if(!s)return Promise.resolve(null);
+ if(s.expires_at&&Date.now()/1000<s.expires_at-60)return Promise.resolve(s.access_token);
+ return api("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:s.refresh_token}}).then(function(j){var n={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||s.email};setSess(n);return n.access_token},function(e){if(e&&(e.status===400||e.status===401))setSess(null);return null})}
+// 1) coming back from the emailed sign-in link: #access_token=...&refresh_token=...
+try{var hs=location.hash||"";try{var hs2=sessionStorage.getItem("cs-sb-hash");if(hs2){hs=hs2;sessionStorage.removeItem("cs-sb-hash")}}catch(e){}if(/access_token=/.test(hs)&&/refresh_token=/.test(hs)){var q=new URLSearchParams(hs.slice(1));var em="";try{em=JSON.parse(atob(q.get("access_token").split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).email||""}catch(e){}
+ setSess({access_token:q.get("access_token"),refresh_token:q.get("refresh_token"),expires_at:+(q.get("expires_at")||0)||Math.floor(Date.now()/1000)+(+(q.get("expires_in")||3600)),email:em});
+ history.replaceState(null,"",location.pathname+location.search);try{sessionStorage.setItem("cs-sb-new","1")}catch(e){}}
+ else if(/error_description=/.test(hs)){var q2=new URLSearchParams(hs.slice(1));history.replaceState(null,"",location.pathname+location.search);setTimeout(function(){note("Sign-in link didn’t work",(q2.get("error_description")||"").replace(/\+/g," ")+". Ask for a new link.")},1500)}}catch(e){}
+// 2) every save of a league/bracket key: stamp it and upload it (debounced)
+var pend={},tm=0;
+function push(){var ks=Object.keys(pend);pend={};if(!ks.length)return;token().then(function(t){if(!t){window.csSync.state="off";return}
+ var rows=ks.map(function(k){var v=lsGet(k);return{k:k,v:v==null?"":v,updated_at:stamps()[k]||new Date().toISOString()}});
+ return api("/rest/v1/cs_saves?on_conflict=user_id,k",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:rows},t).then(function(){window.csSync.state="on";window.csSync.last=new Date();paint()},function(){window.csSync.state="err";ks.forEach(function(k){pend[k]=1});paint();setTimeout(push,30000)})})}
+try{var P=Storage.prototype,s0=P.setItem;P.setItem=function(k,v){s0.call(this,k,v);if(!SYNC&&this===window.localStorage&&isSafe(k)){stamp(k);pend[k]=1;clearTimeout(tm);tm=setTimeout(push,1500)}}}catch(e){}
+// 3) on open: pull, keep the newer copy of each key, upload anything only this device has
+function pull(){return token().then(function(t){if(!t){window.csSync.state="off";paint();return}
+ return api("/rest/v1/cs_saves?select=k,v,updated_at",{},t).then(function(rows){var st=stamps(),changed=0,seen={};(rows||[]).forEach(function(r){if(!isSafe(r.k))return;seen[r.k]=1;var loc=lsGet(r.k),lt=st[r.k]||"";
+   if(loc==null||(r.updated_at>lt&&loc!==r.v)){SYNC=1;try{localStorage.setItem(r.k,r.v)}catch(e){}SYNC=0;stamp(r.k,r.updated_at);changed++}
+   else if(loc!==r.v&&lt>r.updated_at)pend[r.k]=1});
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(isSafe(k)&&!seen[k])pend[k]=1}
+  window.csSync.state="on";var s=sess();window.csSync.email=(s&&s.email)||"";paint();push();
+  if(changed){try{if(typeof FF!=="undefined")FF.me=null}catch(e){}try{if(!sessionStorage.getItem("cs-sb-pulled")){sessionStorage.setItem("cs-sb-pulled","1");location.reload()}}catch(e){}}
+  try{if(sessionStorage.getItem("cs-sb-new")){sessionStorage.removeItem("cs-sb-new");note("Signed in","Your league and bracket picks now save online.")}}catch(e){}
+ },function(){window.csSync.state="err";paint()})})}
+setTimeout(pull,800);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")pull()});
+// 4) sign-in box inside the backup card
+function box(){var s=sess(),st=window.csSync.state;
+ if(s)return '<div class="cssb"><p class="csbkp"><b>☁️ Saved online</b> · '+'<span class="cssbm">'+(s.email?esc0(s.email):"signed in")+'</span>'+(st==="err"?' · <span class="cssbw">couldn’t reach the server, will retry</span>':' ✓')+'</p><button type="button" class="csbkb" data-cssb="out">Sign out on this device</button></div>';
+ return '<div class="cssb"><p class="csbkp"><b>☁️ Save online</b> · sign in once on each phone or computer and your league and picks follow you.</p><input class="csbkt cssbe" type="email" inputmode="email" autocomplete="email" placeholder="Your email"><button type="button" class="csbkb" data-cssb="in">Email me a sign-in link</button></div>'}
+function esc0(x){return String(x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function paint(){document.querySelectorAll(".csbk .cssb").forEach(function(n){var w=document.createElement("div");w.innerHTML=box();n.replaceWith(w.firstChild)})}
+var cb0=window.csBackupCard;window.csBackupCard=function(t){var h=cb0?cb0(t):"";return h.replace('<p class="csbkp">',box()+'<p class="csbkp">')};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cssb]");if(!b)return;e.preventDefault();var a=b.getAttribute("data-cssb");
+ if(a==="in"){var inp=b.parentNode.querySelector(".cssbe"),em=(inp&&inp.value||"").trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){note("Check the email","Type the email you want to sign in with.");return}
+  b.disabled=true;b.textContent="Sending…";api("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:{email:em,create_user:true}}).then(function(){b.textContent="Check your email";note("Link sent","Open the email on this device and tap the link. It brings you back here signed in.")},function(x){b.disabled=false;b.textContent="Email me a sign-in link";note("Couldn’t send the link",(x&&x.status===429)?"Too many tries. Wait a minute and try again.":"Try again in a minute.")})}
+ if(a==="out"){var s=sess();setSess(null);window.csSync.state="off";paint();if(s)api("/auth/v1/logout",{method:"POST"},s.access_token).catch(function(){});note("Signed out","Your league stays on this device and online.")}
+},true);
+})();

@@ -5820,3 +5820,7 @@ html body .mtg .bgt small{display:block;padding-left:0;text-align:center}
 #deck .wart .wcity{opacity:.92!important;color:color-mix(in srgb,var(--pc,#1D4FA0) 12%,#F4F6FA)!important}
 html.light #deck .wart .wcity{color:color-mix(in srgb,var(--pc,#1D4FA0) 70%,#0B1A33)!important}
 #deck:not(.csfade)::after,.deck:not(.csfade)::after{display:none!important}
+/* v1341 online saving box */
+.csbk .cssb{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,currentColor 5%,transparent);border:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.csbk .cssb .csbkp{margin:2px 0 6px}.csbk .cssbe{font:15px/1.3 Inter,system-ui,sans-serif!important}.csbk .cssbw{color:#F2A65A}
+.csbk .cssbm,.csbk .cssbe{text-transform:none!important}
