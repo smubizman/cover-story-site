@@ -5856,3 +5856,13 @@ button.pastrip{display:block;width:100%;text-align:left;font:inherit;cursor:poin
 .pasheet .parow>div{min-width:0;display:flex;flex-direction:column}.pasheet .parow small{color:#9FB0C8;font-size:12px}
 .pasheet .parow em{font-style:normal;font-weight:700;font-size:13px;white-space:nowrap;color:#C6D3E6}.pasheet .parow em.ok{color:#5FD08A}.pasheet .parow em.bad{color:#FF8A8D}
 .pasheet .parow .palink{color:#E8D59A;font-weight:700;white-space:nowrap}
+/* v1349 (Scott OK Mon Dec 7 12:48 PM): trim the Picks page. Picks is about picks; the competitions live in Game Room.
+   The star counts become one row of small chips (still tappable), the Bankroll tile goes (the You vs Cover Story strip
+   shows it), and Weekly Challenge and the day's Pick'em result leave Picks (the result is already in Game Room > Pick'em). */
+.hpicks .pbmini,.hpicks .gdch,.hpicks .dcard{display:none!important}
+.hpicks .lvr{display:flex!important;flex-wrap:wrap;gap:6px;grid-template-columns:none!important;margin:2px 0 12px}
+.hpicks .lvr>button{flex:0 0 auto;width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;padding:5px 11px!important;border-radius:999px!important;display:inline-flex!important;flex-direction:row!important;align-items:center;gap:6px}
+.hpicks .lvr>button b{font-size:14px!important;line-height:1!important;margin:0!important}
+.hpicks .lvr>button span{font-size:0!important;line-height:1!important;display:inline-flex;margin:0!important}
+.hpicks .lvr>button span .lvs{font-size:12px!important;letter-spacing:.04em;margin:0!important}
+.hpicks h2.sth.sth1{font-size:clamp(24px,7vw,30px)!important;line-height:1.12!important}

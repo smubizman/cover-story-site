@@ -314,6 +314,16 @@
   {
    "name": "One pretend bankroll per person: Pick'em and Play Along share it (Game Room card and Picks strip agree) (v1348)",
    "code": "if\\(pk\\)\\{bal\\+=pk\\.pf\\|\\|0"
+  },
+  {
+   "name": "Picks page trimmed: no Bankroll tile, Weekly Challenge or day result on Picks (they live in Game Room) (v1349)",
+   "file": "app.css",
+   "code": "\\.hpicks \\.pbmini,\\.hpicks \\.gdch,\\.hpicks \\.dcard\\{display:none"
+  },
+  {
+   "name": "Picks star counts are one row of small chips (v1349)",
+   "file": "app.css",
+   "code": "\\.hpicks \\.lvr\\{display:flex!important"
   }
  ]
 }
