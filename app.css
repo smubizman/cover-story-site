@@ -5816,3 +5816,7 @@ html body .mtg .bgt small{display:block;padding-left:0;text-align:center}
 .csbk .csbkt{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;font:12px/1.4 ui-monospace,Menlo,monospace;word-break:break-all}
 .csbk .csbkt[hidden],.csbk .csbkb[hidden]{display:none}
 .csnote{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;max-width:min(92vw,420px);padding:12px 16px;border-radius:14px;background:#16213a;color:#EEF2F8;border:1px solid rgba(232,213,154,.5);box-shadow:0 8px 24px rgba(0,0,0,.4);font:500 13px/1.4 Inter,system-ui,sans-serif}.csnote b{display:block;color:#E8D59A;margin-bottom:2px}
+/* v1340 (Scott, Sun Dec 6: "NC State" looked faded and the buttons at the bottom of the card looked faded) */
+#deck .wart .wcity{opacity:.92!important;color:color-mix(in srgb,var(--pc,#1D4FA0) 12%,#F4F6FA)!important}
+html.light #deck .wart .wcity{color:color-mix(in srgb,var(--pc,#1D4FA0) 70%,#0B1A33)!important}
+#deck:not(.csfade)::after,.deck:not(.csfade)::after{display:none!important}

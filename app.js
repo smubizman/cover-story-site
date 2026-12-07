@@ -2404,3 +2404,10 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 
 /* v1339: the same backup card under both brackets (Scott: keep all the bracket information too) */
 (function(){try{var a=cfInner;cfInner=function(){return a.apply(this,arguments)+window.csBackupCard("Back up my picks")}}catch(e){}try{var b=mmInner;mmInner=function(){return b.apply(this,arguments)+window.csBackupCard("Back up my picks")}}catch(e){}})();
+
+/* v1340: the bottom fade on the Buy List deck only shows when the top card is really cut off (it was covering the
+   Confidence and Why buttons on cards that fit). */
+(function(){function deckFade(){try{document.querySelectorAll("#deck,.deck").forEach(function(d){var cs=[].slice.call(d.querySelectorAll(":scope>.card")),c=null,z=-1;cs.forEach(function(x){var v=+(x.style.zIndex||0);if(v>z){z=v;c=x}});var over=!!(c&&c.scrollHeight>c.clientHeight+4);if(d.classList.contains("csfade")!==over)d.classList.toggle("csfade",over)})}catch(e){}}
+var t=0;function soon(){clearTimeout(t);t=setTimeout(deckFade,120)}
+try{new MutationObserver(soon).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["style","class"]})}catch(e){}
+window.addEventListener("resize",soon);setTimeout(deckFade,600)})();

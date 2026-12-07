@@ -250,6 +250,16 @@
   {
    "name": "Back up my picks card under both brackets (v1339)",
    "code": "cfInner=function\\(\\)\\{return a\\.apply\\(this,arguments\\)\\+window\\.csBackupCard"
+  },
+  {
+   "name": "Buy List card: team's first line (e.g. NC State) readable, not faded (v1340)",
+   "code": "#deck \\.wart \\.wcity\\{opacity:\\.92",
+   "file": "app.css"
+  },
+  {
+   "name": "Buy List deck: bottom fade only when the card is really cut off, never over the Confidence/Why buttons (v1340)",
+   "code": "#deck:not\\(\\.csfade\\)::after",
+   "file": "app.css"
   }
  ]
 }
