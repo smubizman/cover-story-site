@@ -277,6 +277,14 @@
   {
    "name": "Online saving: sign in by pasting the link from the email (free Supabase plan can't add a code to the email) (v1343)",
    "code": "token_hash:th"
+  },
+  {
+   "name": "Pick cards never taller than their content (no empty space down to the tab bar) (v1344)",
+   "code": "if\\(nat>120\\)av=Math\\.min\\(av,nat\\+2\\)"
+  },
+  {
+   "name": "Card name line shows only the city (Los Angeles / New York), never the team name twice (v1344)",
+   "code": "c=/\\^\\(Los Angeles\\|LA\\)\\$/i\\.test\\(c\\)\\?\"Los Angeles\":\"New York\""
   }
  ]
 }
