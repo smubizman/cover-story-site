@@ -308,11 +308,11 @@
    "code": "\"cs-pa-v1\"\\]"
   },
   {
-   "name": "Play Along: tap You vs Cover Story for My pretend bets (open and settled) (v1347)",
+   "name": "Play Along: tap You vs Cover Story for My bets (open and settled) (v1347)",
    "code": "if\\(a===\"list\"\\)return listSheet\\(\\)"
   },
   {
-   "name": "One pretend bankroll per person: Pick'em and Play Along share it (Game Room card and Picks strip agree) (v1348)",
+   "name": "One bankroll per person: Pick'em and Play Along share it (Game Room card and Picks strip agree) (v1348)",
    "code": "if\\(pk\\)\\{bal\\+=pk\\.pf\\|\\|0"
   },
   {
@@ -324,6 +324,18 @@
    "name": "Picks star counts are one row of small chips (v1349)",
    "file": "app.css",
    "code": "\\.hpicks \\.lvr\\{display:flex!important"
+  },
+  {
+   "name": "Money in play shows Play Along and Pick'em separately (strip and My bets) (v1350)",
+   "code": "function inPlay\\(k\\)"
+  },
+  {
+   "name": "No 'pretend' wording on bets or bankroll; 'Not real money' stays in the fine print; title-case buttons (v1350)",
+   "code": "\"Update Bet\":\"Place Bet\""
+  },
+  {
+   "name": "My Bets sheet: Bankroll, Play Along record and At Stake tiles (v1350)",
+   "code": "<h3>My Bets</h3><div class=\"pastat\">"
   }
  ]
 }

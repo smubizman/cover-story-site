@@ -5866,3 +5866,10 @@ button.pastrip{display:block;width:100%;text-align:left;font:inherit;cursor:poin
 .hpicks .lvr>button span{font-size:0!important;line-height:1!important;display:inline-flex;margin:0!important}
 .hpicks .lvr>button span .lvs{font-size:12px!important;letter-spacing:.04em;margin:0!important}
 .hpicks h2.sth.sth1{font-size:clamp(24px,7vw,30px)!important;line-height:1.12!important}
+
+/* v1350 My Bets summary tiles */
+.pastat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px}
+.pastat>div{background:rgba(255,255,255,.05);border:1px solid rgba(232,213,154,.18);border-radius:12px;padding:8px 10px;min-width:0}
+.pastat span{display:block;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9FB0C8}
+.pastat b{display:block;font:700 19px Inter,system-ui,sans-serif;color:#EEF2F8;margin-top:2px;white-space:nowrap}
+.palist .pasum{font-size:13px;color:#9FB0C8}
