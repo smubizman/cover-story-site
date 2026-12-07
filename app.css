@@ -5848,3 +5848,11 @@ html.light .wcd .wcst.ok{color:#1E8A4C}
 .pasheet .pago{display:block;width:100%;padding:13px;border-radius:14px;border:0;background:#E8D59A;color:#1A1400;font:700 16px Inter,system-ui,sans-serif}
 .pasheet .paskip{display:block;width:100%;margin-top:8px;padding:11px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#EEF2F8;font:600 15px Inter,system-ui,sans-serif}
 .pasheet .pafine{margin:10px 0 0;font-size:12px;color:#9FB0C8}
+/* v1347 my pretend bets list */
+button.pastrip{display:block;width:100%;text-align:left;font:inherit;cursor:pointer}
+.pasheet .palist h4{margin:14px 0 4px;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#E8D59A}
+.pasheet .pasum{margin:4px 0 4px;color:#C6D3E6}.pasheet .pasum b{color:#EEF2F8}
+.pasheet .parow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.pasheet .parow>div{min-width:0;display:flex;flex-direction:column}.pasheet .parow small{color:#9FB0C8;font-size:12px}
+.pasheet .parow em{font-style:normal;font-weight:700;font-size:13px;white-space:nowrap;color:#C6D3E6}.pasheet .parow em.ok{color:#5FD08A}.pasheet .parow em.bad{color:#FF8A8D}
+.pasheet .parow .palink{color:#E8D59A;font-weight:700;white-space:nowrap}

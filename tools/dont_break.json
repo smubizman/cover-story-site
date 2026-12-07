@@ -306,6 +306,10 @@
   {
    "name": "Play Along bets kept by the safety net and online saving (v1346)",
    "code": "\"cs-pa-v1\"\\]"
+  },
+  {
+   "name": "Play Along: tap You vs Cover Story for My pretend bets (open and settled) (v1347)",
+   "code": "if\\(a===\"list\"\\)return listSheet\\(\\)"
   }
  ]
 }
