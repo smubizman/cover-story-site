@@ -42,10 +42,11 @@
    "text": "Record & Picks"
   },
   {
-   "name": "Today: Beat the Model card",
+   "name": "Today: Beat the Model card (only once you have picks that week)",
    "page": "today",
    "sel": ".lntt",
-   "text": "Beat the Model"
+   "text": "Beat the Model",
+   "optional": true
   },
   {
    "name": "Picks: Recent / Today / Upcoming deck",
