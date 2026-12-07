@@ -273,6 +273,10 @@
   {
    "name": "Online saving: sign in with the 6-digit code from the email (works inside the home-screen app) (v1342)",
    "code": "/auth/v1/verify"
+  },
+  {
+   "name": "Online saving: sign in by pasting the link from the email (free Supabase plan can't add a code to the email) (v1343)",
+   "code": "token_hash:th"
   }
  ]
 }
