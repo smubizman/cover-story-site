@@ -310,6 +310,10 @@
   {
    "name": "Play Along: tap You vs Cover Story for My pretend bets (open and settled) (v1347)",
    "code": "if\\(a===\"list\"\\)return listSheet\\(\\)"
+  },
+  {
+   "name": "One pretend bankroll per person: Pick'em and Play Along share it (Game Room card and Picks strip agree) (v1348)",
+   "code": "if\\(pk\\)\\{bal\\+=pk\\.pf\\|\\|0"
   }
  ]
 }
