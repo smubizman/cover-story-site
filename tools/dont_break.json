@@ -269,6 +269,10 @@
    "name": "Sign-in link caught before the app clears the address (v1341)",
    "code": "cs-sb-hash",
    "file": "index.html"
+  },
+  {
+   "name": "Online saving: sign in with the 6-digit code from the email (works inside the home-screen app) (v1342)",
+   "code": "/auth/v1/verify"
   }
  ]
 }
