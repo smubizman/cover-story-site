@@ -285,6 +285,10 @@
   {
    "name": "Card name line shows only the city (Los Angeles / New York), never the team name twice (v1344)",
    "code": "c=/\\^\\(Los Angeles\\|LA\\)\\$/i\\.test\\(c\\)\\?\"Los Angeles\":\"New York\""
+  },
+  {
+   "name": "Pick card status on its own line, spelled out with the check time ('✓ Injury and lineup check done · 8:55 AM') (v1345)",
+   "code": "Injury and lineup check done"
   }
  ]
 }
