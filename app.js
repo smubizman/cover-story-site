@@ -2588,3 +2588,6 @@ function run(root){try{var w=document.createTreeWalker(root||document.body,NodeF
 var q=0;function sch(){if(q)return;q=requestAnimationFrame(function(){q=0;mo.disconnect();run();mo.observe(document.body,{childList:true,subtree:true,characterData:true})})}
 var mo=new MutationObserver(sch);function go(){run();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
 if(document.body)go();else document.addEventListener("DOMContentLoaded",go);window.csEmojiRun=run})();
+
+/* v1358 visual refresh step 4 PREVIEW (Scott to review on his phone before it goes live): flat Broadcast cards with a team-color strip. Turned on only by opening the site with ?look=b4 (and off again with ?look=old). */
+(function(){try{var q=location.search;if(/[?&]look=b4\b/.test(q))localStorage.setItem("cs-look","b4");if(/[?&]look=old\b/.test(q))localStorage.removeItem("cs-look");if(localStorage.getItem("cs-look")==="b4")document.documentElement.classList.add("b4")}catch(e){}})();
