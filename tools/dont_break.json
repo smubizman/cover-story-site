@@ -401,6 +401,10 @@
   {
    "name": "Broadcast flat cards with team-color strip are the normal look (v1359)",
    "code": "if\\(!old\\)document.documentElement.classList.add\\(\"b4\"\\)"
+  },
+  {
+   "name": "My Teams follow the sign-in online (cs-fav-v1 synced) (v1361)",
+   "code": "function isSafe\\(k\\)\\{return k===\"cs-fav-v1\""
   }
  ]
 }
