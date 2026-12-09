@@ -369,6 +369,14 @@
    "name": "Old real-money bets and bankroll kept off the public site (v1353)",
    "file": "tools/make_data.py",
    "code": "def no_real_money\\(snap\\)"
+  },
+  {
+   "name": "Broadcast type: headlines use Barlow Condensed (v1354)",
+   "code": "Barlow Condensed"
+  },
+  {
+   "name": "Bottom tabs use thin line icons (v1354)",
+   "code": "svg class=\"il\""
   }
  ]
 }
