@@ -5923,3 +5923,4 @@ html.b4 body .mtsp,html.b4 body .lsec b{font-family:"Barlow Condensed","Arial Na
 html.b4 body .mtg b,html.b4 body .lfeat .lrow b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em}
 html.b4 body .hA .hAt b{text-transform:uppercase}
 html.b4 body .pgc b,html.b4 body .lnt b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+html.b4 body .mtg>.bug{margin-top:auto;margin-bottom:auto}
