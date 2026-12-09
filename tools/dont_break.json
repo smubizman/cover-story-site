@@ -397,6 +397,10 @@
   {
    "name": "3D ball and puck art replaced by gold line marks; big card art hidden (v1357)",
    "code": "Object.assign\\(OBJ,"
+  },
+  {
+   "name": "Broadcast flat cards with team-color strip are the normal look (v1359)",
+   "code": "if\\(!old\\)document.documentElement.classList.add\\(\"b4\"\\)"
   }
  ]
 }

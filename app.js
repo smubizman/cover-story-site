@@ -2590,4 +2590,5 @@ var mo=new MutationObserver(sch);function go(){run();mo.observe(document.body,{c
 if(document.body)go();else document.addEventListener("DOMContentLoaded",go);window.csEmojiRun=run})();
 
 /* v1358 visual refresh step 4 PREVIEW (Scott to review on his phone before it goes live): flat Broadcast cards with a team-color strip. Turned on only by opening the site with ?look=b4 (and off again with ?look=old). */
-(function(){try{var q=location.search;if(/[?&]look=b4\b/.test(q))localStorage.setItem("cs-look","b4");if(/[?&]look=old\b/.test(q))localStorage.removeItem("cs-look");if(localStorage.getItem("cs-look")==="b4")document.documentElement.classList.add("b4")}catch(e){}})();
+/* v1359: Scott said "ship it" (Wed Dec 9 4:22 PM): the Broadcast cards are now the normal look for everyone; ?look=old switches one browser back, ?look=b4 turns it on again */
+(function(){var old=false;try{var q=location.search;if(/[?&]look=old\b/.test(q))localStorage.setItem("cs-look","old");if(/[?&]look=b4\b/.test(q))localStorage.removeItem("cs-look");old=localStorage.getItem("cs-look")==="old"}catch(e){}if(!old)document.documentElement.classList.add("b4")})();
