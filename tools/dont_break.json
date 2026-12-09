@@ -377,6 +377,10 @@
   {
    "name": "Bottom tabs use thin line icons (v1354)",
    "code": "svg class=\"il\""
+  },
+  {
+   "name": "Round team badges in team colors replace the shield crests (v1355)",
+   "code": "function roundBadge\\("
   }
  ]
 }
