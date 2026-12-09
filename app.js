@@ -774,7 +774,7 @@ function ghTok(){try{return localStorage.getItem("cs-gh")||""}catch(e){return""}
 function sbOn(){try{return!!localStorage.getItem("cs-sb-sess")}catch(e){return false}}
 function siteOn(){return!!ghTok()||sbOn()}
 function arLocal(){try{return JSON.parse(localStorage.getItem("cs-arena-v1")||"null")||{}}catch(e){return{}}}
-function arSave(path,rec){var o=arLocal(),now=new Date().toISOString(),k;if(path.indexOf("btm/")===0){k=path.slice(4);rec.u=now;o.btm=o.btm||{};o.btm[k]=JSON.parse(JSON.stringify(rec))}else if(path==="surv/game"){o.surv=JSON.parse(JSON.stringify(rec))}else{var f={"ui/favs":"favs","ui/bank":"bank","ui/pins":"pins","dash/betpct":"betpct"}[path];if(!f)throw new Error("path");o[f]=JSON.parse(JSON.stringify(rec))}o.at=now;localStorage.setItem("cs-arena-v1",JSON.stringify(o));try{if(GH.data){if(o.btm)GH.data.btm=Object.assign({},GH.data.btm||{},o.btm);if(o.surv)GH.data.surv=o.surv}}catch(e){}}
+function arSave(path,rec){var o=arLocal(),now=new Date().toISOString(),k;if(path.indexOf("btm/")===0){k=path.slice(4);rec.u=now;o.btm=o.btm||{};o.btm[k]=JSON.parse(JSON.stringify(rec))}else if(path==="surv/game"){o.surv=JSON.parse(JSON.stringify(rec))}else{var f={"ui/favs":"favs","ui/bank":"bank","ui/pins":"pins","dash/betpct":"betpct"}[path];if(!f)throw new Error("path");o[f]=JSON.parse(JSON.stringify(rec))}o.at=now;localStorage.setItem("cs-arena-v1",JSON.stringify(o));if(k&&window.csPickPush){var one={};one[k]=o.btm[k];window.csPickPush(one)}try{if(GH.data){if(o.btm)GH.data.btm=Object.assign({},GH.data.btm||{},o.btm);if(o.surv)GH.data.surv=o.surv}}catch(e){}}
 function ghHdr(){var h={Accept:"application/vnd.github+json"},t=ghTok();if(t)h.Authorization="Bearer "+t;return h}
 function b64e(x){return btoa(unescape(encodeURIComponent(x)))}
 function b64d(x){return decodeURIComponent(escape(atob(String(x).replace(/\s/g,""))))}
@@ -2479,6 +2479,14 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  if(a==="out"){var s=sess();setSess(null);window.csSync.state="off";paint();if(s)api("/auth/v1/logout",{method:"POST"},s.access_token).catch(function(){});note("Signed out","Your league stays on this device and online.")}
 },true);
 window.csSignBox=function(){try{return box()}catch(e){return""}};
+/* v1352 (Scott OK Wed Dec 9 2026): Pick'em picks are also copied to the shared table cs_picks (anyone can read,
+   only the owner can write) so the scheduled runs can see website picks and the app is the same everywhere. */
+function pickUid(t){try{return JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub||""}catch(e){return""}}
+window.csPickPush=function(o){if(!o||!Object.keys(o).length)return Promise.resolve();return token().then(function(t){if(!t)return;var u=pickUid(t);if(!u)return;var now=new Date().toISOString();
+ var rows=Object.keys(o).map(function(k){return{user_id:u,k:k,v:o[k],updated_at:now}});
+ return api("/rest/v1/cs_picks?on_conflict=user_id,k",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},body:rows},t)}).catch(function(){})};
+setTimeout(function(){try{if(!sess())return;var day=new Date().toDateString();if(lsGet("cs-picks-pushed")===day)return;var a=JSON.parse(lsGet("cs-arena-v1")||"{}");if(!a.btm)return;
+ window.csPickPush(a.btm).then(function(){try{localStorage.setItem("cs-picks-pushed",day)}catch(e){}})}catch(e){}},5000);
 })();
 
 /* v1346 (Scott OK Mon Dec 7 11:53 AM): PLAY ALONG. One pretend bankroll per person ($10,000, same as Cover Story's),

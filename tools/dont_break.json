@@ -348,6 +348,10 @@
   {
    "name": "Tapping a pick while signed out shows the email sign-in, not a key box (v1351)",
    "code": "Sign In to Save Your Picks"
+  },
+  {
+   "name": "Website Pick'em picks are copied to the shared cs_picks table for the runs (v1352)",
+   "code": "window.csPickPush=function\\(o\\)"
   }
  ]
 }
