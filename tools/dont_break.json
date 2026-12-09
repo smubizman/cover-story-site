@@ -381,6 +381,14 @@
   {
    "name": "Round team badges in team colors replace the shield crests (v1355)",
    "code": "function roundBadge\\("
+  },
+  {
+   "name": "Saved teams stay on the device after a sign-out (v1356)",
+   "code": "FAV=u9.teams;try\\{localStorage.setItem\\(\"cs-fav-v1\""
+  },
+  {
+   "name": "Only one sign-in refresh at a time, so a race can't sign Scott out (v1356)",
+   "code": "window.csRF=api\\("
   }
  ]
 }
