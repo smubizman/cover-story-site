@@ -305,7 +305,7 @@
   },
   {
    "name": "Play Along bets kept by the safety net and online saving (v1346)",
-   "code": "\"cs-pa-v1\"\\]"
+   "code": "\"cs-pa-v1\"[,\\]]"
   },
   {
    "name": "Play Along: tap You vs Cover Story for My bets (open and settled) (v1347)",
@@ -336,6 +336,18 @@
   {
    "name": "My Bets sheet: Bankroll, Play Along record and At Stake tiles (v1350)",
    "code": "<h3>My Bets</h3><div class=\"pastat\">"
+  },
+  {
+   "name": "Website Play picks save with the online sign-in, no GitHub key needed (v1351)",
+   "code": "async function ghSave\\(path,rec\\)\\{if\\(!ghTok\\(\\)\\)\\{if\\(sbOn\\(\\)\\)\\{arSave\\(path,rec\\);return\\}"
+  },
+  {
+   "name": "Play picks (cs-arena-v1) are kept online and in the on-device safety copy (v1351)",
+   "code": "k===\"cs-pa-v1\"\\|\\|k===\"cs-arena-v1\""
+  },
+  {
+   "name": "Tapping a pick while signed out shows the email sign-in, not a key box (v1351)",
+   "code": "Sign In to Save Your Picks"
   }
  ]
 }

@@ -1125,7 +1125,7 @@ body *:not(svg):not(svg *){text-transform:none!important;letter-spacing:0!import
 
 /* v921 site: The Arena is view-only (picks are made on the private dashboard) */
 /* v933: taps now open a short explanation instead of doing nothing */
-.site .arena::before{content:"Picks are off on this device. Tap any pick to turn them on.";display:block;margin:0 12px 8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:500 12.5px/1.4 var(--sys);color:var(--soft);text-align:center}
+.site .arena::before{content:"Sign in to save your picks on this device. Tap any pick to start.";display:block;margin:0 12px 8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:500 12.5px/1.4 var(--sys);color:var(--soft);text-align:center}
 
 /* v923 site: one shared list of favorite teams, edited on the private dashboard */
 .site:not(.ghon)~.ov .tgrid .tm,.site:not(.ghon)~.ov [data-act=unfav],.site:not(.ghon)~.ov .tsp,.site:not(.ghon)~.ov .tq{pointer-events:none}
@@ -5873,3 +5873,6 @@ button.pastrip{display:block;width:100%;text-align:left;font:inherit;cursor:poin
 .pastat span{display:block;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9FB0C8}
 .pastat b{display:block;font:700 19px Inter,system-ui,sans-serif;color:#EEF2F8;margin-top:2px;white-space:nowrap}
 .palist .pasum{font-size:13px;color:#9FB0C8}
+
+/* v1351 sign-in box inside the Pick'em sign-in sheet; email field 16px so iPhone does not zoom */
+.csbks{margin:0}.csbks .csbkp{font-size:13px;line-height:1.45;opacity:.85;margin:0 0 4px}.csbks input.cssbe{font:500 16px/1.3 var(--sys)!important;padding:12px!important}
