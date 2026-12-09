@@ -352,6 +352,23 @@
   {
    "name": "Website Pick'em picks are copied to the shared cs_picks table for the runs (v1352)",
    "code": "window.csPickPush=function\\(o\\)"
+  },
+  {
+   "name": "Friends: only Scott's signed-in account loads Scott's saved picks, teams and Survivor picks on the website (v1353)",
+   "code": "var OWNER_UID=\"2e116b69-43bf-4da6-af73-d6a2ff94867d\""
+  },
+  {
+   "name": "Friends leaderboard on Game Room home, ranked by bankroll, with a name field (v1353)",
+   "code": "function lbCard\\(\\)"
+  },
+  {
+   "name": "Website picks grade themselves on the device once final (v1353)",
+   "code": "function arGrade\\(\\)"
+  },
+  {
+   "name": "Old real-money bets and bankroll kept off the public site (v1353)",
+   "file": "tools/make_data.py",
+   "code": "def no_real_money\\(snap\\)"
   }
  ]
 }

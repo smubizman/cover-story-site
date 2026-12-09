@@ -102,9 +102,38 @@ def mode():
     return open(f).read().strip().lower() if os.path.exists(f) else "public"
 
 
+# Scott, Wed Dec 9 2026: share the app with friends. His old real-money bets (Robinhood/Kalshi, before Dec 6) and his
+# real bankroll stay off the public site; they remain on the private dashboard and in his notes.
+REAL_HEADER = ["added", "addedNote", "allTime", "allTimeUp", "bankroll", "bankrollTip", "change", "changeUp", "history",
+               "myPicks", "start", "gaugeBest", "gaugeNow", "gaugeStart", "halveLine", "bestLabel", "starStep", "onVenue",
+               "venue", "week", "weekUp"]
+REAL_KEYS = re.compile(r"^(mine|bets|betsNet|betsStaked|betsTip|paid|paidC|stakeAmt)$")
+
+
+def _drop(o, rx):
+    if isinstance(o, dict):
+        return {k: _drop(v, rx) for k, v in o.items() if not rx.match(k)}
+    if isinstance(o, list):
+        return [_drop(v, rx) for v in o]
+    return o
+
+
+def no_real_money(snap):
+    d = snap.get("dash", {})
+    if "betsStrip" in d:
+        d["betsStrip"] = {"bets": []}
+    if "header" in d:
+        h = unwrap(d["header"])
+        d["header"] = {k: v for k, v in h.items() if k not in REAL_HEADER}
+    for name in ("buyStrip", "recentPicks", "scorecard"):
+        if name in d:
+            d[name] = _drop(unwrap(d[name]), REAL_KEYS)
+
+
 def main(src, out):
     if mode() == "mirror":
         snap = full_snap(src)
+        no_real_money(snap)
         snap["mode"] = "full"
         snap["built"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         json.dump(snap, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
