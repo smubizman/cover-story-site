@@ -405,6 +405,11 @@
   {
    "name": "My Teams follow the sign-in online (cs-fav-v1 synced) (v1361)",
    "code": "function isSafe\\(k\\)\\{return k===\"cs-fav-v1\""
+  },
+  {
+   "name": "Color kept: team-color card backgrounds and gold header tiles with line icons (v1362)",
+   "file": "app.css",
+   "code": "html body .hA .hic\\{background:linear-gradient\\(160deg,#F7E7B4,#D4B15A\\)"
   }
  ]
 }

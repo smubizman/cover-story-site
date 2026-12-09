@@ -5901,19 +5901,20 @@ html body .stt.hA .hAt b{font-size:31px!important}
 .eicw{display:inline}.eic{width:1.05em;height:1.05em;vertical-align:-.16em;display:inline-block;flex:none}
 .eicw:not(.eico) .eic{margin-right:.3em}
 html body img.mtob,html body img.lfob,html body img.nwob,html body .lfeat img.lfob,html body .wl img.lfob{display:none!important;visibility:hidden!important}
-html body .hA .hic{background:none!important;box-shadow:none!important;border:1.5px solid color-mix(in srgb,var(--gold,#E2C778) 55%,transparent);color:var(--gold,#E2C778);border-radius:12px}
+html body .hA .hic{background:linear-gradient(160deg,#F7E7B4,#D4B15A)!important;box-shadow:0 2px 8px rgba(0,0,0,.35)!important;border:0;color:#0B2340;border-radius:12px}
 html body .hA .hic .eic{width:24px;height:24px;margin:0;vertical-align:0}
-html.light body .hA .hic{color:#8A6514;border-color:rgba(138,101,20,.45)}
-html body .spb{background:none!important;box-shadow:none!important;border:1.5px solid color-mix(in srgb,var(--gold,#E2C778) 50%,transparent);color:var(--gold,#E2C778)}
+html.light body .hA .hic{color:#0B2340}
+html body .spb{background:linear-gradient(160deg,#F7E7B4,#D4B15A)!important;box-shadow:0 2px 6px rgba(0,0,0,.3)!important;border:0;color:#0B2340}
 html body .spb .eic{width:18px;height:18px;margin:0;vertical-align:0}
 html body .spball{filter:none!important}
-html.light body .spb{color:#8A6514;border-color:rgba(138,101,20,.45)}
+html.light body .spb{color:#0B2340}
 html body .lvr .lvs .eic{width:13px!important;height:13px!important;min-width:13px;display:inline-block!important}html body .lvr .lvs:has(.eic){min-width:14px;display:inline-block}
 html body .hA .hic .eical{width:32px;height:32px}
 /* v1358 step 4 preview (html.b4 only): flat Broadcast cards */
-html.b4 body .stcard{background:#0E1626!important;border:1px solid #1E2738!important;box-shadow:none!important;border-radius:20px!important}
-html.b4 body .mtg,html.b4 body .lfeat{background:linear-gradient(90deg,var(--c1,#33415C) 50%,var(--c2,#33415C) 50%) top/100% 4px no-repeat,#121A2B!important;border:1px solid #263047!important;box-shadow:none!important;border-radius:14px!important}
-html.b4 body #deck .card,html.b4 body .pgc,html.b4 body .lnt,html.b4 body .lbc,html.b4 body .cvL,html.b4 body .pastrip,html.b4 body .pavs{background:#121A2B!important;border:1px solid #263047!important;box-shadow:none!important}
+/* v1362 (Scott: "we lost a lot of color"): color back in the card backgrounds; the type, line icons, team strip and round badges stay */
+html.b4 body .mtg{background:linear-gradient(90deg,var(--c1,#33415C) 50%,var(--c2,#33415C) 50%) top/100% 4px no-repeat,linear-gradient(120deg,color-mix(in srgb,var(--c1) 55%,transparent) 0%,color-mix(in srgb,var(--c1) 18%,rgba(8,20,42,.9)) 55%,rgba(8,20,42,.92) 100%)!important}
+html.b4 body .lfeat{background:linear-gradient(90deg,var(--c1,#33415C) 50%,var(--c2,#33415C) 50%) top/100% 4px no-repeat,radial-gradient(90% 120% at 0% 0%,color-mix(in srgb,var(--c1) 60%,transparent),transparent 60%),radial-gradient(90% 120% at 100% 100%,color-mix(in srgb,var(--c2) 60%,transparent),transparent 60%),#0B1F3B!important}
+
 html.b4 body .pgc,html.b4 body .lnt{border-radius:14px!important}
 html.b4 body .mtsp,html.b4 body .lsec b{font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-weight:700!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#8E9AB0!important}
 html.b4 body .mtg b,html.b4 body .lfeat .lrow b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em}
