@@ -5901,3 +5901,16 @@ html body .hAt b{font-size:1.12em}
 html body h3.nwt{text-transform:uppercase;letter-spacing:.06em;font-size:16px}
 html body .hA .hAt b{font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-size:29px!important;font-weight:700!important;letter-spacing:.01em}
 html body .stt.hA .hAt b{font-size:31px!important}
+/* v1357 step 3: line icons replace emojis and 3D art */
+.eicw{display:inline}.eic{width:1.05em;height:1.05em;vertical-align:-.16em;display:inline-block;flex:none}
+.eicw:not(.eico) .eic{margin-right:.3em}
+html body img.mtob,html body img.lfob,html body img.nwob,html body .lfeat img.lfob,html body .wl img.lfob{display:none!important;visibility:hidden!important}
+html body .hA .hic{background:none!important;box-shadow:none!important;border:1.5px solid color-mix(in srgb,var(--gold,#E2C778) 55%,transparent);color:var(--gold,#E2C778);border-radius:12px}
+html body .hA .hic .eic{width:24px;height:24px;margin:0;vertical-align:0}
+html.light body .hA .hic{color:#8A6514;border-color:rgba(138,101,20,.45)}
+html body .spb{background:none!important;box-shadow:none!important;border:1.5px solid color-mix(in srgb,var(--gold,#E2C778) 50%,transparent);color:var(--gold,#E2C778)}
+html body .spb .eic{width:18px;height:18px;margin:0;vertical-align:0}
+html body .spball{filter:none!important}
+html.light body .spb{color:#8A6514;border-color:rgba(138,101,20,.45)}
+html body .lvr .lvs .eic{width:13px!important;height:13px!important;min-width:13px;display:inline-block!important}html body .lvr .lvs:has(.eic){min-width:14px;display:inline-block}
+html body .hA .hic .eical{width:32px;height:32px}

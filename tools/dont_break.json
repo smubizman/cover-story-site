@@ -389,6 +389,14 @@
   {
    "name": "Only one sign-in refresh at a time, so a race can't sign Scott out (v1356)",
    "code": "window.csRF=api\\("
+  },
+  {
+   "name": "Emojis on screen become thin line icons (v1357)",
+   "code": "window.csEmojiRun=run"
+  },
+  {
+   "name": "3D ball and puck art replaced by gold line marks; big card art hidden (v1357)",
+   "code": "Object.assign\\(OBJ,"
   }
  ]
 }
