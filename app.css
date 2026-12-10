@@ -5916,8 +5916,14 @@ html.b4 body .mtg{background:linear-gradient(90deg,var(--c1,#33415C) 50%,var(--c
 html.b4 body .lfeat{background:linear-gradient(90deg,var(--c1,#33415C) 50%,var(--c2,#33415C) 50%) top/100% 4px no-repeat,radial-gradient(90% 120% at 0% 0%,color-mix(in srgb,var(--c1) 60%,transparent),transparent 60%),radial-gradient(90% 120% at 100% 100%,color-mix(in srgb,var(--c2) 60%,transparent),transparent 60%),#0B1F3B!important}
 
 html.b4 body .pgc,html.b4 body .lnt{border-radius:14px!important}
-html.b4 body .mtsp,html.b4 body .lsec b{font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-weight:700!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#8E9AB0!important}
-html.b4 body .mtg b,html.b4 body .lfeat .lrow b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em}
+
+
 html.b4 body .hA .hAt b{text-transform:uppercase}
-html.b4 body .pgc b,html.b4 body .lnt b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+
 html.b4 body .mtg>.bug{margin-top:auto;margin-bottom:auto}
+
+/* v1364 (Scott: "we lost the color and fun and ease of use"): sport icons in their own colors; condensed type only on big headlines, regular easy-to-read type everywhere else */
+.eic.ec-fb{color:#D9894A}.eic.ec-bb{color:#F28C28}.eic.ec-pk{color:#8FD3FF}.eic.ec-soc{color:#4CCB7A}.eic.ec-base{color:#F0545A}.eic.ec-golf{color:#63C774}.eic.ec-ten{color:#D7E35A}
+.eic.ec-gold{color:#F2C94C}.eic.ec-fire{color:#FF7A3D}.eic.ec-red{color:#F0545A}.eic.ec-cash{color:#4CCB7A}.eic.ec-warn{color:#F2C94C}
+html body .hA .hic .eic,html body .spb .eic{color:#0B2340!important}
+html.light .eic.ec-gold{color:#B8860B}

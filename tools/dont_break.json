@@ -418,6 +418,10 @@
   {
    "name": "Team badges always in full team color, never grayed (v1363)",
    "code": "function roundBadge\\("
+  },
+  {
+   "name": "Sport icons in their own colors (v1364)",
+   "code": "function ic\\(d,k\\)"
   }
  ]
 }
