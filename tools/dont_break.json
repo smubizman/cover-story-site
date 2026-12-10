@@ -453,6 +453,11 @@
    "name": "Bankroll shows your real balance even with no open bets (v1370)",
    "file": "app.js",
    "code": "k\\.pk&&\\(k\\.pk\\.n\\|\\|k\\.pk\\.open\\)"
+  },
+  {
+   "name": "Both bankrolls count from the same start date (v1371)",
+   "file": "app.js",
+   "code": "function pbIn\\(d\\)\\{return String"
   }
  ]
 }
