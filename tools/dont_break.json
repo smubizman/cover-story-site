@@ -443,6 +443,16 @@
    "name": "Section icons without the gold tile (v1369)",
    "file": "app.css",
    "code": "html body \\.hA \\.hic,html body \\.spb\\{background:none!important"
+  },
+  {
+   "name": "Bankroll keeps your past picks after a sign-out (v1370)",
+   "file": "app.js",
+   "code": "function ownerDev\\(\\)\\{"
+  },
+  {
+   "name": "Bankroll shows your real balance even with no open bets (v1370)",
+   "file": "app.js",
+   "code": "k\\.pk&&\\(k\\.pk\\.n\\|\\|k\\.pk\\.open\\)"
   }
  ]
 }
