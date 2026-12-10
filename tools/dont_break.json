@@ -430,6 +430,10 @@
   {
    "name": "Brackets, fantasy, teams and Survivor also reload from the online copy on every open (v1367)",
    "code": "r.k.indexOf\\(\"ls:\"\\)===0"
+  },
+  {
+   "name": "Sign-in box in Settings (gear) on the website (v1368)",
+   "code": "thset csbk csset"
   }
  ]
 }

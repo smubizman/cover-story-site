@@ -1125,7 +1125,7 @@ body *:not(svg):not(svg *){text-transform:none!important;letter-spacing:0!import
 
 /* v921 site: The Arena is view-only (picks are made on the private dashboard) */
 /* v933: taps now open a short explanation instead of doing nothing */
-.site .arena::before{content:"Sign in to save your picks on this device. Tap any pick to start.";display:block;margin:0 12px 8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:500 12.5px/1.4 var(--sys);color:var(--soft);text-align:center}
+.site .arena::before{content:"Your picks save on this phone as soon as you tap. Sign in under Settings (the gear) to keep them on all your devices.";display:block;margin:0 12px 8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:500 12.5px/1.4 var(--sys);color:var(--soft);text-align:center}
 
 /* v923 site: one shared list of favorite teams, edited on the private dashboard */
 
@@ -5925,3 +5925,4 @@ html.b4 body .mtg>.bug{margin-top:auto;margin-bottom:auto}
 .tgfav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .tgedit{font:600 13px/1 Inter,system-ui,sans-serif;color:#0B2340;background:linear-gradient(160deg,#F7E7B4,#D4B15A);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;margin-left:auto}
 .tgedw{display:flex;justify-content:flex-end;margin:-4px 0 10px}
+.csset .cssb{margin-top:8px}
