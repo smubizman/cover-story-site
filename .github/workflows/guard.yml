@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 50
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -43,7 +43,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           SHA=$(git rev-parse HEAD)
-          git fetch --depth=2 origin main
+          git fetch --depth=50 origin main
           ACT="did NOT change anything (see below)"
           if git diff --quiet HEAD^ HEAD -- app.js app.css index.html; then
             ACT="did not change the app: only the checks changed in this push"
