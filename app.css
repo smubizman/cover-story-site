@@ -5897,9 +5897,7 @@ html body .hAt b{font-size:1.12em}
 html body h3.nwt{text-transform:uppercase;letter-spacing:.06em;font-size:16px}
 html body .hA .hAt b{font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-size:29px!important;font-weight:700!important;letter-spacing:.01em}
 html body .stt.hA .hAt b{font-size:31px!important}
-/* v1357 step 3: line icons replace emojis and 3D art */
-.eicw{display:inline}.eic{width:1.05em;height:1.05em;vertical-align:-.16em;display:inline-block;flex:none}
-.eicw:not(.eico) .eic{margin-right:.3em}
+/* v1357 step 3 */
 html body img.mtob,html body img.lfob,html body img.nwob,html body .lfeat img.lfob,html body .wl img.lfob{display:none!important;visibility:hidden!important}
 html body .hA .hic{background:linear-gradient(160deg,#F7E7B4,#D4B15A)!important;box-shadow:0 2px 8px rgba(0,0,0,.35)!important;border:0;color:#0B2340;border-radius:12px}
 html body .hA .hic .eic{width:24px;height:24px;margin:0;vertical-align:0}
@@ -5908,7 +5906,6 @@ html body .spb{background:linear-gradient(160deg,#F7E7B4,#D4B15A)!important;box-
 html body .spb .eic{width:18px;height:18px;margin:0;vertical-align:0}
 html body .spball{filter:none!important}
 html.light body .spb{color:#0B2340}
-html body .lvr .lvs .eic{width:13px!important;height:13px!important;min-width:13px;display:inline-block!important}html body .lvr .lvs:has(.eic){min-width:14px;display:inline-block}
 html body .hA .hic .eical{width:32px;height:32px}
 /* v1358 step 4 preview (html.b4 only): flat Broadcast cards */
 /* v1362 (Scott: "we lost a lot of color"): color back in the card backgrounds; the type, line icons, team strip and round badges stay */
@@ -5923,10 +5920,6 @@ html.b4 body .hA .hAt b{text-transform:uppercase}
 html.b4 body .mtg>.bug{margin-top:auto;margin-bottom:auto}
 
 /* v1364 (Scott: "we lost the color and fun and ease of use"): sport icons in their own colors; condensed type only on big headlines, regular easy-to-read type everywhere else */
-.eic.ec-fb{color:#D9894A}.eic.ec-bb{color:#F28C28}.eic.ec-pk{color:#8FD3FF}.eic.ec-soc{color:#4CCB7A}.eic.ec-base{color:#F0545A}.eic.ec-golf{color:#63C774}.eic.ec-ten{color:#D7E35A}
-.eic.ec-gold{color:#F2C94C}.eic.ec-fire{color:#FF7A3D}.eic.ec-red{color:#F0545A}.eic.ec-cash{color:#4CCB7A}.eic.ec-warn{color:#F2C94C}
-html body .hA .hic .eic,html body .spb .eic{color:#0B2340!important}
-html.light .eic.ec-gold{color:#B8860B}
 
 /* v1365: a clear My Teams button on Today */
 .tgfav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
