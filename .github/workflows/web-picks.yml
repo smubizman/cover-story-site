@@ -1,0 +1,46 @@
+# Copy Scott's website picks for the scheduled runs (approved by Scott, Thu Dec 10 2026, 9:33 AM).
+# The scheduled runs can't reach Supabase, but they can read GitHub. Every 15 minutes this copies
+# ONLY Scott's rows from the public picks table (cs_picks, read with the site's public publishable
+# key that is already in app.js) to web_picks.json on the "web-picks" branch. Nothing on main changes,
+# so the website itself is never rebuilt by this job. Public repo: GitHub Actions minutes are free.
+name: web picks copy
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: web-picks
+  cancel-in-progress: true
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: app.js
+          sparse-checkout-cone-mode: false
+      - name: Copy Scott's rows to web_picks.json
+        run: |
+          set -e
+          KEY=$(grep -o 'sb_publishable_[A-Za-z0-9_-]*' app.js | head -1)
+          UID_SCOTT=2e116b69-43bf-4da6-af73-d6a2ff94867d
+          mkdir -p out && cd out
+          curl -sf -m 30 "https://hfhjarvjlfuecpkoikwo.supabase.co/rest/v1/cs_picks?select=k,v,updated_at&user_id=eq.${UID_SCOTT}&order=updated_at.desc" \
+            -H "apikey: ${KEY}" -o rows.json
+          python3 - <<'PY'
+          import json, datetime
+          rows = json.load(open("rows.json"))
+          assert isinstance(rows, list)
+          json.dump({"at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "user": "Scott", "n": len(rows), "rows": rows},
+                    open("web_picks.json", "w"), indent=1, sort_keys=True)
+          print(len(rows), "rows")
+          PY
+          rm rows.json
+          git init -q && git checkout -q -b web-picks
+          git add web_picks.json
+          git -c user.name="cover-story-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "web picks copy"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" web-picks
