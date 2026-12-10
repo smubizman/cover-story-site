@@ -458,6 +458,16 @@
    "name": "Both bankrolls count from the same start date (v1371)",
    "file": "app.js",
    "code": "function pbIn\\(d\\)\\{return String"
+  },
+  {
+   "name": "Each device gets its own account with no email (v1372)",
+   "file": "app.js",
+   "code": "function anonStart\\(\\)\\{"
+  },
+  {
+   "name": "Sign-in uses a 6-digit code typed into the app (v1372)",
+   "file": "app.js",
+   "code": "Email me a 6-digit code"
   }
  ]
 }
