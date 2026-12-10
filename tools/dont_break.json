@@ -473,6 +473,11 @@
    "name": "Owner code unlocks Scott's history with no sign-in (v1373)",
    "file": "app.js",
    "code": "window\\.csOwnBox=function"
+  },
+  {
+   "name": "Game card says its lean once and labels market win chances (v1374)",
+   "file": "app.js",
+   "code": "Percentages are the betting market"
   }
  ]
 }
