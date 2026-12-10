@@ -5931,3 +5931,7 @@ html body .hA .hic,html body .spb{background:none!important;box-shadow:none!impo
 html body .hA .hic{font-size:36px;width:44px!important;min-width:44px}
 html body .hA .hic svg.ia{width:40px;height:40px}
 html body .spb{font-size:22px}
+
+/* v1375 (Scott, Thu Dec 10 4:58 PM: "we lost the Apple Sports color scheme again"): every game card shows BOTH teams' colors, Apple Sports style: the away team's color on the left behind the away team, the home team's color on the right behind the home team */
+html body .mtg,html body .tgm .mtg{background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 62%,rgba(8,20,42,.9)) 0%,color-mix(in srgb,var(--c1) 30%,rgba(8,20,42,.92)) 42%,color-mix(in srgb,var(--c2) 30%,rgba(8,20,42,.92)) 58%,color-mix(in srgb,var(--c2) 62%,rgba(8,20,42,.9)) 100%)!important}
+html body .mtg::after,html body .tgm .mtg::after{display:none!important}

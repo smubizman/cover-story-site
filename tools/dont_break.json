@@ -478,6 +478,11 @@
    "name": "Game card says its lean once and labels market win chances (v1374)",
    "file": "app.js",
    "code": "Percentages are the betting market"
+  },
+  {
+   "name": "Game cards show both team colors, each behind its own team (v1375)",
+   "file": "app.js",
+   "code": "Apple Sports colors\\): each game card takes its two colors"
   }
  ]
 }
