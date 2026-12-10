@@ -391,10 +391,6 @@
    "code": "window.csRF=api\\("
   },
   {
-   "name": "Emojis on screen become thin line icons (v1357)",
-   "code": "window.csEmojiRun=run"
-  },
-  {
    "name": "3D ball and puck art replaced by gold line marks; big card art hidden (v1357)",
    "code": "Object.assign\\(OBJ,"
   },
@@ -420,8 +416,12 @@
    "code": "function roundBadge\\("
   },
   {
-   "name": "Sport icons in their own colors (v1364)",
-   "code": "function ic\\(d,k\\)"
+   "name": "My Teams button on Today, and team picking shown on the website (v1365)",
+   "code": "class=\"tgedit\" data-act=\"teams\""
+  },
+  {
+   "name": "Old saved team list never overwrites the teams you picked (v1365)",
+   "code": "isOwner\\(\\)&&!FAV.length\\?"
   }
  ]
 }

@@ -5927,3 +5927,8 @@ html.b4 body .mtg>.bug{margin-top:auto;margin-bottom:auto}
 .eic.ec-gold{color:#F2C94C}.eic.ec-fire{color:#FF7A3D}.eic.ec-red{color:#F0545A}.eic.ec-cash{color:#4CCB7A}.eic.ec-warn{color:#F2C94C}
 html body .hA .hic .eic,html body .spb .eic{color:#0B2340!important}
 html.light .eic.ec-gold{color:#B8860B}
+
+/* v1365: a clear My Teams button on Today */
+.tgfav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tgedit{font:600 13px/1 Inter,system-ui,sans-serif;color:#0B2340;background:linear-gradient(160deg,#F7E7B4,#D4B15A);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;margin-left:auto}
+.tgedw{display:flex;justify-content:flex-end;margin:-4px 0 10px}
