@@ -410,6 +410,14 @@
    "name": "Color kept: team-color card backgrounds and gold header tiles with line icons (v1362)",
    "file": "app.css",
    "code": "html body .hA .hic\\{background:linear-gradient\\(160deg,#F7E7B4,#D4B15A\\)"
+  },
+  {
+   "name": "No sign-in renewal while the app is in the background (v1363)",
+   "code": "if\\(document.visibilityState===\"hidden\"\\)return Promise.resolve\\(null\\)"
+  },
+  {
+   "name": "Team badges always in full team color, never grayed (v1363)",
+   "code": "function roundBadge\\("
   }
  ]
 }
