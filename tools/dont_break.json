@@ -468,6 +468,11 @@
    "name": "Sign-in uses a 6-digit code typed into the app (v1372)",
    "file": "app.js",
    "code": "Email me a 6-digit code"
+  },
+  {
+   "name": "Owner code unlocks Scott's history with no sign-in (v1373)",
+   "file": "app.js",
+   "code": "window\\.csOwnBox=function"
   }
  ]
 }
