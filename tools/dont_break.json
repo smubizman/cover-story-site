@@ -434,6 +434,15 @@
   {
    "name": "Sign-in box in Settings (gear) on the website (v1368)",
    "code": "thset csbk csset"
+  },
+  {
+   "name": "Plainer words: Top Picks, Every Game Our Side, Our Pick, Almost Picks (v1369)",
+   "code": "window.csWords=fix"
+  },
+  {
+   "name": "Section icons without the gold tile (v1369)",
+   "file": "app.css",
+   "code": "html body \\.hA \\.hic,html body \\.spb\\{background:none!important"
   }
  ]
 }

@@ -5926,3 +5926,8 @@ html.b4 body .mtg>.bug{margin-top:auto;margin-bottom:auto}
 .tgedit{font:600 13px/1 Inter,system-ui,sans-serif;color:#0B2340;background:linear-gradient(160deg,#F7E7B4,#D4B15A);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;margin-left:auto}
 .tgedw{display:flex;justify-content:flex-end;margin:-4px 0 10px}
 .csset .cssb{margin-top:8px}
+/* v1369 icons, option A (Scott OK Dec 10): no gold tile, just the emoji a little bigger */
+html body .hA .hic,html body .spb{background:none!important;box-shadow:none!important;border:0!important}
+html body .hA .hic{font-size:36px;width:44px!important;min-width:44px}
+html body .hA .hic svg.ia{width:40px;height:40px}
+html body .spb{font-size:22px}
