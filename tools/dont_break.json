@@ -338,8 +338,8 @@
    "code": "<h3>My Bets</h3><div class=\"pastat\">"
   },
   {
-   "name": "Website Play picks save with the online sign-in, no GitHub key needed (v1351)",
-   "code": "async function ghSave\\(path,rec\\)\\{if\\(!ghTok\\(\\)\\)\\{if\\(sbOn\\(\\)\\)\\{arSave\\(path,rec\\);return\\}"
+   "name": "Website Play picks save without a GitHub key: on the phone always, online when signed in (v1351, widened v1367)",
+   "code": "async function ghSave\\(path,rec\\)\\{if\\(!ghTok\\(\\)\\)\\{arSave\\(path,rec\\)"
   },
   {
    "name": "Play picks (cs-arena-v1) are kept online and in the on-device safety copy (v1351)",
@@ -418,6 +418,18 @@
   {
    "name": "Old saved team list never overwrites the teams you picked (v1365)",
    "code": "isOwner\\(\\)&&!FAV.length\\?"
+  },
+  {
+   "name": "Picks save on the phone without signing in first (v1367)",
+   "code": "async function ghSave\\(path,rec\\)\\{if\\(!ghTok\\(\\)\\)\\{arSave\\(path,rec\\)"
+  },
+  {
+   "name": "Your picks reload from the online table on every open, signed in or not (v1367)",
+   "code": "window.csRestorePicks=function"
+  },
+  {
+   "name": "Brackets, fantasy, teams and Survivor also reload from the online copy on every open (v1367)",
+   "code": "r.k.indexOf\\(\"ls:\"\\)===0"
   }
  ]
 }
