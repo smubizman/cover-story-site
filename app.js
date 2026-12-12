@@ -2196,6 +2196,30 @@ function gamesRow(){try{var W=wireData(),now=Date.now(),day=function(t){return f
  var pre=(!FAV.length)?'<button type="button" class="mtt mtt0" data-act="teams"><b>⭐ Pick your teams</b><small>Their games and news show up first, every day.</small></button>':"";
  var NX=nextFav(F),GF=golfCardNow(),ic=calIc();return pre+'<div class="mtt tgm"><div class="mtth"><b class="tgh">'+(ic?'<span class="tgi" aria-hidden="true">'+ic+"</span>":"🏟️ ")+'Game Day</b><button type="button" data-act="tab" data-tab="wire">All '+(N+F.length)+" ›</button></div>"+('<p class="tgfav">'+(F.length||NX.length?"★ Your teams first":"")+'<button type="button" class="tgedit" data-act="teams">⭐ My Teams ('+FAV.length+') · Edit</button></p>')+'<div class="mttr tgr">'+F.map(function(g){return card(g,1)}).join("")+NX.map(function(g){return card(g,1)}).join("")+((F.length||NX.length)&&(O.length||GF)?'<span class="tgdv" aria-hidden="true"></span>':"")+GF+O.map(function(g){return card(g,0)}).join("")+"</div></div>"}catch(e){return""}}
 (function(){var _h=homeStory;homeStory=function(){var _mt=myTeamsToday,_tg=todayGames;myTeamsToday=function(){return topBrk()+gamesRow()};todayGames=function(){return""};try{return _h.apply(this,arguments)}finally{myTeamsToday=_mt;todayGames=_tg}}})();
+/* v1377 (Scott OK Sat Dec 12 8:44 AM, combo 2): Today is "your day, in order": three numbered sections that all look the same
+   (1 Your Teams, 2 Picks, 3 Read), each one a short timeline, soonest first. The "Pick your teams" prompt and the two menu tiles
+   (Record & Picks, Beat the Model) leave Today; teams live in the My Teams button and Settings, picks in section 2. */
+function hsxHead(n,t,r,act){return'<div class="hsx"><span class="hsxn">'+n+"</span><b>"+esc(t)+"</b>"+(r?'<span class="hsxr"'+(act?' role="button" tabindex="0" '+act:"")+">"+r+"</span>":"")+"</div>"}
+function hsxPicks(){try{var now=Date.now(),tm=function(t){try{var d=new Date(t),td=new Date();var same=d.toDateString()===td.toDateString(),tmr=new Date(td.getTime()+864e5).toDateString()===d.toDateString();return(same?"Today ":tmr?"Tomorrow ":fmt(t,{weekday:"short"})+" ")+fmt(t,{hour:"numeric",minute:"2-digit"})}catch(e){return""}};
+ var B=((J(D.buyStrip)||{}).live||[]).filter(function(p){return p&&!p.fun&&!(typeof isVoidP==="function"&&isVoidP(p))&&p.state!=="post"&&p.start&&Date.parse(p.start)>now-4*36e5&&Date.parse(p.start)<now+3*864e5}).sort(function(a,b){return Date.parse(a.start)-Date.parse(b.start)}).slice(0,3);
+ var items=[];
+ try{var N=(J(D.stories).items||[]).map(function(x,i){return{x:x,i:i}}).filter(function(o){return o.x&&o.x.headline&&typeof newsPick==="function"&&newsPick(o.x)&&now-(Date.parse(o.x.t)||0)<4*864e5}).sort(function(a,b){return(Date.parse(b.x.t)||0)-(Date.parse(a.x.t)||0)}).slice(0,1);
+  N.forEach(function(o){items.push('<div class="hsfi"><div class="hsft">Now · News that matters</div><button type="button" class="hsmini" data-act="news" data-k="'+o.i+'"><span>'+esc(o.x.headline)+"<small>Affects "+esc(newsPick(o.x))+"</small></span></button></div>")})}catch(e){}
+ B.forEach(function(p){var st=Math.max(1,Math.min(3,+p.stars||1)),why=(p.whyList||[]).filter(function(w){return w&&!/^\s*\d\s*stars?\b|^\s*proving/i.test(w)})[0]||"",pk=String(p.pick||"").replace(/\s*\(.*$/,"");
+  items.push('<div class="hsfi"><div class="hsft">'+esc(tm(p.start))+'</div><button type="button" class="hspk" data-act="tab" data-tab="picks"><span class="hspkk">'+"★".repeat(st)+" Top Pick"+(p.proving?" · Proving It":"")+(p.label?" · "+esc(p.label):"")+"</span><b>"+esc(pk)+"</b>"+(why?"<small>Why: "+esc(why)+"</small>":"")+"</button></div>")});
+ if(!B.length)items.push('<div class="hsfi"><div class="hsft">Later today</div><div class="hsmini"><span>No Top Picks yet<small>New picks post after 4:45 PM Central, each with a reason.</small></span></div></div>');
+ return'<div class="hsfeed">'+items.join("")+"</div>"+(window.paStrip?window.paStrip():"")}catch(e){return""}}
+(function(){var _h9=homeStory;homeStory=function(){var h=_h9.apply(this,arguments);try{
+ h=h.replace(/<button type="button" class="mtt mtt0"[\s\S]*?<\/button>/,"");
+ if(h.indexOf('<div class="mtt tgm')>=0)h=h.replace('<div class="mtt tgm',hsxHead(1,"Your Teams","All games ›",'data-act="tab" data-tab="wire"')+'<div class="mtt tgm hAfeed');
+ var pk='<div class="hsxp">'+hsxHead(2,"Picks","All picks ›",'data-act="tab" data-tab="picks"')+hsxPicks()+"</div>";
+ var m=h.match(/<div class="hsum">[\s\S]*?<\/button><\/div>/);
+ if(m)h=h.replace(m[0],pk);else if(h.indexOf('<div class="hnews')>=0)h=h.replace('<div class="hnews',pk+'<div class="hnews');
+ if(h.indexOf('<div class="hnews')>=0)h=h.replace('<div class="hnews',hsxHead(3,"Read","All news ›",'data-act="tab" data-tab="news"')+'<div class="hnews hsxn3');
+ }catch(e){}return h}})();
+/* Your Teams: your teams' games stay; other games are cut to the next 3 (the rest are on Scores) */
+(function(){var _r9=render;render=function(){var o=_r9.apply(this,arguments);try{if(TAB==="today"){var r=document.querySelector(".hAfeed .tgr");if(r){var after=false,k=0;[].forEach.call(r.children,function(c){if(c.classList.contains("tgdv")){after=true;return}if(after&&c.classList.contains("mtg")&&!c.classList.contains("golfc")){k++;c.style.display=k>3?"none":""}})}}}catch(e){}return o}})();
+
 
 /* v1312 (Scott, Sat 6:37-6:50 AM, his picks): Results leaves the tab bar. Its pages live in Picks (Picks · Record · Every Pick); Settings moves to a gear button; a News tab with a newspaper icon takes the last spot; Scores goes back to scores only. */
 ICON.news='<svg class="ia" viewBox="-1.5 -1.5 27 27" aria-hidden="true"><defs><linearGradient id="ia-news" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E7B8"></stop><stop offset="1" stop-color="#B8862C"></stop></linearGradient></defs><path fill="url(#ia-news)" fill-rule="evenodd" d="M3 3.5h15v16a1.5 1.5 0 0 0 3 0V8h1.5v11.5A3 3 0 0 1 19.5 22.5H5.5A2.5 2.5 0 0 1 3 20zM5.5 6h10v2.6h-10zM5.5 10.6h4.6v4.6H5.5zM11.6 10.6h3.9v1.3h-3.9zM11.6 13.2h3.9v1.3h-3.9zM5.5 17h10v1.3h-10z"/></svg>';
@@ -2614,3 +2638,4 @@ function go(){run();mo.observe(document.body,{childList:true,subtree:true,charac
 (function(){function fill(sv){try{var c=sv&&sv.querySelector('circle[r="21.8"]');var f=c?c.getAttribute("fill")||"":"";return/^#[0-9a-f]{3,8}$/i.test(f)?f:""}catch(e){return""}}
 function fix(){try{var L=document.querySelectorAll(".mtg");for(var i=0;i<L.length;i++){var x=L[i],s=x.querySelectorAll(".bgt svg.rbdg, .bgt svg");if(s.length<2)continue;var a=fill(s[0]),h=fill(s[s.length-1]);if(a)x.style.setProperty("--c1",a);if(h)x.style.setProperty("--c2",h)}}catch(e){}}
 var t=0;function q(){clearTimeout(t);t=setTimeout(fix,60)}try{new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}q()})();
+

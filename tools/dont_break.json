@@ -13,33 +13,15 @@
    "sel": "#srchb"
   },
   {
-   "name": "Today: Game Day header",
+   "name": "Today: Your Teams section leads the page with your teams' games (v1377)",
    "page": "today",
-   "sel": ".mtt",
-   "text": "Game Day"
-  },
-  {
-   "name": "Today: month on the Game Day calendar icon (v1326)",
-   "page": "today",
-   "sel": ".mtth .hic",
-   "text": "^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\\s*\\d"
-  },
-  {
-   "name": "Today: your teams first on the Games row (v1311/v1313)",
-   "page": "today",
-   "sel": ".mtt",
-   "text": "Your teams first"
+   "sel": ".hsx",
+   "text": "Your Teams"
   },
   {
    "name": "Today: score-bug game cards (v1295)",
    "page": "today",
    "sel": ".bug"
-  },
-  {
-   "name": "Today: Record & Picks card",
-   "page": "today",
-   "sel": ".lntt",
-   "text": "Record & Picks"
   },
   {
    "name": "Today: Beat the Model card (only once you have picks that week)",
@@ -157,10 +139,10 @@
    "sel": ".spb"
   },
   {
-   "name": "Today: section headers in the gold-tile style (v1332)",
+   "name": "Today: three numbered sections Your Teams, Picks, Read (v1377)",
    "page": "today",
-   "sel": ".hA",
-   "min": 2
+   "sel": ".hsx",
+   "min": 3
   },
   {
    "name": "Today: sport banner across the top of Game Day cards (v1326)",
@@ -493,6 +475,12 @@
    "name": "Picks page says how many Top Picks today in one line (v1376)",
    "file": "app.js",
    "code": "function topLine\\(C\\)"
+  },
+  {
+   "name": "Today: Picks section shows Top Picks with their reason and the You vs Cover Story score (v1377)",
+   "page": "today",
+   "sel": ".hsxp .pasb",
+   "min": 1
   }
  ]
 }
