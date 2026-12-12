@@ -2219,6 +2219,12 @@ function hsxPicks(){try{var now=Date.now(),tm=function(t){try{var d=new Date(t),
  }catch(e){}return h}})();
 /* Your Teams: your teams' games stay; other games are cut to the next 3 (the rest are on Scores) */
 (function(){var _r9=render;render=function(){var o=_r9.apply(this,arguments);try{if(TAB==="today"){var r=document.querySelector(".hAfeed .tgr");if(r){var after=false,k=0;[].forEach.call(r.children,function(c){if(c.classList.contains("tgdv")){after=true;return}if(after&&c.classList.contains("mtg")&&!c.classList.contains("golfc")){k++;c.style.display=k>3?"none":""}})}}}catch(e){}return o}})();
+/* v1379 (Scott OK Sat Dec 12 9:35 AM, option A "swipe rows"): Today = one headline story on top, then three short rows you swipe sideways: Your Teams, Top Picks, News */
+(function(){var _r10=render;render=function(){var o=_r10.apply(this,arguments);try{if(TAB==="today"){var st=document.querySelector(".stcard.s0 .stin")||document.querySelector(".stin");if(st){st.classList.add("tdA");
+ var hdr=st.querySelector(".hdr"),cv=st.querySelector(".hnews .cvL");if(hdr&&cv&&!st.querySelector(".tdhero")){cv.classList.add("tdhero");hdr.parentNode.insertBefore(cv,hdr.nextSibling)}
+ [].forEach.call(st.querySelectorAll(".hsfeed .hsfi"),function(f){if(!f.querySelector(".hspk"))f.style.display="none"});
+ var hs=st.querySelectorAll(".hsx");[].forEach.call(hs,function(h){var b=h.querySelector("b,h3,span:not(.num)");var t=h.textContent;if(/Read/.test(t)){var n=h.querySelector(".num");if(n)n.style.display="none";[].forEach.call(h.childNodes,function(x){if(x.nodeType===3&&/Read/.test(x.nodeValue))x.nodeValue=x.nodeValue.replace("Read","News")});var e=h.querySelector("b,strong,h3");if(e&&/Read/.test(e.textContent))e.textContent=e.textContent.replace("Read","News")}else if(/Picks/.test(t)){var e2=h.querySelector("b,strong,h3");if(e2&&/^\s*Picks\s*$/.test(e2.textContent))e2.textContent="Top Picks"}});
+ var fp=st.querySelector(".fpg");if(fp)fp.classList.add("tdrow")}}}catch(e){}return o}})();
 
 
 /* v1312 (Scott, Sat 6:37-6:50 AM, his picks): Results leaves the tab bar. Its pages live in Picks (Picks · Record · Every Pick); Settings moves to a gear button; a News tab with a newspaper icon takes the last spot; Scores goes back to scores only. */

@@ -491,6 +491,16 @@
    "name": "Brackets always show bracket style, no list toggle (v1378)",
    "file": "app.js",
    "code": "var lay='';/\\* v1378"
+  },
+  {
+   "name": "Today is swipe rows: headline story, Your Teams, Top Picks, News (v1379)",
+   "file": "app.js",
+   "code": "v1379 \\(Scott OK Sat Dec 12 9:35 AM, option A"
+  },
+  {
+   "name": "Today rows scroll sideways (v1379)",
+   "file": "app.css",
+   "code": "\\.stin\\.tdA \\.hAfeed \\.tgr\\{display:flex!important;flex-direction:row!important;overflow-x:auto"
   }
  ]
 }
