@@ -452,7 +452,7 @@
   {
    "name": "Bankroll shows your real balance even with no open bets (v1370)",
    "file": "app.js",
-   "code": "k\\.pk&&\\(k\\.pk\\.n\\|\\|k\\.pk\\.open\\)"
+   "code": "pb=CS\\(\\)\\.pb&&CS\\(\\)\\.pb\\(\\),yb=k\\.bal"
   },
   {
    "name": "Both bankrolls count from the same start date (v1371)",
@@ -483,6 +483,16 @@
    "name": "Game cards show both team colors, each behind its own team (v1375)",
    "file": "app.js",
    "code": "Apple Sports colors\\): each game card takes its two colors"
+  },
+  {
+   "name": "You vs Cover Story is a simple scoreboard with who leads and a Make picks button (v1376)",
+   "file": "app.js",
+   "code": "class=\"paslead\""
+  },
+  {
+   "name": "Picks page says how many Top Picks today in one line (v1376)",
+   "file": "app.js",
+   "code": "function topLine\\(C\\)"
   }
  ]
 }
