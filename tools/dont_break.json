@@ -481,6 +481,16 @@
    "page": "today",
    "sel": ".hsxp .pasb",
    "min": 1
+  },
+  {
+   "name": "Bracket teams in their own colors with badges (v1378)",
+   "file": "app.js",
+   "code": "function brTC\\(T\\)"
+  },
+  {
+   "name": "Brackets always show bracket style, no list toggle (v1378)",
+   "file": "app.js",
+   "code": "var lay='';/\\* v1378"
   }
  ]
 }
