@@ -6028,3 +6028,17 @@ html body .stin.tdA .hnews .hotp{padding-top:0!important;margin-top:0!important}
 @media (min-width:700px){html body .stin.tdA .tdhero,html body .stin.tdA .hAfeed{max-width:760px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important;box-sizing:border-box}html body .stin.tdA .hAfeed .tgr{margin-right:0!important}}
 /* v1379: a finger on a pick card scrolls the page, not a little box inside the card (Scott: "I can't scroll down the page. It gets stuck") */
 html body #deck>.card.cfill{overflow-y:visible!important;overscroll-behavior:auto!important;max-height:none!important;height:auto!important}
+/* v1380: finished pick cards show the final score, so the sport ball is dropped there; it was covering the league label (Scott, Sun Dec 13) */
+html body #deck .card.rpc .rball,html body #deck .card.wst .rball{display:none!important}
+
+/* v1380 fantasy ff_1 */
+html body .ffl .ffr[style]{background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 38%,transparent),color-mix(in srgb,var(--tc) 10%,transparent) 55%,transparent)!important;box-shadow:inset 5px 0 0 var(--tc)!important;border-radius:12px}
+html body .ffl{display:flex;flex-direction:column;gap:6px}
+html body .ffw .ffmore{margin-top:12px;border:1px solid rgba(120,150,210,.28);border-radius:16px;background:rgba(15,27,54,.6);padding:0 12px}
+html body .ffw .ffmore>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:14px 4px}
+html body .ffw .ffmore>summary::-webkit-details-marker{display:none}
+html body .ffw .ffmore>summary b{font-size:16px}
+html body .ffw .ffmore>summary b::after{content:" ›";color:#E6C877}
+html body .ffw .ffmore[open]>summary b::after{content:" ⌄"}
+html body .ffw .ffmore>summary small{color:#9FB0C8;font-size:12px}
+html body .ffw .ffmore[open]{padding-bottom:12px}
