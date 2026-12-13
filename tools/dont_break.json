@@ -511,6 +511,11 @@
    "name": "No sport ball on finished pick cards (v1380)",
    "file": "app.css",
    "code": "#deck \\.card\\.wst \\.rball\\{display:none"
+  },
+  {
+   "name": "Today pick and news cards in team colors; lone pick fills the row (v1381)",
+   "file": "app.css",
+   "code": "\\.hsfeed\\.one>\\.hsfi\\{flex:1 1 100%"
   }
  ]
 }

@@ -6042,3 +6042,10 @@ html body .ffw .ffmore>summary b::after{content:" ›";color:#E6C877}
 html body .ffw .ffmore[open]>summary b::after{content:" ⌄"}
 html body .ffw .ffmore>summary small{color:#9FB0C8;font-size:12px}
 html body .ffw .ffmore[open]{padding-bottom:12px}
+
+/* v1381: Today pick and news cards in team colors; a lone pick fills the row (Scott, Sun Dec 13 7:10 AM) */
+html body .stin.tdA .hsfeed.one>.hsfi{flex:1 1 100%!important;max-width:none!important}
+html body .stin.tdA .hsfeed.one{margin-right:0!important}
+html body .stin.tdA .hspk[style*="--tc"]{position:relative;background:linear-gradient(120deg,color-mix(in srgb,var(--tc) 55%,#0F1B36) 0%,color-mix(in srgb,var(--tc) 22%,#0F1B36) 55%,color-mix(in srgb,var(--oc) 18%,#0F1B36) 100%)!important;border:1px solid color-mix(in srgb,var(--tc) 60%,transparent)!important;box-shadow:inset 5px 0 0 var(--tc)!important;padding-right:60px!important}
+html body .stin.tdA .hspkb{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 11px/1 Inter,system-ui,sans-serif;border:2px solid rgba(255,255,255,.75);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+html body .stin.tdA .fpg.tdrow>button[style*="--tc"]{background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 50%,#0F1B36),#0F1B36 75%)!important;border-color:color-mix(in srgb,var(--tc) 55%,transparent)!important;box-shadow:inset 0 4px 0 var(--tc)!important}
