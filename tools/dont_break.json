@@ -516,6 +516,11 @@
    "name": "Today pick and news cards in team colors; lone pick fills the row (v1381)",
    "file": "app.css",
    "code": "\\.hsfeed\\.one>\\.hsfi\\{flex:1 1 100%"
+  },
+  {
+   "name": "Newest news wins over a stale copy; Today shows the 6 newest stories (v1382)",
+   "file": "app.js",
+   "code": "v1382: when both copies have the same field"
   }
  ]
 }
