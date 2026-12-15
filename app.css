@@ -6079,3 +6079,37 @@ html body .agwrap.grAw .lnt.grt-fr{margin-top:10px!important;border-radius:18px!
 html body button.nwtc[style*="--tc"]{background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 50%,#0F1B36),#0F1B36 78%)!important;border:1px solid color-mix(in srgb,var(--tc) 55%,transparent)!important;box-shadow:inset 0 4px 0 var(--tc)!important;border-radius:15px!important}
 html body button.fpl.nwtc[style*="--tc"]{background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 62%,#0F1B36),#0F1B36 82%)!important}
 html body .nfront .fpg>button.fpr.nwtc{padding:10px 12px!important;margin-bottom:8px!important}
+
+/* v1390 Today option A: Tonight list, Our Picks, Top Headlines */
+html body .stin.tdA .tnl{display:flex;flex-direction:column;background:#0F1B36;border:1px solid #2B3B60;border-radius:16px;overflow:hidden;margin-bottom:6px}
+html body .stin.tdA .tnr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;border-bottom:1px solid #1E2C4A;background:transparent;color:#EEF2F8;text-align:left;width:100%;font:inherit;cursor:pointer}
+html body .stin.tdA .tnr:last-child{border-bottom:0}
+html body .stin.tdA .tnr.fav{background:linear-gradient(90deg,rgba(230,200,119,.16),transparent 65%)}
+html body .stin.tdA .tnt{flex:0 0 46px;font:800 13px/1.1 Inter,system-ui,sans-serif;color:#E6C877}
+html body .stin.tdA .tnt small{display:block;font:600 10px Inter,system-ui,sans-serif;color:#8B9AB3}
+html body .stin.tdA .tnt.live{color:#FF6B6B}
+html body .stin.tdA .tnt.live small{color:#EEF2F8;font-weight:800}
+html body .stin.tdA .tnm{flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+html body .stin.tdA .tnd{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 7.5px/1 Inter,system-ui,sans-serif;font-style:normal;border:1.5px solid rgba(255,255,255,.7);overflow:hidden;letter-spacing:-.02em}
+html body .stin.tdA .tnn{min-width:0;margin-left:4px;font:700 13.5px/1.25 Inter,system-ui,sans-serif}
+html body .stin.tdA .tnn small{display:block;font:600 11px Inter,system-ui,sans-serif;color:#9FB0C8}
+html body .stin.tdA .tnp{flex:0 0 auto;max-width:34%;font:800 10.5px/1.2 Inter,system-ui,sans-serif;padding:5px 8px;border-radius:999px;background:#22304D;color:#C9D3E3;text-align:center}
+html body .stin.tdA .tnp.buy{background:#E6C877;color:#0B1630}
+html body .stin.tdA .tnp.me{background:#3D6AE0;color:#fff}
+html body .stin.tdA .tnmore{text-align:center;margin:6px 0 0}
+html body .stin.tdA .tnmore button{background:none;border:0;color:#E6C877;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
+html body .stin.tdA .tnx{color:#9FB0C8;font:600 13px Inter,system-ui,sans-serif;padding:8px 2px}
+html body .stin.tdA .fpg.tdrow.tdlist{flex-direction:column!important;overflow:visible!important;margin-right:0!important;gap:8px!important;scroll-snap-type:none}
+html body .stin.tdA .fpg.tdrow.tdlist>button{flex:0 0 auto!important;width:100%!important;max-width:none!important;min-height:0!important;padding:10px 12px 10px 14px!important;box-shadow:inset 4px 0 0 var(--tc,#1D4FA0)!important}
+html body .stin.tdA .fpg.tdrow.tdlist>button:nth-child(n+4){display:none!important}
+html body .stin.tdA .fpg.tdrow.tdlist .fph{font-size:14px!important;-webkit-line-clamp:2!important}
+html body .stin.tdA .fpg.tdrow.tdlist .fpob,html body .stin.tdA .fpg.tdrow.tdlist .fpc{width:26px!important;height:26px!important;top:50%!important;transform:translateY(-50%)!important}
+html body .stin.tdA .fpg.tdrow.tdlist .fpy{display:none}
+
+html body .stin.tdA .tnl .tnr{border-radius:0!important;box-shadow:none!important;outline:0!important;border-left:0!important;border-right:0!important;border-top:0!important;margin:0!important;min-height:0!important;background-image:none}
+html body .stin.tdA .tnl .tnr.fav{background:linear-gradient(90deg,rgba(230,200,119,.16),transparent 65%)!important}
+html body .stin.tdA .tnl .tnr>*:not(.tnt):not(.tnm):not(.tnp){display:none!important}
+html body .stin.tdA .tnl .tnr::before,html body .stin.tdA .tnl .tnr::after{display:none!important}
+html body .stin.tdA .tnnp{background:#122041;border:1px dashed #3A4B72;border-radius:16px;padding:12px 14px;font:600 13px/1.45 Inter,system-ui,sans-serif;color:#C9D3E3;margin:0 0 10px}
+html body .stin.tdA .tnnp b{color:#fff}
+html body .stin.tdA .fpg.tdrow.tdlist>button{padding-right:48px!important}

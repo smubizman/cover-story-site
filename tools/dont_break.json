@@ -13,17 +13,6 @@
    "sel": "#srchb"
   },
   {
-   "name": "Today: Your Teams section leads the page with your teams' games (v1377)",
-   "page": "today",
-   "sel": ".hsx",
-   "text": "Your Teams"
-  },
-  {
-   "name": "Today: score-bug game cards (v1295)",
-   "page": "today",
-   "sel": ".bug"
-  },
-  {
    "name": "Today: Beat the Model card (only once you have picks that week)",
    "page": "today",
    "sel": ".lntt",
@@ -145,11 +134,6 @@
    "min": 3
   },
   {
-   "name": "Today: sport banner across the top of Game Day cards (v1326)",
-   "page": "today",
-   "sel": ".tgr .mtsp"
-  },
-  {
    "name": "Picks: section headers in the gold-tile style (v1332)",
    "page": "picks|Record",
    "sel": ".stt.hA"
@@ -206,12 +190,6 @@
   {
    "name": "Pick'em shows the final as soon as ESPN has it (v1329)",
    "code": "g\\.final\\|\\|\\(function\\(\\)\\{try\\{return espnFin\\(g\\)"
-  },
-  {
-   "name": "Today: sport stripe on game cards matches Picks headers, ball + gold name (v1336)",
-   "page": "today",
-   "sel": ".mtsp.v1336 b",
-   "text": "^(NFL|NBA|NHL|MLB|WNBA|Soccer|Golf|College Football|College Basketball|Women’s College Basketball)$"
   },
   {
    "name": "Game Day: live games keep the chance bar, from ESPN's live win chance (v1337)",
@@ -546,6 +524,22 @@
    "name": "Monthly Wrapped built from Pick'em when the dashboard has none (v1388)",
    "file": "app.js",
    "code": "function wrapPickem\\(ym\\)"
+  },
+  {
+   "name": "Cover story day label uses the story's own date (v1389)",
+   "file": "app.js",
+   "code": "v1389: the story's own date wins"
+  },
+  {
+   "name": "Today: Tonight list, Our Picks, Top Headlines (v1390)",
+   "file": "app.js",
+   "code": "function tonightList\\(\\)"
+  },
+  {
+   "name": "Today: Tonight list leads with every game today, your teams starred (v1390, replaces the v1377 Your Teams cards)",
+   "page": "today",
+   "sel": ".tnl .tnr",
+   "min": 1
   }
  ]
 }
