@@ -526,6 +526,26 @@
    "name": "Today news cards always colored by team or sport, with the sport ball (v1383)",
    "file": "app.js",
    "code": "v1383: news cards always get a color"
+  },
+  {
+   "name": "Wrapped has a Your badges card (v1384)",
+   "file": "app.js",
+   "code": "c.t===\"badges\""
+  },
+  {
+   "name": "Game Room home: bankroll race + color tiles (v1385)",
+   "file": "app.js",
+   "code": "v1385 \\(Scott OK Tue Dec 15 10:49 AM, mockup \"Game Room A\"\\)"
+  },
+  {
+   "name": "News tab cards in team colors (v1386)",
+   "file": "app.css",
+   "code": "button\\.nwtc\\[style\\*=\"--tc\"\\]"
+  },
+  {
+   "name": "Monthly Wrapped built from Pick'em when the dashboard has none (v1388)",
+   "file": "app.js",
+   "code": "function wrapPickem\\(ym\\)"
   }
  ]
 }
