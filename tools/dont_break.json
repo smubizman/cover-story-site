@@ -521,6 +521,11 @@
    "name": "Newest news wins over a stale copy; Today shows the 6 newest stories (v1382)",
    "file": "app.js",
    "code": "v1382: when both copies have the same field"
+  },
+  {
+   "name": "Today news cards always colored by team or sport, with the sport ball (v1383)",
+   "file": "app.js",
+   "code": "v1383: news cards always get a color"
   }
  ]
 }

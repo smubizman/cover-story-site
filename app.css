@@ -6017,7 +6017,9 @@ html body .stin.tdA .fpg.tdrow{display:flex!important;flex-direction:row!importa
 html body .stin.tdA .fpg.tdrow>button{flex:0 0 72%!important;width:72%!important;max-width:270px;min-width:0;scroll-snap-align:start;margin:0!important}
 html body .stin.tdA .hsfeed .hspk small{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 html body .stin.tdA .fpg.tdrow>button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;background:linear-gradient(180deg,#14254A,#0F1B36)!important;border:1px solid rgba(120,150,210,.28)!important;border-radius:16px!important;padding:13px 14px!important;min-height:150px;text-align:left;position:relative;overflow:hidden}
-html body .stin.tdA .fpg.tdrow .fpob,html body .stin.tdA .fpg.tdrow .fpc{display:none!important}
+html body .stin.tdA .fpg.tdrow .fpob,html body .stin.tdA .fpg.tdrow .fpc{display:block!important;position:absolute!important;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important;width:34px!important;height:34px!important;margin:0!important;opacity:1!important;transform:none!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+html body .stin.tdA .fpg.tdrow .fpc img{width:34px!important;height:34px!important;object-fit:contain}
+html body .stin.tdA .fpg.tdrow>button{padding-right:52px!important}
 html body .stin.tdA .fpg.tdrow .fpx{display:flex;flex-direction:column;gap:8px;min-width:0}
 html body .stin.tdA .fpg.tdrow .fpm{flex-wrap:wrap;gap:6px;font-size:11px!important}
 html body .stin.tdA .fpg.tdrow .fpp{white-space:nowrap}
