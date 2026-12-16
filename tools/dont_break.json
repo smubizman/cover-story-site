@@ -545,6 +545,11 @@
    "name": "Every Top Pick bets the same $100 from Dec 15 (v1391, A191)",
    "file": "app.js",
    "code": "var amt=100,win="
+  },
+  {
+   "name": "Your teams always make the Tonight list, even past the first 10 games (v1392)",
+   "file": "app.js",
+   "code": "v1392: your teams always make the Tonight list"
   }
  ]
 }
