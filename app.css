@@ -6108,8 +6108,12 @@ html body .stin.tdA .fpg.tdrow.tdlist .fpy{display:none}
 
 html body .stin.tdA .tnl .tnr{border-radius:0!important;box-shadow:none!important;outline:0!important;border-left:0!important;border-right:0!important;border-top:0!important;margin:0!important;min-height:0!important;background-image:none}
 html body .stin.tdA .tnl .tnr.fav{background:linear-gradient(90deg,rgba(230,200,119,.16),transparent 65%)!important}
-html body .stin.tdA .tnl .tnr>*:not(.tnt):not(.tnm):not(.tnp){display:none!important}
+html body .stin.tdA .tnl .tnr>*:not(.tnt):not(.tnm):not(.tnp):not(.tnb){display:none!important}
 html body .stin.tdA .tnl .tnr::before,html body .stin.tdA .tnl .tnr::after{display:none!important}
 html body .stin.tdA .tnnp{background:#122041;border:1px dashed #3A4B72;border-radius:16px;padding:12px 14px;font:600 13px/1.45 Inter,system-ui,sans-serif;color:#C9D3E3;margin:0 0 10px}
 html body .stin.tdA .tnnp b{color:#fff}
 html body .stin.tdA .fpg.tdrow.tdlist>button{padding-right:48px!important}
+
+/* v1393 Tonight: sport ball leads each row */
+html body .tnl .tnr .tnb{width:30px;height:30px;flex:none;object-fit:contain;margin-right:2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));display:block}
+@media(min-width:700px){html body .tnl .tnr .tnb{width:34px;height:34px}}

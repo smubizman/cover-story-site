@@ -550,6 +550,12 @@
    "name": "Your teams always make the Tonight list, even past the first 10 games (v1392)",
    "file": "app.js",
    "code": "v1392: your teams always make the Tonight list"
+  },
+  {
+   "name": "Today: each Tonight row leads with its sport ball (v1393)",
+   "page": "today",
+   "sel": ".tnl .tnr img.tnb",
+   "min": 1
   }
  ]
 }
