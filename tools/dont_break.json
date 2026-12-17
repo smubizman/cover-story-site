@@ -556,6 +556,12 @@
    "page": "today",
    "sel": ".tnl .tnr img.tnb",
    "min": 1
+  },
+  {
+   "name": "Today: Tonight rows are scoreboard style, each team on its own line (v1394)",
+   "page": "today",
+   "sel": ".tnl .tnr.tnS .tnS-tr",
+   "min": 2
   }
  ]
 }

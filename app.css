@@ -6117,3 +6117,26 @@ html body .stin.tdA .fpg.tdrow.tdlist>button{padding-right:48px!important}
 /* v1393 Tonight: sport ball leads each row */
 html body .tnl .tnr .tnb{width:30px;height:30px;flex:none;object-fit:contain;margin-right:2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));display:block}
 @media(min-width:700px){html body .tnl .tnr .tnb{width:34px;height:34px}}
+
+/* v1394 Tonight scoreboard rows */
+html body .stin.tdA .tnl .tnr.tnS{align-items:stretch;gap:12px;padding:12px 12px 11px}
+html body .stin.tdA .tnl .tnr.tnS .tnS-l{width:64px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;margin:0}
+html body .stin.tdA .tnl .tnr.tnS .tnS-l .tnb{width:30px;height:30px;margin:0 0 2px}
+html body .stin.tdA .tnl .tnr.tnS .tnS-tm{font-weight:700;font-size:13px;line-height:1.1;color:#E8B84A;white-space:nowrap}
+html body .stin.tdA .tnl .tnr.tnS .tnS-lv{font-weight:800;font-size:12px;line-height:1;letter-spacing:.06em;color:#FF5A5A}
+html body .stin.tdA .tnl .tnr.tnS .tnS-l small{font-weight:600;font-size:11px;line-height:1.2;color:#8F9BB8;display:block}
+html body .stin.tdA .tnl .tnr.tnS .tnS-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+html body .stin.tdA .tnl .tnr.tnS .tnS-tr{display:flex;align-items:center;gap:8px;min-width:0;font-weight:700;font-size:15px;line-height:1.2;color:#EEF2F8}
+html body .stin.tdA .tnl .tnr.tnS .tnS-tr.lo{color:#9AA6C2}
+html body .stin.tdA .tnl .tnr.tnS .tnS-tr .tnd{width:24px;height:24px;min-width:24px;font-size:8px;margin:0}
+html body .stin.tdA .tnl .tnr.tnS .tnS-nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .stin.tdA .tnl .tnr.tnS .tnS-sc{font-weight:800;font-size:17px;line-height:1;flex:none}
+html body .stin.tdA .tnl .tnr.tnS .tnS-ft{display:flex;align-items:center;gap:8px;min-width:0;margin-top:1px}
+html body .stin.tdA .tnl .tnr.tnS .tnS-ft small{flex:1;min-width:0;font-weight:500;font-size:12px;color:#8F9BB8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .stin.tdA .tnl .tnr.tnS .tnp{position:static!important;transform:none!important;flex:none;margin:0;font-weight:700;font-size:12px;line-height:1;color:#E8B84A;background:rgba(232,184,74,.12);border:1px solid rgba(232,184,74,.35);border-radius:99px;padding:4px 9px;white-space:nowrap;max-width:none}
+html.light body .stin.tdA .tnl .tnr.tnS .tnS-tr{color:#0B2340}
+html.light body .stin.tdA .tnl .tnr.tnS .tnS-tr.lo{color:#6B7690}
+html body .stin.tdA .tnl .tnr.tnS{text-align:left!important;justify-content:flex-start!important}
+html body .stin.tdA .tnl .tnr.tnS .tnS-m{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;text-align:left!important}
+html body .stin.tdA .tnl .tnr.tnS .tnS-tr,html body .stin.tdA .tnl .tnr.tnS .tnS-ft{width:100%;justify-content:flex-start!important}
+html body .stin.tdA .tnl .tnr.tnS .tnS-nm{text-align:left}
