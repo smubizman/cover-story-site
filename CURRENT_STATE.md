@@ -2,7 +2,7 @@
 
 This is a copy of the project file claude/current-state.md in the Cover Story Project on claude.ai, kept here so chats that only have the repo can read it too. The pinned Cover Story chat updates both.
 
-Updated Fri Dec 18 2026, 8:50 AM CT, by Scott's pinned Cover Story chat.
+Updated Sat Dec 19 2026, 10:15 AM CT, by Scott's pinned Cover Story chat.
 
 ## Who changes what
 - Only Scott's pinned Cover Story chat changes the website code (app.js, app.css, index.html), the rulebook (dashboard record code/addenda), betting rules and scheduled tasks (rule A181).
@@ -11,7 +11,7 @@ Updated Fri Dec 18 2026, 8:50 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1394 (Dec 16): Today's Tonight list is scoreboard style. Site: https://smubizman.github.io/cover-story-site/
+- Website: v1395 (Dec 19): the playoff bracket fills in results by itself from graded games. v1394 (Dec 16): Today's Tonight list is scoreboard style. Site: https://smubizman.github.io/cover-story-site/
 - Rulebook: newest item A194 (Dec 17), next number A195. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
 
 ## Rules added this week (all in NEW ITEMS)
