@@ -159,7 +159,7 @@
    "name": "Game Room: CFP right picks, you vs the model (v1335)",
    "page": "arena|CFP",
    "sel": ".cfvs",
-   "text": "Right picks"
+   "text": "Right [Pp]icks"
   },
   {
    "name": "No real-money bankroll: no All your bets / My Bets (v1331)",
@@ -562,6 +562,11 @@
    "page": "today",
    "sel": ".tnl .tnr.tnS .tnS-tr",
    "min": 2
+  },
+  {
+   "name": "Playoff bracket fills in results by itself from graded games (v1395)",
+   "file": "app.js",
+   "code": "function cfAuto(){"
   }
  ]
 }
