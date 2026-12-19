@@ -567,6 +567,11 @@
    "name": "Playoff bracket fills in results by itself from graded games (v1395)",
    "file": "app.js",
    "code": "function cfAuto(){"
+  },
+  {
+   "name": "Pick cards show a sport tag with the ball and sport name (v1396)",
+   "file": "app.js",
+   "code": "v1396 (Scott OK Sat Dec 19 10:09 AM, option A)"
   }
  ]
 }

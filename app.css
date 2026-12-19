@@ -6140,3 +6140,9 @@ html body .stin.tdA .tnl .tnr.tnS{text-align:left!important;justify-content:flex
 html body .stin.tdA .tnl .tnr.tnS .tnS-m{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;text-align:left!important}
 html body .stin.tdA .tnl .tnr.tnS .tnS-tr,html body .stin.tdA .tnl .tnr.tnS .tnS-ft{width:100%;justify-content:flex-start!important}
 html body .stin.tdA .tnl .tnr.tnS .tnS-nm{text-align:left}
+
+/* v1396 sport tag on pick cards */
+html body .deck .card .pksp{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;width:max-content;max-width:100%;margin:0 0 8px;padding:4px 10px 4px 6px;border-radius:99px;border:1px solid color-mix(in srgb,var(--sc) 65%,transparent);background:color-mix(in srgb,var(--sc) 20%,transparent);color:color-mix(in srgb,var(--sc) 45%,#fff);font-weight:800;font-size:12px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;position:relative;z-index:2}
+html body .deck .card .pksp img{width:18px;height:18px;object-fit:contain;display:block}
+html.light body .deck .card .pksp{color:color-mix(in srgb,var(--sc) 70%,#000)}
+html body .deck .card .pksp+.wart{margin-top:0!important;padding-top:0!important}
