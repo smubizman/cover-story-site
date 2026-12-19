@@ -11,7 +11,7 @@ Updated Sat Dec 19 2026, 10:15 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1395 (Dec 19): the playoff bracket fills in results by itself from graded games. v1394 (Dec 16): Today's Tonight list is scoreboard style. Site: https://smubizman.github.io/cover-story-site/
+- Website: v1396 (Dec 19): pick cards show a sport tag. v1395 (Dec 19): the playoff bracket fills in results by itself from graded games. v1394 (Dec 16): Today's Tonight list is scoreboard style. Site: https://smubizman.github.io/cover-story-site/
 - Rulebook: newest item A194 (Dec 17), next number A195. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
 
 ## Rules added this week (all in NEW ITEMS)
