@@ -552,6 +552,11 @@
    "name": "Tap any game: pick either side, our side marked (v1401)",
    "file": "app.js",
    "code": "data-side=\"'\\+side\\+'\""
+  },
+  {
+   "name": "Bankroll pill shows in every look, not just the new one (v1402)",
+   "file": "app.js",
+   "code": "function placePill\\(\\)\\{"
   }
  ]
 }
