@@ -226,7 +226,7 @@
   },
   {
    "name": "Pick cards never taller than their content (no empty space down to the tab bar) (v1344)",
-   "code": "if\\(nat>120\\)av=Math\\.min\\(av,nat\\+2\\)"
+   "code": "if\\(nat>120\\)av=(Math\\.min\\(av,)?nat\\+2"
   },
   {
    "name": "Card name line shows only the city (Los Angeles / New York), never the team name twice (v1344)",
@@ -573,6 +573,11 @@
    "name": "Settings shows Data status dots per sport (v1408)",
    "file": "app.js",
    "code": "function dcHTML\\(\\)\\{"
+  },
+  {
+   "name": "Pick cards are as tall as their content, nothing cut off at the bottom (v1409)",
+   "file": "app.js",
+   "code": "if\\(nat>120\\)av=nat\\+2;"
   }
  ]
 }

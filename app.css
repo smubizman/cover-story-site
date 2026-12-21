@@ -6261,3 +6261,6 @@ html body .mmbt .mmbb svg.chip2,html body .mmbb svg.chip2{width:30px;height:22px
 .dcset .dcd.ok{background:#7EE2A8}.dcset .dcd.backup{background:#E8C76A}
 .dcset .dcr b{display:block;font-size:14px}.dcset .dcr small{display:block;font-size:12px;color:#9AA6C2}
 html.light .dcset .dcr{border-top-color:#E3DCCB}html.light .dcset .dcp,html.light .dcset .dcr small{color:#5A6580}
+/* v1409: no fade over the bottom of the pick card, nothing is hidden below it any more */
+html body #deck::after{display:none!important}
+html body #deck{clip-path:none!important}
