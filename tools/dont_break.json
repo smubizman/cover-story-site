@@ -557,6 +557,11 @@
    "name": "Bankroll pill shows in every look, not just the new one (v1402)",
    "file": "app.js",
    "code": "function placePill\\(\\)\\{"
+  },
+  {
+   "name": "NFL playoff bracket and Brackets spot code is present (v1405, preview)",
+   "file": "app.js",
+   "code": "function nfTeams\\(k,pk\\)"
   }
  ]
 }

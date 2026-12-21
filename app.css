@@ -6232,3 +6232,25 @@ html.light body #bankpill{background:#FBF8F1;color:#0B2340}
 html.v2 body .paspark{width:100%;height:46px;display:block;margin:6px 0 0}
 body #bankpill .bpn{min-width:18px;height:18px;border-radius:9px;background:#E8C76A;color:#0B2340;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
 @media (max-width:439px){body #bankpill{padding:0 9px;gap:5px;font-size:12.5px}}
+/* v1405 NFL bracket + Brackets spot */
+.nftabs{display:flex;gap:6px;margin:12px 0}
+.nftabs button{flex:1;padding:9px 0;border-radius:10px;border:1px solid #22356A;background:#111F44;color:#9AA6C2;font:700 13px/1 inherit;cursor:pointer}
+.nftabs button.on{background:#1C2E5E;color:#F4F1E8;box-shadow:inset 0 -2px #E8C76A}
+.nfbye .nfbl{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#7EE2A8;padding:4px 8px 0}
+.nfbw .mmbt.nfo{opacity:.5}
+.nfsb{max-width:340px;margin:0 auto}
+.brhub .brchips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.brhub .brchips::-webkit-scrollbar{display:none}
+.brhub .brchips button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;border:1px solid #2E4170;background:transparent;color:#C9D3EA;font:700 13px/1 inherit;cursor:pointer;white-space:nowrap}
+.brhub .brchips button.on{background:#E8C76A;color:#0B2340;border-color:#E8C76A}
+.brhub .brcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#0F1C40;border:1px solid #22356A;border-radius:14px;padding:13px;margin:0 0 10px;color:inherit;font:inherit;cursor:pointer}
+.brhub .bric{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#1C2E5E;flex:none}
+.brhub .brt{flex:1;min-width:0}.brhub .brt b{display:block;font-size:16px}.brhub .brt small{display:block;color:#9AA6C2;font-size:12.5px;margin-top:2px}
+.brhub .brtag{flex:none;font-style:normal;font-size:12px;font-weight:800;padding:4px 9px;border-radius:99px;background:#2E4170;color:#C9D3EA}
+.brhub .brtag.lv{background:rgba(126,226,168,.2);color:#7EE2A8}.brhub .brtag.nw{background:#E8C76A;color:#0B2340}
+.brhub .brimg{object-fit:contain;display:block}
+html.light .brhub .brcard{background:#fff;border-color:#E3DCCB}html.light .brhub .bric{background:#F2ECDD}html.light .nftabs button{background:#F2ECDD;color:#5A6580;border-color:#E3DCCB}html.light .nftabs button.on{background:#fff;color:#0B2340}
+/* v1405: the flat team chips in brackets are wider than the old round badges, so give them room (they were covering the team names) */
+html body .mmbt .mmbb:has(svg.chip2),html body .mmbb:has(svg.chip2){width:30px;height:22px;margin-right:4px}
+html body .mmbt .mmbb svg.chip2,html body .mmbb svg.chip2{width:30px;height:22px}
+.brhub .mmhd b{display:none}
