@@ -6205,3 +6205,31 @@ html.v2 body .pa2x b{color:#F4F1E8;font-weight:800;margin-right:2px}
 html.v2 body .pa2x .hot{color:#FFC48A;border-color:rgba(255,150,70,.5);background:rgba(255,150,70,.1)}
 html.v2 body .pa2x .hot b{color:#FFB070}
 @media (prefers-reduced-motion:reduce){html.v2 body .card .sb2t.w{animation:none!important}}
+/* v1400 Today's games grouped by sport; original ball pictures in the icon spots */
+html.v2 body img.ico2{object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));display:inline-block!important;vertical-align:-4px}
+html.v2 body .tnl .tng{display:flex;align-items:center;gap:9px;padding:10px 12px;background:#16244a;border-top:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
+html.v2 body .tnl .tng:first-child{border-top:0}
+html.v2 body .tnl .tng b{font-size:14px;font-weight:700;color:#F1E6C8}
+html.v2 body .tnl .tng span{margin-left:auto;font-size:12px;font-weight:600;color:#8F9BB8;position:relative;z-index:1}
+html.v2 body .tnl .tng .tngw{position:absolute;right:-12px;top:50%;transform:translateY(-50%);opacity:.12;filter:none;pointer-events:none}
+html.v2 body .sb2w img.ico2{opacity:1;filter:none}
+html.v2 body .sb2w{opacity:.09!important}
+/* v1401 pick either side from any game; bankroll pill; My bets trend */
+html.v2 body .pagame.pa2{margin:14px 0 4px}
+html.v2 body .pa2h{font-size:13px;font-weight:700;color:#C9D3EA;margin:0 0 8px}
+html.v2 body .pa2s{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html.v2 body .pasd{border:1px solid #2E4170;background:#0E1B3D;border-radius:12px;padding:11px 8px;text-align:center;color:#F4F1E8;font:inherit;cursor:pointer}
+html.v2 body .pasd b{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+html.v2 body .pasd small{display:block;font-size:11px;color:#8F9BB8;margin-top:2px}
+html.v2 body .pasd.our{border-color:rgba(232,199,106,.7);background:rgba(232,199,106,.1)}
+html.v2 body .pasd.our small{color:#E8C76A}
+html.v2 body .pasd:active{transform:scale(.98)}
+html.v2 body .pa2 .pafine{text-align:center;margin-top:8px}
+#bankpill{display:none}
+html.v2 body #bankpill{display:inline-flex;align-items:center;gap:6px;position:fixed;z-index:40;height:34px;padding:0 12px;border-radius:99px;background:#16244a;border:1px solid rgba(232,199,106,.45);color:#F4F1E8;font:700 13px/1 -apple-system,Segoe UI,Roboto,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer}
+html.v2 body #bankpill small{font-size:12px;color:#9AA6C2;font-weight:600}
+html.v2 body #bankpill .bpd{width:7px;height:7px;border-radius:50%;background:#7EE2A8;display:inline-block}
+html.v2.light body #bankpill{background:#FBF8F1;color:#0B2340}
+html.v2 body .paspark{width:100%;height:46px;display:block;margin:6px 0 0}
+html.v2 body #bankpill .bpn{min-width:18px;height:18px;border-radius:9px;background:#E8C76A;color:#0B2340;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+@media (max-width:439px){html.v2 body #bankpill{padding:0 9px;gap:5px;font-size:12.5px}}

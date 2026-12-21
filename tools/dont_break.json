@@ -270,7 +270,7 @@
   },
   {
    "name": "My Bets sheet: Bankroll, Play Along record and At Stake tiles (v1350)",
-   "code": "<h3>My Bets</h3><div class=\"pastat\">"
+   "code": "<h3>My [Bb]ets</h3><div class=\"pastat\">"
   },
   {
    "name": "Website Play picks save without a GitHub key: on the phone always, online when signed in (v1351, widened v1367)",
@@ -535,6 +535,23 @@
    "name": "Dec 21 look: pick card scoreboard header (v1399)",
    "file": "app.js",
    "code": "function sb2\\(p,i\\)\\{"
+  },
+  {
+   "name": "Today's games grouped by sport with one header each (v1400)",
+   "page": "today",
+   "sel": ".tnl .tng",
+   "min": 1
+  },
+  {
+   "name": "Bankroll pill shows on every screen and opens My bets (v1401)",
+   "page": "today",
+   "sel": "#bankpill",
+   "min": 1
+  },
+  {
+   "name": "Tap any game: pick either side, our side marked (v1401)",
+   "file": "app.js",
+   "code": "data-side=\"'\\+side\\+'\""
   }
  ]
 }
