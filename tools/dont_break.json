@@ -33,7 +33,7 @@
   },
   {
    "name": "Picks: Every Pick calendar",
-   "page": "picks|Every Pick",
+   "page": "picks|Every pick",
    "sel": ".clhd"
   },
   {
@@ -46,7 +46,7 @@
    "name": "Scores: Coming Up page",
    "page": "wire|Upcoming",
    "sel": ".stt",
-   "text": "Coming Up"
+   "text": "Coming [Uu]p"
   },
   {
    "name": "Scores: Final Scores page",
@@ -196,11 +196,6 @@
    "code": "else if\\(L&&!L\\.fin9&&L\\.wp.{0,200}Live chance to win \\(ESPN\\)"
   },
   {
-   "name": "Game Day: team records centered under the team name (v1338)",
-   "code": "html body \\.mtg \\.bgt small\\{display:block;padding-left:0",
-   "file": "app.css"
-  },
-  {
    "name": "Fantasy and bracket saves mirrored to a second store and put back if wiped (v1339)",
    "code": "var SAFE=\\[\"cs-ff-v1\",\"cs-mm26\",\"cs-cfp26r\""
   },
@@ -211,16 +206,6 @@
   {
    "name": "Back up my picks card under both brackets (v1339)",
    "code": "cfInner=function\\(\\)\\{return a\\.apply\\(this,arguments\\)\\+window\\.csBackupCard"
-  },
-  {
-   "name": "Buy List card: team's first line (e.g. NC State) readable, not faded (v1340)",
-   "code": "#deck \\.wart \\.wcity\\{opacity:\\.92",
-   "file": "app.css"
-  },
-  {
-   "name": "Buy List deck: bottom fade only when the card is really cut off, never over the Confidence/Why buttons (v1340)",
-   "code": "#deck:not\\(\\.csfade\\)::after",
-   "file": "app.css"
   },
   {
    "name": "Online saving (Supabase): sign-in link, upload on save, pull newer copy on open (v1341)",
@@ -274,16 +259,6 @@
   {
    "name": "One bankroll per person: Pick'em and Play Along share it (Game Room card and Picks strip agree) (v1348)",
    "code": "if\\(pk\\)\\{bal\\+=pk\\.pf\\|\\|0"
-  },
-  {
-   "name": "Picks page trimmed: no Bankroll tile, Weekly Challenge or day result on Picks (they live in Game Room) (v1349)",
-   "file": "app.css",
-   "code": "\\.hpicks \\.pbmini,\\.hpicks \\.gdch,\\.hpicks \\.dcard\\{display:none"
-  },
-  {
-   "name": "Picks star counts are one row of small chips (v1349)",
-   "file": "app.css",
-   "code": "\\.hpicks \\.lvr\\{display:flex!important"
   },
   {
    "name": "Money in play shows Play Along and Pick'em separately (strip and My bets) (v1350)",
@@ -359,11 +334,6 @@
    "code": "function isSafe\\(k\\)\\{return k===\"cs-fav-v1\""
   },
   {
-   "name": "Color kept: team-color card backgrounds and gold header tiles with line icons (v1362)",
-   "file": "app.css",
-   "code": "html body .hA .hic\\{background:linear-gradient\\(160deg,#F7E7B4,#D4B15A\\)"
-  },
-  {
    "name": "No sign-in renewal while the app is in the background (v1363)",
    "code": "if\\(document.visibilityState===\"hidden\"\\)return Promise.resolve\\(null\\)"
   },
@@ -398,11 +368,6 @@
   {
    "name": "Plainer words: Top Picks, Every Game Our Side, Our Pick, Almost Picks (v1369)",
    "code": "window.csWords=fix"
-  },
-  {
-   "name": "Section icons without the gold tile (v1369)",
-   "file": "app.css",
-   "code": "html body \\.hA \\.hic,html body \\.spb\\{background:none!important"
   },
   {
    "name": "Bankroll keeps your past picks after a sign-out (v1370)",
@@ -476,24 +441,9 @@
    "code": "v1379 \\(Scott OK Sat Dec 12 9:35 AM, option A"
   },
   {
-   "name": "Today rows scroll sideways (v1379)",
-   "file": "app.css",
-   "code": "\\.stin\\.tdA \\.hAfeed \\.tgr\\{display:flex!important;flex-direction:row!important;overflow-x:auto"
-  },
-  {
    "name": "Fantasy rows in team colors, extras under More (v1380)",
    "file": "app.js",
    "code": "v1380 \\(Scott OK Sat Dec 12, option ff_1\\)"
-  },
-  {
-   "name": "No sport ball on finished pick cards (v1380)",
-   "file": "app.css",
-   "code": "#deck \\.card\\.wst \\.rball\\{display:none"
-  },
-  {
-   "name": "Today pick and news cards in team colors; lone pick fills the row (v1381)",
-   "file": "app.css",
-   "code": "\\.hsfeed\\.one>\\.hsfi\\{flex:1 1 100%"
   },
   {
    "name": "Newest news wins over a stale copy; Today shows the 6 newest stories (v1382)",
@@ -514,11 +464,6 @@
    "name": "Game Room home: bankroll race + color tiles (v1385)",
    "file": "app.js",
    "code": "v1385 \\(Scott OK Tue Dec 15 10:49 AM, mockup \"Game Room A\"\\)"
-  },
-  {
-   "name": "News tab cards in team colors (v1386)",
-   "file": "app.css",
-   "code": "button\\.nwtc\\[style\\*=\"--tc\"\\]"
   },
   {
    "name": "Monthly Wrapped built from Pick'em when the dashboard has none (v1388)",
@@ -552,12 +497,6 @@
    "code": "v1392: your teams always make the Tonight list"
   },
   {
-   "name": "Today: each Tonight row leads with its sport ball (v1393)",
-   "page": "today",
-   "sel": ".tnl .tnr img.tnb",
-   "min": 1
-  },
-  {
    "name": "Today: Tonight rows are scoreboard style, each team on its own line (v1394)",
    "page": "today",
    "sel": ".tnl .tnr.tnS .tnS-tr",
@@ -566,12 +505,36 @@
   {
    "name": "Playoff bracket fills in results by itself from graded games (v1395)",
    "file": "app.js",
-   "code": "function cfAuto(){"
+   "code": "function cfAuto\\(\\)\\{"
   },
   {
    "name": "Pick cards show a sport tag with the ball and sport name (v1396)",
    "file": "app.js",
-   "code": "v1396 (Scott OK Sat Dec 19 10:09 AM, option A)"
+   "code": "v1396 \\(Scott OK Sat Dec 19 10:09 AM, option A\\)"
+  },
+  {
+   "name": "Dec 21 look: flat team chips (v1399)",
+   "page": "today",
+   "sel": ".tnl svg.rbdg.chip2",
+   "min": 2,
+   "file": "app.js"
+  },
+  {
+   "name": "Dec 21 look: sport line icons in Today's games (v1399)",
+   "page": "today",
+   "sel": ".tnl .ico2",
+   "min": 1,
+   "file": "app.js"
+  },
+  {
+   "name": "Dec 21 look: Scores lines say Line (v1399)",
+   "file": "app.js",
+   "code": "e\\.textContent=\"Line: \"\\+e\\.textContent"
+  },
+  {
+   "name": "Dec 21 look: pick card scoreboard header (v1399)",
+   "file": "app.js",
+   "code": "function sb2\\(p,i\\)\\{"
   }
  ]
 }
