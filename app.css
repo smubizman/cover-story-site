@@ -6254,3 +6254,10 @@ html.light .brhub .brcard{background:#fff;border-color:#E3DCCB}html.light .brhub
 html body .mmbt .mmbb:has(svg.chip2),html body .mmbb:has(svg.chip2){width:30px;height:22px;margin-right:4px}
 html body .mmbt .mmbb svg.chip2,html body .mmbb svg.chip2{width:30px;height:22px}
 .brhub .mmhd b{display:none}
+/* v1408 data status */
+.dcset .dcp{font-size:12px;color:#9AA6C2;margin:2px 0 8px}
+.dcset .dcr{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+.dcset .dcd{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none;background:#E5484D}
+.dcset .dcd.ok{background:#7EE2A8}.dcset .dcd.backup{background:#E8C76A}
+.dcset .dcr b{display:block;font-size:14px}.dcset .dcr small{display:block;font-size:12px;color:#9AA6C2}
+html.light .dcset .dcr{border-top-color:#E3DCCB}html.light .dcset .dcp,html.light .dcset .dcr small{color:#5A6580}

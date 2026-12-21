@@ -568,6 +568,11 @@
    "page": "arena|Home",
    "sel": ".pgc",
    "text": "Brackets"
+  },
+  {
+   "name": "Settings shows Data status dots per sport (v1408)",
+   "file": "app.js",
+   "code": "function dcHTML\\(\\)\\{"
   }
  ]
 }
