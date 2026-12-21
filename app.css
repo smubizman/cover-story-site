@@ -6146,3 +6146,49 @@ html body .deck .card .pksp{display:inline-flex;align-items:center;gap:6px;align
 html body .deck .card .pksp img{width:18px;height:18px;object-fit:contain;display:block}
 html.light body .deck .card .pksp{color:color-mix(in srgb,var(--sc) 70%,#000)}
 html body .deck .card .pksp+.wart{margin-top:0!important;padding-top:0!important}
+/* ===== v1397 Dec 21 review preview (html.v2 only) ===== */
+html.v2 body{font-variant-numeric:tabular-nums}
+html.v2 body *{text-transform:none!important}
+/* 1. flat team chips */
+html.v2 body svg.rbdg.chip2{width:36px!important;height:28px!important;min-width:36px;flex:none;filter:none!important}
+html.v2 body .tnd,html.v2 body .hspkb{border-radius:5px!important;width:36px!important;min-width:36px!important;height:28px!important;font-size:13px!important;font-weight:700!important;border:0!important;box-shadow:inset 0 -3px 0 rgba(255,255,255,.45)!important;display:inline-grid!important;place-items:center;letter-spacing:0}
+/* 2. one flat line mark per sport, gold */
+html.v2 body .ico2{color:#E8C76A;flex:none;display:inline-block;vertical-align:-3px}
+html.v2 body .ico2.in{margin-right:4px}
+html.v2 body .tnsp{color:#C9D3EA}
+html.v2 body img.rball,html.v2 body img.wobj,html.v2 body img.spball,html.v2 body img.tnb,html.v2 body .tnb,html.v2 body .hic,html.v2 body .lsec img,html.v2 body .spgp{display:none!important}
+html.v2 body .pksp{background:rgba(232,199,106,.1)!important;border-color:rgba(232,199,106,.35)!important;color:#F1E6C8!important}
+html.v2 body .z2chips .ico2{margin-right:5px}
+/* 3. pick card as a scoreboard */
+html.v2 body .deck .card.buy,html.v2 body .deck .card.rad,html.v2 body .deck .card.none{background:#0E1B3D!important;border:1px solid rgba(241,230,200,.16)!important;box-shadow:0 10px 24px rgba(0,0,0,.35)!important;background-image:none!important}
+html.v2 body .deck .card.buy .band{background:transparent!important;color:#C9D3EA!important;border-bottom:1px solid rgba(255,255,255,.08);font-weight:600;letter-spacing:0!important}
+html.v2 body .deck .card.buy .band::after{display:none!important}
+html.v2 body .deck .card.buy .row .wart,html.v2 body .deck .card.buy .row .wct,html.v2 body .deck .card.buy .row>.lg,html.v2 body .deck .card.buy .row>.sc,html.v2 body .deck .card.buy .row .tms,html.v2 body .deck .card.buy .row .btx{display:none!important}
+html.v2 body .sb2{position:relative;padding:0 16px 12px;overflow:hidden}
+html.v2 body .sb2x{display:flex;height:4px;margin:0 -16px 12px}.v2 .sb2x i{flex:1}
+html.v2 body .sb2k{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#C9D3EA;margin-bottom:8px}
+html.v2 body .sb2r{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:17px;font-weight:700;color:#F4F1E8}
+html.v2 body .sb2r.lo{color:#7F8BA6}
+html.v2 body .sb2n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v2 body .sb2s{font-size:22px;font-weight:800;min-width:36px;text-align:right}
+html.v2 body .sb2p{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+html.v2 body .sb2p small{font-size:12px;color:#9AA6C2;font-weight:600}
+html.v2 body .sb2p b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:32px;line-height:1;color:#E8C76A;letter-spacing:0}
+html.v2 body .sb2t{margin-left:auto;font-size:12px;font-weight:700;color:#C9D3EA;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:3px 9px}
+html.v2 body .sb2t.w{color:#7EE2A8;border-color:rgba(126,226,168,.5);background:rgba(126,226,168,.1)}
+html.v2 body .sb2t.l{color:#FF8E8E;border-color:rgba(255,142,142,.5);background:rgba(255,142,142,.08)}
+html.v2 body .sb2t.lv{color:#FF6B6B;border-color:rgba(255,107,107,.5)}
+html.v2 body .sb2w{position:absolute;right:-18px;bottom:-26px;color:#F1E6C8;opacity:.08;pointer-events:none}
+html.v2 body .sb2 .rbdg.chip2{width:36px!important;height:28px!important}
+/* 6. one gold accent per card, calmer shine */
+html.v2 body .card.fresh,html.v2 body .card.fresh .band::after,html.v2 body .tro.on i::after,html.v2 body .stspot.gdfav{animation:none!important}
+html.v2 body .deck .card .vb,html.v2 body .deck .card .ribbon,html.v2 body .deck .card [class*="vbuy"]{background:transparent!important;color:#C9D3EA!important;border-top:1px solid rgba(255,255,255,.08)}
+html.v2 body .deck .card .wcd .wbet,html.v2 body .deck .card .row b{color:inherit}
+/* Light theme */
+html.v2.light body .deck .card.buy{background:#FBF8F1!important}
+html.v2.light body .sb2r{color:#0B2340}html.v2.light body .sb2p b{color:#9A7420}
+html.v2 body i.spb.spb2{background:none!important;box-shadow:none!important;border:0!important;width:auto!important;height:auto!important;display:inline-flex!important;align-items:center;font-size:0}
+html.v2 body .tnl .tnr .rbdg.chip2{width:36px!important;height:28px!important}
+@media (min-width:900px){html.v2 body .hscr{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible!important}html.v2 body .hscr>*{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important}}
+html.v2 body .deck .card.buy .row>.m,html.v2 body .deck .card.buy .row>.bts{display:none!important}
+html.v2 body .deck .card img.rball,html.v2 body .deck .card img.wobj,html.v2 body .card img.rball{display:none!important;visibility:hidden!important}
