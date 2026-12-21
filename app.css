@@ -6192,3 +6192,16 @@ html.v2 body .tnl .tnr .rbdg.chip2{width:36px!important;height:28px!important}
 @media (min-width:900px){html.v2 body .hscr{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible!important}html.v2 body .hscr>*{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important}}
 html.v2 body .deck .card.buy .row>.m,html.v2 body .deck .card.buy .row>.bts{display:none!important}
 html.v2 body .deck .card img.rball,html.v2 body .deck .card img.wobj,html.v2 body .card img.rball{display:none!important;visibility:hidden!important}
+/* v1397b: fun back through color and moments */
+html.v2 body .sb2{background:linear-gradient(180deg,color-mix(in srgb,var(--ca) 26%,transparent) 0%,transparent 42%,transparent 58%,color-mix(in srgb,var(--ch) 26%,transparent) 100%)}
+html.v2 body .ico2.s-bb{color:#F08A3C}html.v2 body .ico2.s-hoop{color:#FF7A45}html.v2 body .ico2.s-gp{color:#D9A066}html.v2 body .ico2.s-fb{color:#C98B5A}html.v2 body .ico2.s-puck{color:#7CC6F2}html.v2 body .ico2.s-soc{color:#6FCF83}html.v2 body .ico2.s-base{color:#F07C7C}html.v2 body .ico2.s-golf{color:#6FCF83}
+html.v2 body .sb2w .ico2{color:#F1E6C8!important}
+html.v2 body .pksp{background:color-mix(in srgb,currentColor 0%,rgba(255,255,255,.06))!important}
+@keyframes cv2pop{0%{transform:scale(.85);box-shadow:0 0 0 0 rgba(126,226,168,.6)}55%{transform:scale(1.12);box-shadow:0 0 0 10px rgba(126,226,168,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(126,226,168,0)}}
+html.v2 body .card[aria-hidden="false"] .sb2t.w{animation:cv2pop .7s ease-out 1 .2s both}
+html.v2 body .pa2x{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 2px}
+html.v2 body .pa2x span{font-size:13px;font-weight:600;color:#C9D3EA;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:4px 11px}
+html.v2 body .pa2x b{color:#F4F1E8;font-weight:800;margin-right:2px}
+html.v2 body .pa2x .hot{color:#FFC48A;border-color:rgba(255,150,70,.5);background:rgba(255,150,70,.1)}
+html.v2 body .pa2x .hot b{color:#FFB070}
+@media (prefers-reduced-motion:reduce){html.v2 body .card .sb2t.w{animation:none!important}}
