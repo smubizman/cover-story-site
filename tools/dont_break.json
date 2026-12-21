@@ -562,6 +562,12 @@
    "name": "NFL playoff bracket and Brackets spot code is present (v1405, preview)",
    "file": "app.js",
    "code": "function nfTeams\\(k,pk\\)"
+  },
+  {
+   "name": "Game Room shows one Brackets tile for everyone (v1407)",
+   "page": "arena|Home",
+   "sel": ".pgc",
+   "text": "Brackets"
   }
  ]
 }
