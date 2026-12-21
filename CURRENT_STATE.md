@@ -15,7 +15,7 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
-- Rulebook: newest item A197 (Dec 21), next number A198. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
+- Rulebook: newest item A198 (Dec 21), next number A199. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
 
 ## Rules added recently (all in NEW ITEMS)
 - A189 (Dec 15): no soccer every-game sides; rule freeze until the college formula (cbb-v2) has 150 graded games.
@@ -27,6 +27,7 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 - A195 (Dec 21): 10-point win-chance guardrail for NBA Top Picks; NBA cards record injury sources. Its NBA pause was lifted the same day (A196).
 - A196 (Dec 21): college injuries try ESPN team pages, then a news search, and cards say 'not checked' when nothing loads; the college formula stays evidence-only at 150 and is tracked to 300.
 - A197 (Dec 21): data check before every build; a sport below its data minimum posts no Top Picks; dash/dataCheck feeds 'Data status' in Settings (v1408); one notification when a source is out two runs in a row; weekly source comparison.
+- A198 (Dec 21): Tuesday assessment adds 'What we learned this week' (sport and slice records vs line movement, streaks with luck odds, trackers, up to 3 re-checked ideas, tried-and-didn't-work list in dash/weekLearned).
 - Real-money betting ended Dec 6; bankrolls use standard -110 odds with no fees.
 
 ## Coming up
