@@ -9,13 +9,13 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1407 (Dec 21). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1408 (Dec 21). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
-- Rulebook: newest item A196 (Dec 21), next number A197. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
+- Rulebook: newest item A197 (Dec 21), next number A198. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
 
 ## Rules added recently (all in NEW ITEMS)
 - A189 (Dec 15): no soccer every-game sides; rule freeze until the college formula (cbb-v2) has 150 graded games.
@@ -26,6 +26,7 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 - A194 (Dec 17): runs check for any rule saved after the end line and notify Scott; chats re-read the rulebook after every change to confirm placement.
 - A195 (Dec 21): 10-point win-chance guardrail for NBA Top Picks; NBA cards record injury sources. Its NBA pause was lifted the same day (A196).
 - A196 (Dec 21): college injuries try ESPN team pages, then a news search, and cards say 'not checked' when nothing loads; the college formula stays evidence-only at 150 and is tracked to 300.
+- A197 (Dec 21): data check before every build; a sport below its data minimum posts no Top Picks; dash/dataCheck feeds 'Data status' in Settings (v1408); one notification when a source is out two runs in a row; weekly source comparison.
 - Real-money betting ended Dec 6; bankrolls use standard -110 odds with no fees.
 
 ## Coming up
