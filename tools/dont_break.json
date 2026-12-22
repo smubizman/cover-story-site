@@ -603,6 +603,16 @@
    "name": "Leaderboard: Scott's owner device counts as signed in, row named Scott (v1414)",
    "file": "app.js",
    "code": "if\\(own\\)me=\"2e116b69"
+  },
+  {
+   "name": "Picks list keeps golf picks, tracked bets and no-picks-today days in the list instead of the old deck (v1416)",
+   "file": "app.js",
+   "code": "function pklGolf\\(x\\)\\{"
+  },
+  {
+   "name": "Game pop-up side buttons work for moneyline picks, labeled 'wins' (v1416)",
+   "file": "app.js",
+   "code": "our=ml\\?ab\\+\" wins\""
   }
  ]
 }
