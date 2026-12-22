@@ -598,6 +598,11 @@
    "name": "Last night's finals at the top of Today and Scores until 10 AM Central (v1413)",
    "file": "app.js",
    "code": "function lnFinals\\(\\)\\{"
+  },
+  {
+   "name": "Leaderboard: Scott's owner device counts as signed in, row named Scott (v1414)",
+   "file": "app.js",
+   "code": "if\\(own\\)me=\"2e116b69"
   }
  ]
 }

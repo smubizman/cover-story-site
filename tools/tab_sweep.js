@@ -11,6 +11,8 @@ const dir = path.resolve(process.argv[2] || '.'), dev = process.argv[3] || 'phon
   const opt = dev === 'phone' ? {...devices['iPhone 13'], deviceScaleFactor: 1} : {viewport: {width: 1280, height: 900}};
   const c = await b.newContext({...opt, timezoneId: 'America/Chicago'});
   const p = await c.newPage(), probs = [];
+  /* v1414: the won/lost result pop-up shows only when picks were graded since the last visit, so it appears on some test runs and not others and blocks clicks; the checks close it */
+  await p.addInitScript(() => { try { new MutationObserver(()=>{document.querySelectorAll('.ov').forEach(o=>{if(o.querySelector('.rv'))o.remove()})}).observe(document,{subtree:true,childList:true}); } catch (e) {} });
   p.on('pageerror', e => probs.push('script error: ' + e.message.slice(0, 160)));
   await p.route('https://site.test/**', r => {
     const u = new URL(r.request().url());

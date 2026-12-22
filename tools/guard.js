@@ -12,6 +12,7 @@ const list = JSON.parse(fs.readFileSync(process.argv[3] || path.join(__dirname, 
   const p = await c.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message.slice(0, 160)));
   await p.addInitScript(() => { try { localStorage.setItem('cs-tour-v1', '1'); } catch (e) {} });
+  await p.addInitScript(() => { try { new MutationObserver(()=>{document.querySelectorAll('.ov').forEach(o=>{if(o.querySelector('.rv'))o.remove()})}).observe(document,{subtree:true,childList:true}); } catch (e) {} });
   await p.route('https://site.test/**', r => {
     let u = new URL(r.request().url()).pathname; if (u === '/') u = '/index.html';
     const f = path.join(dir, u); if (!fs.existsSync(f)) return r.fulfill({status: 404, body: ''});
