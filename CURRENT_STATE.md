@@ -9,13 +9,14 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1408 (Dec 21). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1415 (Dec 22). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
-- Rulebook: newest item A198 (Dec 21), next number A199. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
+  - v1408-v1415 (Dec 21-22): Data status in Settings; pick cards as a scrolling list; Every game rows with quick picks; How we're doing line; last night's finals until 10 AM; Game Room tile text wraps; leaderboard treats the owner device as signed in; checks close the result pop-up; {data:...} records read through.
+- Rulebook: newest item A200 (Dec 22), next number A201. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
 
 ## Rules added recently (all in NEW ITEMS)
 - A189 (Dec 15): no soccer every-game sides; rule freeze until the college formula (cbb-v2) has 150 graded games.
@@ -28,6 +29,8 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 - A196 (Dec 21): college injuries try ESPN team pages, then a news search, and cards say 'not checked' when nothing loads; the college formula stays evidence-only at 150 and is tracked to 300.
 - A197 (Dec 21): data check before every build; a sport below its data minimum posts no Top Picks; dash/dataCheck feeds 'Data status' in Settings (v1408); one notification when a source is out two runs in a row; weekly source comparison.
 - A198 (Dec 21): Tuesday assessment adds 'What we learned this week' (sport and slice records vs line movement, streaks with luck odds, trackers, up to 3 re-checked ideas, tried-and-didn't-work list in dash/weekLearned).
+- A199 (Dec 22): CBB BPI is top-25 only; CBB injuries via news search = yellow; NHL goalies fall back to ESPN probables.
+- A200 (Dec 22): Massey Ratings added for CBB (counts toward the data minimum now, star evidence after 2 weeks); RotoWire as third NHL goalie source.
 - Real-money betting ended Dec 6; bankrolls use standard -110 odds with no fees.
 
 ## Coming up
