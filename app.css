@@ -6328,16 +6328,3 @@ html.v2 body .zlx .ephd{margin-bottom:8px}
 .pkhs{display:flex;gap:10px;padding:4px 0;font-size:13.5px}.pkhs span{flex:1}.pkhs b{font-variant-numeric:tabular-nums}.pkhs small{width:38px;text-align:right;color:#9AA6C2}
 .pkhd p{margin:6px 0 0;font-size:11.5px;color:#8F9BB8}
 html.light .z3r{border-top-color:#EFE8D8}html.light .z3tm.dim,html.light .z3side small{color:#5A6580}html.light .z3p{color:#9A6B00}html.light .z3q{background:#FBF8F1;border-color:#E3DCCB;color:#33415C}html.light .pkhow{background:#fff;border-color:#E3DCCB}
-/* v1413 Last night finals */
-.lnf{background:#0F1C40;border:1px solid #22356A;border-radius:16px;margin:0 0 14px;overflow:hidden}
-.lnfh{display:flex;align-items:baseline;gap:8px;padding:12px 14px 6px}.lnfh b{font-size:17px}.lnfh small{margin-left:auto;color:#9AA6C2;font-size:12px}
-.lnfg{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid #1B2B57;padding:8px 14px;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.lnfb img.ico2{width:18px;height:18px;display:block}
-.lnfteams{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.lnfr{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700}.lnfr.lo{color:#8F9BB8;font-weight:600}
-.lnfr svg.chip2{width:30px;height:22px;flex:none}.lnfn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lnfr b{font-variant-numeric:tabular-nums;min-width:24px;text-align:right}
-.lnfx{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;min-width:84px}.lnfx small{color:#9AA6C2;font-size:12px}
-.lnft{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:#2E4170;color:#C9D3EA;white-space:nowrap}.lnft.w{background:rgba(126,226,168,.2);color:#7EE2A8}.lnft.l{background:rgba(229,72,77,.2);color:#FF8A8D}
-.lnfm{margin:0;padding:8px 14px 12px;font-size:12px;color:#9AA6C2;border-top:1px solid #1B2B57}
-html.light .lnf{background:#fff;border-color:#E3DCCB}html.light .lnfg,html.light .lnfm{border-top-color:#EFE8D8}html.light .lnfr.lo,html.light .lnfh small{color:#5A6580}
-.lnfm{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #1B2B57;color:#E8C76A;font:700 13px/1.2 inherit;cursor:pointer}
