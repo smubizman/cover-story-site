@@ -633,6 +633,11 @@
    "name": "Pick'em bets show team names, not away/home (v1419)",
    "file": "app.js",
    "code": "mh=d.mine===\"h\"\\|\\|d.mine===\"home\""
+  },
+  {
+   "name": "Team records on Today's games, same style as Scores (v1420)",
+   "file": "app.js",
+   "code": "trow=function\\(ab,c,nm,sc,lo,st,sd\\)"
   }
  ]
 }

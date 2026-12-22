@@ -6384,3 +6384,8 @@ html.v2 .pklsec{margin:14px 2px 8px;font-size:12px;font-weight:700;letter-spacin
 .mbrow .palink{color:#E8D59A;font-weight:700;background:none;border:0;font-size:13px;cursor:pointer;text-decoration:underline}
 .mbdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#F2C14E;margin:0 6px 2px 0;vertical-align:middle}
 html.light .mbrow{background:rgba(0,0,0,.04)}html.light .mbsum span{background:rgba(0,0,0,.03)}
+
+/* v1420: team records on Today's games, same style as Scores */
+html body .stin.tdA .tnl .tnr.tnS .tnS-tr .tnS-nm{flex:0 1 auto}
+html body .stin.tdA .tnl .tnr.tnS .tnS-tr .tnS-sc{margin-left:auto}
+.tnS-tr .srec{flex:none;font:400 12px/1 var(--sys);font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums;margin-left:6px;white-space:nowrap}
