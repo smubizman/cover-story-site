@@ -6293,3 +6293,9 @@ html body #deck{clip-path:none!important}
 .pkld .pabtn,.pkld .paslot{display:block;width:100%;margin-top:10px}
 html.light .pklc{background:#fff;border-color:#E3DCCB}html.light .pklr.dim,html.light .pklm{color:#5A6580}html.light .pklside b{color:#9A6B00}html.light .pklw{color:#33415C;border-top-color:#EFE8D8}html.light .pkld{background:#FBF8F1;color:#33415C}html.light .pklv b,html.light .pklw em{color:#0B2340}
 .pklw span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pklc.open .pklw span{display:block}
+/* v1411: "Every game, our side" rows in the new look: flat chips get their full size (they were squeezed into the old 20px shield slot and ran over the names), the sport mark sits in the left circle */
+html.v2 body .z2s{width:auto;height:auto;margin-right:2px}
+html.v2 body .z2s svg.chip2{width:36px;height:28px;display:block}
+html.v2 body .z2t{gap:9px}
+html.v2 body .z2b{background:none;border:0}
+html.v2 body .z2b img.ico2{width:26px;height:26px}
