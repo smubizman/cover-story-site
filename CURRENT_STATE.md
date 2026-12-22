@@ -36,7 +36,7 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 
 ## Coming up
 - Around Jan 10: when Week 18 sets the NFL field, update NFP seeds in app.js and switch the bracket model to our NFL ratings + betting lines.
-- End of December: whether to drop the $30 Odds API plan.
+- Odds API 20K plan ($30/mo) kept; on auto-pay (Scott, Dec 22).
 - Jan 1: December Wrapped is built from Pick'em picks.
 - January: college football opening-line decision after bowl season; NBA rating test report at 30+ graded games.
 - Next August (someday list): run the college football formula from week 4 against early-week lines.
