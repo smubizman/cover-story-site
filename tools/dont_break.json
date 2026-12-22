@@ -623,6 +623,16 @@
    "name": "Picks list labels Coming up and Recent results; results show their day (v1418)",
    "file": "app.js",
    "code": "class=\"pklsec\""
+  },
+  {
+   "name": "My bets: Won/Lost/Live/Open counts, Live now/Open/Settled rows with colored edge and scores (v1419)",
+   "file": "app.js",
+   "code": "class=\"mbsum\""
+  },
+  {
+   "name": "Pick'em bets show team names, not away/home (v1419)",
+   "file": "app.js",
+   "code": "mh=d.mine===\"h\"\\|\\|d.mine===\"home\""
   }
  ]
 }

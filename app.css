@@ -6368,3 +6368,19 @@ html.light .pkhsw{background:#F1ECDF}html.light .pkhs{border-color:#E3DCCB}html.
 
 /* v1418: Picks list section labels */
 html.v2 .pklsec{margin:14px 2px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#E8C76A}
+
+/* v1419: My bets option A */
+.mbsum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 10px}
+.mbsum span{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(232,213,154,.18);font-weight:700;font-size:12.5px}
+.mbsum b{font-size:18px;line-height:1.2}
+.mbsum .w{color:#5FD08A}.mbsum .l{color:#FF8A8D}.mbsum .v{color:#F2C14E}.mbsum .o{color:#C6D3E6}
+.mbrow{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(255,255,255,.04);border-radius:12px;margin:0 0 8px;padding:10px 12px 10px 0;overflow:hidden}
+.mbrow>i{align-self:stretch;border-radius:0 3px 3px 0;background:#3A4F86}
+.mbrow.w>i{background:#5FD08A}.mbrow.l>i{background:#FF8A8D}.mbrow.v>i{background:#F2C14E}.mbrow.f>i{background:#9FB0C8}.mbrow.p>i{background:#9FB0C8}
+.mbrow>div{min-width:0}.mbrow b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbrow small{display:block;color:#9FB0C8;font-size:12px;margin-top:2px}
+.mbrow em{font-style:normal;font-weight:800;font-size:14px;white-space:nowrap;color:#C6D3E6;text-align:right}
+.mbrow.w em{color:#5FD08A}.mbrow.l em{color:#FF8A8D}.mbrow.v em{color:#F2C14E}
+.mbrow .palink{color:#E8D59A;font-weight:700;background:none;border:0;font-size:13px;cursor:pointer;text-decoration:underline}
+.mbdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#F2C14E;margin:0 6px 2px 0;vertical-align:middle}
+html.light .mbrow{background:rgba(0,0,0,.04)}html.light .mbsum span{background:rgba(0,0,0,.03)}
