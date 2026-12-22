@@ -6365,3 +6365,6 @@ html.v2 .pklg .pklh,html.v2 .pklme .pklh{cursor:default}
 .pkhb span small{white-space:nowrap}
 .pkhb em{white-space:nowrap}
 html.light .pkhsw{background:#F1ECDF}html.light .pkhs{border-color:#E3DCCB}html.light .pkhs small.up{color:#1F8A5B}
+
+/* v1418: Picks list section labels */
+html.v2 .pklsec{margin:14px 2px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#E8C76A}

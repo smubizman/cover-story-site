@@ -618,6 +618,11 @@
    "name": "By sport card has an Every game / Top Picks switch, all sports listed, green above 52.4% (v1417)",
    "file": "app.js",
    "code": "data-pkhm=\"top\""
+  },
+  {
+   "name": "Picks list labels Coming up and Recent results; results show their day (v1418)",
+   "file": "app.js",
+   "code": "class=\"pklsec\""
   }
  ]
 }
