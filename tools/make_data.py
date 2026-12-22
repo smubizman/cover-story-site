@@ -163,6 +163,8 @@ def no_real_money(snap):
         if isinstance(tr, dict) and isinstance(tr.get("items"), list):
             tr = dict(tr)
             tr["items"] = [dict(x, tip=re.sub(r"\s*\(your \$[^)]*\)", "", str(x.get("tip", "")))) for x in tr["items"]]
+            # First Cash is about a real-money bet: keep the trophy, drop the bet from its text (Scott OK Tue Dec 22 10:03 AM)
+            tr["items"] = [dict(x, tip="Earned " + re.sub(r"^.*?Earned\s*", "", str(x.get("tip", ""))).split(" — ")[0].rstrip(".") + ".") if x.get("name") == "First Cash" and x.get("earned") else x for x in tr["items"]]
             d["trophies"] = tr
 
 
