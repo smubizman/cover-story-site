@@ -121,6 +121,18 @@ def _drop(o, rx):
     return o
 
 
+def _clean_bet_text(o):
+    if isinstance(o, dict):
+        return {k: _clean_bet_text(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_clean_bet_text(v) for v in o]
+    if isinstance(o, str):
+        o = re.sub(r'<div class="form-row"><span class="form-who">Your bets</span>.*?</span><span class="form-sum">[^<]*</span></div>\n?', "", o, flags=re.S)
+        o = re.sub(r"[;,]\s*your bets \d+–\d+, [+−-]\$[\d.,]+(\s*\(bankroll about \$[\d,]+\))?", "", o)
+        o = re.sub(r"\s*Your bets went \d+–\d+, [+−-]\$[\d.,]+\.", "", o)
+    return o
+
+
 def no_real_money(snap):
     d = snap.get("dash", {})
     if "betsStrip" in d:
@@ -131,6 +143,27 @@ def no_real_money(snap):
     for name in ("buyStrip", "recentPicks", "scorecard"):
         if name in d:
             d[name] = _drop(unwrap(d[name]), REAL_KEYS)
+    # Dec 22: streak rows and trophy notes about Scott's old real bets stay off the public site too
+    if "streaks" in d:
+        st = unwrap(d["streaks"])
+        if isinstance(st, dict) and isinstance(st.get("book"), list):
+            st = dict(st)
+            st["money"] = {"teams": []}  # Money Makers = his real bets by team
+            st["book"] = [x for x in st["book"] if not re.search(r"robinhood|your bets", str(x.get("hint", "")) + " " + str(x.get("k", "")), re.I)]
+            d["streaks"] = st
+    if "clv" in d:
+        cv = unwrap(d["clv"])
+        if isinstance(cv, dict) and "bets" in cv:
+            cv = dict(cv); cv["bets"] = {"items": []}; d["clv"] = cv
+    for name in ("status", "report"):
+        if name in d:
+            d[name] = _clean_bet_text(unwrap(d[name]))
+    if "trophies" in d:
+        tr = unwrap(d["trophies"])
+        if isinstance(tr, dict) and isinstance(tr.get("items"), list):
+            tr = dict(tr)
+            tr["items"] = [dict(x, tip=re.sub(r"\s*\(your \$[^)]*\)", "", str(x.get("tip", "")))) for x in tr["items"]]
+            d["trophies"] = tr
 
 
 def main(src, out):
