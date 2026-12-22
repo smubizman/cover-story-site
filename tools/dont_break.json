@@ -613,6 +613,11 @@
    "name": "Game pop-up side buttons work for moneyline picks, labeled 'wins' (v1416)",
    "file": "app.js",
    "code": "our=ml\\?ab\\+\" wins\""
+  },
+  {
+   "name": "By sport card has an Every game / Top Picks switch, all sports listed, green above 52.4% (v1417)",
+   "file": "app.js",
+   "code": "data-pkhm=\"top\""
   }
  ]
 }

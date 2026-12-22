@@ -6348,3 +6348,20 @@ html body .agwrap.grAw .pgc.grt .pgt b{white-space:normal!important;overflow-wra
 
 /* v1416: golf picks and your bets in the Picks list */
 html.v2 .pklg .pklh,html.v2 .pklme .pklh{cursor:default}
+
+/* v1417: By sport switch */
+.pkhsw{display:flex;background:#0B1736;border-radius:11px;padding:3px;margin:2px 0 10px}
+.pkhsw button{flex:1;border:0;background:none;color:#9AA6C2;font:600 13px/1 inherit;padding:8px 0;border-radius:8px;cursor:pointer}
+.pkhsw button.on{background:#E8D49A;color:#0B1736}
+.pkht{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0 6px}
+.pkht small{font-size:12px;color:#9AA6C2}.pkht b{font-size:17px;font-variant-numeric:tabular-nums}
+.pkhs{align-items:baseline;border-top:1px solid #1B2B57;padding:7px 0}
+.pkhs small{width:48px}
+.pkhs small.up{color:#5FD3A0;font-weight:700}
+.pkhs .pkhn{display:block;font-style:normal;font-size:11px;color:#8792B0;margin-top:2px}
+.pkhs.dim span,.pkhs.dim b,.pkhs.dim small{color:#6C7896}
+.pkhd p.pkhbe{display:flex;align-items:center;gap:7px}
+.pkhbe i{flex:none;width:8px;height:8px;border-radius:50%;background:#5FD3A0}
+.pkhb span small{white-space:nowrap}
+.pkhb em{white-space:nowrap}
+html.light .pkhsw{background:#F1ECDF}html.light .pkhs{border-color:#E3DCCB}html.light .pkhs small.up{color:#1F8A5B}
