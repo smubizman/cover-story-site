@@ -16,7 +16,7 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
   - v1408-v1417 (Dec 21-22): Data status in Settings; pick cards as a scrolling list; Every game rows with quick picks; How we're doing line; last night's finals until 10 AM; Game Room tile text wraps; leaderboard treats the owner device as signed in; checks close the result pop-up; {data:...} records read through; Picks list also holds golf picks, tracked bets and no-picks-today days; game pop-up side buttons work for moneyline picks; By sport card has an Every game / Top Picks switch (Top Picks since Nov 28). Public data.json also drops old real-money notes (Money Makers, bet streaks, real-bet CLV, bet lines in old status/report).
-- Rulebook: newest item A200 (Dec 22), next number A201. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
+- Rulebook: newest item A201 (Dec 22), next number A202. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
 
 ## Rules added recently (all in NEW ITEMS)
 - A189 (Dec 15): no soccer every-game sides; rule freeze until the college formula (cbb-v2) has 150 graded games.
@@ -31,11 +31,11 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 - A198 (Dec 21): Tuesday assessment adds 'What we learned this week' (sport and slice records vs line movement, streaks with luck odds, trackers, up to 3 re-checked ideas, tried-and-didn't-work list in dash/weekLearned).
 - A199 (Dec 22): CBB BPI is top-25 only; CBB injuries via news search = yellow; NHL goalies fall back to ESPN probables.
 - A200 (Dec 22): Massey Ratings added for CBB (counts toward the data minimum now, star evidence after 2 weeks); RotoWire as third NHL goalie source.
+- A201 (Dec 22): college hoops formula (cbb-v2, 84-69 at 153 graded) picks can be ★★ Top Picks on their own, even when other ratings disagree; ★★★ still needs 2+ more evidence groups; flag to Scott if formula-alone picks are under 45% after 50.
 - Real-money betting ended Dec 6; bankrolls use standard -110 odds with no fees.
 
 ## Coming up
 - Around Jan 10: when Week 18 sets the NFL field, update NFP seeds in app.js and switch the bracket model to our NFL ratings + betting lines.
-- Around Christmas: the college formula reaches 150 graded games; Scott decides whether a formula pick is a Top Pick on its own.
 - End of December: whether to drop the $30 Odds API plan.
 - Jan 1: December Wrapped is built from Pick'em picks.
 - January: college football opening-line decision after bowl season; NBA rating test report at 30+ graded games.
