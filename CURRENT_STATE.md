@@ -9,13 +9,13 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1417 (Dec 22). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1419 (Dec 22). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
-  - v1408-v1417 (Dec 21-22): Data status in Settings; pick cards as a scrolling list; Every game rows with quick picks; How we're doing line; last night's finals until 10 AM; Game Room tile text wraps; leaderboard treats the owner device as signed in; checks close the result pop-up; {data:...} records read through; Picks list also holds golf picks, tracked bets and no-picks-today days; game pop-up side buttons work for moneyline picks; By sport card has an Every game / Top Picks switch (Top Picks since Nov 28). Public data.json also drops old real-money notes (Money Makers, bet streaks, real-bet CLV, bet lines in old status/report).
+  - v1408-v1419 (Dec 21-22): My bets option A (Won/Lost/Live/Open counts, Live now/Open/Settled rows with scores and cover margins, Pick'em bets show team names); Picks list labels Coming up and Recent results; Data status in Settings; pick cards as a scrolling list; Every game rows with quick picks; How we're doing line; last night's finals until 10 AM; Game Room tile text wraps; leaderboard treats the owner device as signed in; checks close the result pop-up; {data:...} records read through; Picks list also holds golf picks, tracked bets and no-picks-today days; game pop-up side buttons work for moneyline picks; By sport card has an Every game / Top Picks switch (Top Picks since Nov 28). Public data.json also drops old real-money notes (Money Makers, bet streaks, real-bet CLV, bet lines in old status/report).
 - Rulebook: newest item A202 (Dec 22), next number A203. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
 
 ## Rules added recently (all in NEW ITEMS)
