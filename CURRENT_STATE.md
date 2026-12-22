@@ -16,7 +16,7 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
   - v1408-v1419 (Dec 21-22): My bets option A (Won/Lost/Live/Open counts, Live now/Open/Settled rows with scores and cover margins, Pick'em bets show team names); Picks list labels Coming up and Recent results; Data status in Settings; pick cards as a scrolling list; Every game rows with quick picks; How we're doing line; last night's finals until 10 AM; Game Room tile text wraps; leaderboard treats the owner device as signed in; checks close the result pop-up; {data:...} records read through; Picks list also holds golf picks, tracked bets and no-picks-today days; game pop-up side buttons work for moneyline picks; By sport card has an Every game / Top Picks switch (Top Picks since Nov 28). Public data.json also drops old real-money notes (Money Makers, bet streaks, real-bet CLV, bet lines in old status/report).
-- Rulebook: newest item A202 (Dec 22), next number A203. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
+- Rulebook: newest item A203 (Dec 22), next number A204. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
 
 ## Rules added recently (all in NEW ITEMS)
 - A189 (Dec 15): no soccer every-game sides; rule freeze until the college formula (cbb-v2) has 150 graded games.
@@ -33,6 +33,7 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 - A200 (Dec 22): Massey Ratings added for CBB (counts toward the data minimum now, star evidence after 2 weeks); RotoWire as third NHL goalie source.
 - A201 (Dec 22): college hoops formula (cbb-v2, 84-69 at 153 graded) picks can be ★★ Top Picks on their own, even when other ratings disagree; ★★★ still needs 2+ more evidence groups; flag to Scott if formula-alone picks are under 45% after 50.
 - A202 (Dec 22): when a route trips a written stop rule, the run pauses it automatically and notifies Scott ("say undo"); adding or loosening anything still needs his OK via the weekly review with a separate re-check.
+- A203 (Dec 22): Top Picks on underdogs getting 7.5+ get their own line in the weekly review (3-7 since Nov 28 vs 11-8 for the rest); stop rule pauses them automatically if under 45% after 30 graded.
 - Real-money betting ended Dec 6; bankrolls use standard -110 odds with no fees.
 
 ## Coming up
