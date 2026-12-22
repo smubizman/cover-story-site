@@ -26,6 +26,9 @@ PRIVATE_TEXT = re.compile(r"robinhood|bankroll|my bet|your bet|scott|hensley|i p
 
 
 def unwrap(d):
+    # Dec 22: the newer database tool can save a record as {"data": {...}}; read through it too
+    if isinstance(d, dict) and "data" in d and isinstance(d["data"], dict) and set(d.keys()) <= {"data", "version", "id", "updatedAt"}:
+        d = d["data"]
     return d["json"] if isinstance(d, dict) and set(d.keys()) <= {"json", "version", "id"} and "json" in d else d
 
 

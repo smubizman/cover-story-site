@@ -4,6 +4,7 @@ import json,sys,re
 from datetime import datetime,timezone,timedelta
 d=json.load(open(sys.argv[1]));P=[]
 def J(x):
+    if isinstance(x,dict) and isinstance(x.get('data'),dict) and all(k in('data','version','id','updatedAt') for k in x): x=x['data']
     if isinstance(x,dict) and isinstance(x.get('json'),dict):
         m=dict(x['json']);[m.setdefault(k,v) for k,v in x.items() if k not in('json','version','id')];return m
     return x or {}
