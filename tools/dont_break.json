@@ -583,6 +583,16 @@
    "name": "Picks shows Top Picks as a scrolling list of scoreboard cards (v1410)",
    "file": "app.js",
    "code": "function pklHTML\\(\\)\\{"
+  },
+  {
+   "name": "Every game rows: stacked teams, gold Our side tag, quick pick for either side (v1412)",
+   "file": "app.js",
+   "code": "function lnRow3\\(g\\)\\{"
+  },
+  {
+   "name": "Picks starts with a How we're doing line (v1412)",
+   "file": "app.js",
+   "code": "function pkhowHTML\\(\\)\\{"
   }
  ]
 }
