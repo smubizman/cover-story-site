@@ -593,6 +593,11 @@
    "name": "Picks starts with a How we're doing line (v1412)",
    "file": "app.js",
    "code": "function pkhowHTML\\(\\)\\{"
+  },
+  {
+   "name": "Last night's finals at the top of Today and Scores until 10 AM Central (v1413)",
+   "file": "app.js",
+   "code": "function lnFinals\\(\\)\\{"
   }
  ]
 }
