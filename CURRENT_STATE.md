@@ -1,6 +1,6 @@
 # Cover Story: current state (read this first in any new chat)
 
-Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
+Updated Tue Dec 22 2026, 9:00 PM CT, by Scott's pinned Cover Story chat.
 
 ## Who changes what
 - Only Scott's pinned Cover Story chat changes the website code (app.js, app.css, index.html), the rulebook (dashboard record code/addenda), betting rules and scheduled tasks (rule A181).
@@ -9,14 +9,15 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1423 (Dec 22). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1424 (Dec 22). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
+  - v1424 (Dec 22): picks and Play Along bets on games that left the board (graded card removed, no picks row) grade from dash/recentPicks; fixed Bradley +5 stuck on "Waiting on a grade".
   - v1408-v1423 (Dec 21-22): open Top Picks show Data checked (dash/dataCheck); My bets Your numbers (last 7 days, all time, you vs. the model, highlights, by sport); games without our side get both pick buttons from the market line (graded from the final score), started games say picks are closed; team records on Today's games (Scores style); My bets option A (Won/Lost/Live/Open counts, Live now/Open/Settled rows with scores and cover margins, Pick'em bets show team names); Picks list labels Coming up and Recent results; Data status in Settings; pick cards as a scrolling list; Every game rows with quick picks; How we're doing line; last night's finals until 10 AM; Game Room tile text wraps; leaderboard treats the owner device as signed in; checks close the result pop-up; {data:...} records read through; Picks list also holds golf picks, tracked bets and no-picks-today days; game pop-up side buttons work for moneyline picks; By sport card has an Every game / Top Picks switch (Top Picks since Nov 28). Public data.json also drops old real-money notes (Money Makers, bet streaks, real-bet CLV, bet lines in old status/report).
-- Rulebook: newest item A203 (Dec 22), next number A204. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
+- Rulebook: newest item A204 (Dec 22), next number A205. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
 
 ## Rules added recently (all in NEW ITEMS)
 - A189 (Dec 15): no soccer every-game sides; rule freeze until the college formula (cbb-v2) has 150 graded games.
@@ -34,7 +35,15 @@ Updated Mon Dec 21 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 - A201 (Dec 22): college hoops formula (cbb-v2, 84-69 at 153 graded) picks can be ★★ Top Picks on their own, even when other ratings disagree; ★★★ still needs 2+ more evidence groups; flag to Scott if formula-alone picks are under 45% after 50.
 - A202 (Dec 22): when a route trips a written stop rule, the run pauses it automatically and notifies Scott ("say undo"); adding or loosening anything still needs his OK via the weekly review with a separate re-check.
 - A203 (Dec 22): Top Picks on underdogs getting 7.5+ get their own line in the weekly review (3-7 since Nov 28 vs 11-8 for the rest); stop rule pauses them automatically if under 45% after 30 graded.
+- A204 (Dec 22): how to run the A190 NBA shadow: the 3:45 PM pre-build runs tools/nba_shadow.py once a day and saves dash/nbaShadow (created Dec 22; tracking only, never shown).
 - Real-money betting ended Dec 6; bankrolls use standard -110 odds with no fees.
+
+## Scheduled tasks check (Tue Dec 22 2026, 8:30-9:00 PM)
+- All 19 running tasks finished their last run without an error; off on purpose: overnight grading (since Dec 11, A187), soccer build (Dec 15), old live-score tasks, old backup.
+- Publish public site: push now always goes through the add_repo copy; one missed hour no longer notifies (only when the site is 3+ hours stale or the script or scan held the data back).
+- Weekend midday now runs on Sonnet (was Opus).
+- Weekly learning and weekly ideas no longer read dash/health and dash/scorecard (stale since Dec 1 and Dec 13); they use recentPicks, levels, apSummary, trackers, dataCheck and nbaShadow.
+- Watching: 10:45 AM and 6:45 PM runs drop steps for time (self-check, CBB absence tags, website picks check); the 10:45 AM run listed "Torvik computed" numbers on two for-fun rows.
 
 ## Coming up
 - Around Jan 10: when Week 18 sets the NFL field, update NFP seeds in app.js and switch the bracket model to our NFL ratings + betting lines.
