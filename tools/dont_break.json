@@ -648,6 +648,11 @@
    "name": "Bets on no-side games grade from the final score (v1421)",
    "file": "app.js",
    "code": "b.side===\"a\"\\|\\|b.side===\"h\""
+  },
+  {
+   "name": "My bets Your numbers: last 7 days, all time, you vs. the model, highlights, by sport (v1422)",
+   "file": "app.js",
+   "code": "function mbStats\\(done\\)"
   }
  ]
 }
