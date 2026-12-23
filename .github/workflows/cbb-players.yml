@@ -1,0 +1,27 @@
+# College basketball player values from ESPN box scores (rule A205, Scott OK Wed Dec 23 2026, 5:43 PM).
+# Runs once a morning (about 5:17 AM Central) so the 3:45 PM pre-build only needs a quick top-up. Public repo: free minutes.
+# It only ever commits tools/data/cbb_players.json, never the app files.
+name: cbb player values
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cbb-players
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tools/cbb_players.py update
+      - run: |
+          git config user.name "cover-story-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/data/cbb_players.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "cbb player values"
+          git pull -q --rebase origin main && git push -q origin HEAD:main
