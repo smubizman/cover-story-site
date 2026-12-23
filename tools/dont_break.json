@@ -653,6 +653,11 @@
    "name": "My bets Your numbers: last 7 days, all time, you vs. the model, highlights, by sport (v1422)",
    "file": "app.js",
    "code": "function mbStats\\(done\\)"
+  },
+  {
+   "name": "Open Top Picks show Data checked (sources loaded at the last build) (v1423)",
+   "file": "app.js",
+   "code": "function pklData\\(sp\\)"
   }
  ]
 }
