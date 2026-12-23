@@ -713,6 +713,11 @@
    "name": "Game Room's March Madness chip reads 'March Madness', not 'Bracket' (v1432)",
    "file": "app.js",
    "code": "<span>March Madness</span>"
+  },
+  {
+   "name": "Phones: tab bar sits flush on the bottom edge (solid behind the home bar, rounded top corners), nothing shows below it (v1433)",
+   "file": "app.css",
+   "code": "html #tabs\\.tabs\\{left:0!important;right:0!important;bottom:0!important;border-radius:22px 22px 0 0"
   }
  ]
 }
