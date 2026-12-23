@@ -6505,7 +6505,7 @@ html #tabs.tabs button[aria-selected=true]{background:linear-gradient(#F6DC8E,#D
 html #tabs.tabs button[aria-selected=true] span,html #tabs.tabs button[aria-selected=true] b,html #tabs.tabs button[aria-selected=true] em{color:#0B2340!important}
 html #tabs.tabs button[aria-selected=true] svg.il{color:#0B2340!important;stroke:#0B2340!important;opacity:1}
 html #tabs.tabs button[aria-selected=true]::after,html #tabs.tabs button[aria-selected=true]::before{display:none!important}
-@media (max-width:899px){html #tabs.tabs{left:0!important;right:0!important;bottom:0!important;border-radius:22px 22px 0 0!important;border-width:1px 0 0!important;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 6px) max(8px,env(safe-area-inset-left,0px))!important;box-shadow:0 -10px 24px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.12)!important}
+@media (max-width:899px){html #tabs.tabs{left:0!important;right:0!important;bottom:0!important;border-radius:22px 22px 0 0!important;border-width:1px 0 0!important;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px) 8px!important;box-shadow:0 -10px 24px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.12)!important}
  html #tabs.tabs button{border-radius:18px!important}}
 html.light #tabs.tabs{background:linear-gradient(#FFFFFF,#F1ECE0)!important;border:1px solid rgba(19,35,63,.14)!important;box-shadow:0 12px 26px rgba(2,8,20,.22),0 2px 6px rgba(2,8,20,.12),inset 0 1px #fff!important}
 html #tabs.tabs button svg.il{box-shadow:none!important;border:0!important}

@@ -718,6 +718,11 @@
    "name": "Phones: tab bar sits flush on the bottom edge (solid behind the home bar, rounded top corners), nothing shows below it (v1433)",
    "file": "app.css",
    "code": "html #tabs\\.tabs\\{left:0!important;right:0!important;bottom:0!important;border-radius:22px 22px 0 0"
+  },
+  {
+   "name": "Phones: the five tab buttons spread across the whole bar (no side safe-area padding pushing them left) (v1434)",
+   "file": "app.css",
+   "code": "padding:6px 8px calc\\(env\\(safe-area-inset-bottom,0px\\) \\+ 6px\\) 8px!important"
   }
  ]
 }
