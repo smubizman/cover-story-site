@@ -663,6 +663,11 @@
    "name": "Picks and bets on games that left the board still grade from Recent picks (v1424)",
    "file": "app.js",
    "code": "function rpRes\\(sp,a,h,st\\)"
+  },
+  {
+   "name": "You vs Cover Story streak chip counts all settled picks (Play Along + Pick'em) and sits on one line (v1425)",
+   "file": "app.js",
+   "code": "window\\.csMyStreak=function"
   }
  ]
 }

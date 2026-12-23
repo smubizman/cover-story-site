@@ -6408,3 +6408,7 @@ html body .stin.tdA .tnl .tnr.tnS .tnS-tr .tnS-sc{margin-left:auto}
 .pkdc li{font-size:12px;color:#C6D3E6;display:flex;gap:5px;align-items:baseline}
 .pkdc li i{font-style:normal;font-weight:800}.pkdc li.ok i{color:#5FD08A}.pkdc li.bk i,.pkdc li.bk{color:#F2C14E}.pkdc li.out i,.pkdc li.out,.pkdc .out{color:#FF8A8D}
 html.light .pkdc{background:rgba(0,0,0,.03)}
+
+/* v1425: streak and badge chips size to their text (number and words on one line) */
+html.v2 body .pastrip .pa2x span{display:inline-flex!important;align-items:baseline;gap:5px;width:auto!important;flex:0 0 auto!important;white-space:nowrap;text-align:center;justify-content:center}
+html.v2 body .pastrip .pa2x span b{margin:0}
