@@ -688,6 +688,11 @@
    "name": "My Bets: weekly race vs Cover Story (resets Monday), last-night line, Beat the Model weeks, friends ranked vs the model (v1428)",
    "file": "app.js",
    "code": "window\\.paRace=function"
+  },
+  {
+   "name": "Picks folded into Today: Today page chips Today, Picks, Record, Every Pick; links to Picks open Today's Picks chapter (v1429)",
+   "file": "app.js",
+   "code": "picksStory=function\\(\\)\\{if\\(!STWANT\\)STWANT=\"picks\";TAB=\"today\""
   }
  ]
 }
