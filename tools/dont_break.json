@@ -698,6 +698,11 @@
    "name": "Phones: Today tab row sits below the bankroll pill, gear and search, at the top and while sticky (v1430)",
    "file": "app.css",
    "code": "\\.app\\.stmode \\.stbar\\{margin-top:16px!important;padding-top:21px!important"
+  },
+  {
+   "name": "Brackets (NFL, CFP, March Madness) keep their sideways scroll after each pick, so picking a later round doesn't jump back to round 1 (v1431)",
+   "file": "app.js",
+   "code": "box\\.innerHTML=nfInner\\(\\);\\[\\]\\.forEach\\.call\\(box\\.querySelectorAll\\(\"\\.mmbw\"\\)"
   }
  ]
 }

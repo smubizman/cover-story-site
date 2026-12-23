@@ -9,12 +9,13 @@ Updated Wed Dec 23 2026, 9:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1430 (Dec 23). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1431 (Dec 23). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
+  - v1431 (Dec 23): brackets (NFL, CFP, March Madness) keep their sideways scroll after each pick on phones (picking a Divisional game no longer jumps back to Wild Card); NFL key shows the real Cover Story pick marker and says to swipe for later rounds.
   - v1430 (Dec 23): on phones the Today tab row sits below the bankroll pill, gear and search, at the top and while scrolling.
   - v1429 (Dec 23, Scott OK 9:37 AM): the Picks page is folded into Today. Today's chips: Today, Picks, Record, Every Pick. Every link that used to open Picks (All picks, Cover Story's picks on My Bets, Record links) now opens Today on that chapter. Bottom bar stays Today, My Bets, Scores, Game Room, News.
   - v1428 (Dec 23, option A step 3 of 3, Scott OK 9:15 AM): My Bets adds the weekly race vs Cover Story (resets Monday; your W-L and $ vs Cover Story's Top Picks), a last-night line, a count of Beat the Model weeks, and Friends vs the model (Pick'em picks this week, people you follow or everyone, ranked by $ ahead of Cover Story on the same games). Today's "who leads the week" now uses dollars. Option A is complete.
