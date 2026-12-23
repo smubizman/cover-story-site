@@ -71,9 +71,10 @@ const dir = path.resolve(process.argv[2] || '.'), dev = process.argv[3] || 'phon
     out.forEach(x => probs.push(name + ': ' + x));
   };
   const tabs = await p.$$eval('nav [data-tab]', a => a.map(x => x.getAttribute('data-tab')));
-  const label = {today: 'Today', picks: 'Picks', wire: 'Scores', arena: 'Game Room', news: 'News'};
+  if (!tabs.includes('picks')) tabs.splice(2, 0, 'picks'); // v1427: Picks left the bar; still swept (reached from My Bets)
+  const label = {today: 'Today', bets: 'My Bets', picks: 'Picks', wire: 'Scores', arena: 'Game Room', news: 'News'};
   for (const t of tabs) {
-    await p.click(`nav [data-tab="${t}"]`);
+    if (await p.$(`nav [data-tab="${t}"]`)) await p.click(`nav [data-tab="${t}"]`); else { await p.click('nav [data-tab="bets"]'); await p.waitForTimeout(400); await p.click(`[data-act="tab"][data-tab="${t}"]`); }
     await p.evaluate(() => window.scrollTo(0, 0));
     const chips = await p.$$eval('.stm button', a => a.map(x => x.innerText.trim()));
     await scan((label[t] || t) + (chips[0] ? ' › ' + chips[0] : ''));

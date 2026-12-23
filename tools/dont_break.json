@@ -2,10 +2,10 @@
  "about": "Things Scott approved that must never quietly disappear. tools/guard.js checks each one on a phone screen. Add a line whenever Scott approves a new feature or a fix. 'page' is the bottom-bar tab and the chip inside it; 'sel' is what must be on screen; 'min' how many at least; 'text' (optional) words that must appear in it. Optional keys: 'absent': true means the item must NOT be on screen; 'optional': true means it only counts when today's data has it (missing is fine); 'code' is a pattern that must stay in app.js (for rules you can't see on screen).",
  "items": [
   {
-   "name": "Bottom bar: Today, Picks, Scores, Game Room, News",
+   "name": "Bottom bar: Today, My Bets, Scores, Game Room, News (v1427; Picks was here before, now reached from My Bets and Today)",
    "page": "",
    "sel": "nav",
-   "text": "Today[\\s\\S]*Picks[\\s\\S]*Scores[\\s\\S]*Game Room[\\s\\S]*News"
+   "text": "Today[\\s\\S]*My Bets[\\s\\S]*Scores[\\s\\S]*Game Room[\\s\\S]*News"
   },
   {
    "name": "Search button in the header",
@@ -270,7 +270,7 @@
   },
   {
    "name": "My Bets sheet: Bankroll, Play Along record and At Stake tiles (v1350)",
-   "code": "<h3>My [Bb]ets</h3><div class=\"pastat\">"
+   "code": "<h3>My [Bb]ets</h3>'\\+mbBody\\(\\)|return'<div class=\"pastat\"><div><span>Bankroll"
   },
   {
    "name": "Website Play picks save without a GitHub key: on the phone always, online when signed in (v1351, widened v1367)",
@@ -673,6 +673,16 @@
    "name": "Today opens on You vs Cover Story (scoreboard + this week) and games with our side get Ride CS / Fade CS, gold outline on our side, white check on yours (v1426)",
    "file": "app.js",
    "code": "window\\.paRideFade=function"
+  },
+  {
+   "name": "My Bets is its own tab (Today, My Bets, Scores, Game Room, News) with the scoreboard, With CS / Faded CS tags and a Cover Story's picks button (v1427)",
+   "file": "app.js",
+   "code": "window\\.paBetsPage=function"
+  },
+  {
+   "name": "Settled bets graded from Recent picks show the final score (v1427)",
+   "file": "app.js",
+   "code": "window\\.csRpScore=function"
   }
  ]
 }

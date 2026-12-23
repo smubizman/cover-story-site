@@ -24,7 +24,7 @@ const list = JSON.parse(fs.readFileSync(process.argv[3] || path.join(__dirname, 
   const go = async page => {
     if (!page) return;
     const [tab, chip] = page.split('|');
-    await p.evaluate(t => document.querySelector(`nav [data-tab="${t}"]`).click(), tab); await p.waitForTimeout(500);
+    await p.evaluate(t => { /* v1427: a page that left the bar (Picks) is reached by any tab link, e.g. Cover Story's picks on My Bets */ const q = `nav [data-tab="${t}"]`; let x = document.querySelector(q) || document.querySelector(`[data-act="tab"][data-tab="${t}"]`); if (!x) { const b = document.querySelector('nav [data-tab="bets"]') || document.querySelector('nav [data-tab="today"]'); if (b) b.click(); x = document.querySelector(`[data-act="tab"][data-tab="${t}"]`); } x.click(); }, tab); await p.waitForTimeout(500);
     if (chip) {
       const ok = await p.evaluate(ch => { const x = [...document.querySelectorAll('.stm button')].find(b => b.offsetParent && b.innerText.trim() === ch); if (x) x.click(); return !!x; }, chip);
       if (!ok) throw new Error('no "' + chip + '" button');
