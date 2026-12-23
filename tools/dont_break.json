@@ -717,7 +717,7 @@
   {
    "name": "Phones: tab bar sits flush on the bottom edge (solid behind the home bar, rounded top corners), nothing shows below it (v1433)",
    "file": "app.css",
-   "code": "html #tabs\\.tabs\\{left:0!important;right:0!important;bottom:0!important;border-radius:22px 22px 0 0"
+   "code": "html #tabs\\.tabs\\{left:env\\(safe-area-inset-left,0px\\)!important;right:env\\(safe-area-inset-right,0px\\)!important;bottom:0!important;border-radius:22px 22px 0 0"
   },
   {
    "name": "Phones: the five tab buttons spread across the whole bar (no side safe-area padding pushing them left) (v1434)",
@@ -798,6 +798,26 @@
    "name": "Bottom tab is named Home (Today stays as the first chip) (v1437)",
    "file": "app.js",
    "code": "TABS=\\[\\[\"today\",\"Home\"\\]"
+  },
+  {
+   "name": "Tab bar uses full-color icons: CS shield, green ticket, red scoreboard, gold trophy, blue newspaper (v1438)",
+   "file": "app.js",
+   "code": "full-color icons in the tab bar"
+  },
+  {
+   "name": "My Bets has four chips: Open, This week, Results, My stats (v1438)",
+   "file": "app.js",
+   "code": "\\[\"Open\",P\\(\"open\"\\)\\+ft"
+  },
+  {
+   "name": "Fantasy weekly: You vs Cover Story points line under your lineup, opens Cover Story's lineup (v1438)",
+   "file": "app.js",
+   "code": "class=\"ffvs\" data-ffvs=\"1\""
+  },
+  {
+   "name": "Phone tab bar stops at the app edge beside a side system bar and follows the real bottom of the visible screen (iPhone Duo) (v1438)",
+   "file": "app.js",
+   "code": "keep the tab bar on the bottom edge of what is actually visible"
   }
  ]
 }
