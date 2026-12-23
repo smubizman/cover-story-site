@@ -651,7 +651,7 @@ function scoreBar(){GS=[];PG=[];var PL=pinList(),PK={};PL.forEach(function(g){PK
 var FAV=[];try{FAV=JSON.parse(store("cs-fav-v1")||"[]")||[]}catch(e){FAV=[]}if(!Array.isArray(FAV))FAV=[];
 function nz(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
 function favOf(sp,ab,name){for(var i=0;i<FAV.length;i++){var f=FAV[i];if(f.sp!==sp)continue;if(f.abbr===ab)return f;var c=cat(sp,f.abbr),n=nz(name);if(c&&n&&(n===nz(c[1])||n===nz(c[2])||n===nz(c[3])))return f;if(n&&f.full&&(n===nz(f.full)||nz(f.full).indexOf(n)===0))return f}return null}
-function isFavGame(g){return!!(favOf(g.sp,g.a,g.an)||favOf(g.sp,g.h,g.hn))}
+function isFavGame(g){return!!(favOf(g.sp,g.a,g.an)||favOf(g.sp,g.h,g.hn))}window.csFavT=function(sp,ab){try{return!!favOf(sp,ab,"")}catch(e){return false}};
 function saveFav(){store("cs-fav-v1",JSON.stringify(FAV));try{if(db)db.doc("ui/favs").set({teams:FAV,at:new Date().toISOString()}).catch(function(){});else if(window.CS_PUBLIC&&ghTok())ghSave("ui/favs",{teams:FAV,at:new Date().toISOString()}).catch(function(){toast("Teams not saved","Could not save to the website. Check your connection and try again.")})}catch(e){}}
 async function loadFav(n){if(!db){try{var uf=isOwner()&&!FAV.length?((window.CS_SNAP||{}).ui||{}).favs:null;if(uf&&Array.isArray(uf.teams)){FAV=uf.teams;try{localStorage.setItem("cs-fav-v1",JSON.stringify(FAV))}catch(e){};render()}}catch(e){}return}try{var s=await db.doc("ui/favs").get();if(s&&s.exists){var d=s.data();if(d&&Array.isArray(d.teams)&&JSON.stringify(d.teams)!==JSON.stringify(FAV)){FAV=d.teams;store("cs-fav-v1",JSON.stringify(FAV));if(document.querySelector(".ov .tgrid"))teamsRefresh();else if(!document.querySelector(".ov"))render()}}}catch(e){if((n||0)<3)setTimeout(function(){loadFav((n||0)+1)},2500*((n||0)+1))}}
 /* ---------- wire tab ---------- */
@@ -1980,7 +1980,7 @@ setInterval(function(){if(document.hidden||TAB!=="today"||document.querySelector
    3. Results in 3 pages, 4. Play home with three games, 5. simpler pick cards,
    6. no duplicates on Today, 7. calmer look; dotted help words fade after a week */
 var SCM=true;
-TABS=[["today","Today"],["picks","Picks"],["wire","Scores"],["arena","Game Room"],["record","Results"]];if(PUB)TABS=TABS.filter(function(t){return t[0]!=="arena"});
+TABS=[["today","Home"],["picks","Picks"],["wire","Scores"],["arena","Game Room"],["record","Results"]];if(PUB)TABS=TABS.filter(function(t){return t[0]!=="arena"});
 CHAPS=TABS.slice();
 try{if(!localStorage.getItem("cs-first"))localStorage.setItem("cs-first",String(Date.now()))}catch(e){}
 function glQuiet(){try{if(localStorage.getItem("cs-gl-on")==="1")return false;var f=+localStorage.getItem("cs-first")||Date.now();return Date.now()-f>7*864e5}catch(e){return false}}
@@ -2456,7 +2456,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 
 /* v1312 (Scott, Sat 6:37-6:50 AM, his picks): Results leaves the tab bar. Its pages live in Picks (Picks · Record · Every Pick); Settings moves to a gear button; a News tab with a newspaper icon takes the last spot; Scores goes back to scores only. */
 ICON.news='<svg class="ia" viewBox="-1.5 -1.5 27 27" aria-hidden="true"><defs><linearGradient id="ia-news" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E7B8"></stop><stop offset="1" stop-color="#B8862C"></stop></linearGradient></defs><path fill="url(#ia-news)" fill-rule="evenodd" d="M3 3.5h15v16a1.5 1.5 0 0 0 3 0V8h1.5v11.5A3 3 0 0 1 19.5 22.5H5.5A2.5 2.5 0 0 1 3 20zM5.5 6h10v2.6h-10zM5.5 10.6h4.6v4.6H5.5zM11.6 10.6h3.9v1.3h-3.9zM11.6 13.2h3.9v1.3h-3.9zM5.5 17h10v1.3h-10z"/></svg>';
-TABS=[["today","Today"],["picks","Picks"],["wire","Scores"],["arena","Game Room"],["news","News"]];
+TABS=[["today","Home"],["picks","Picks"],["wire","Scores"],["arena","Game Room"],["news","News"]];
 /* v1427 (Scott OK Wed Dec 23 8:29 AM, option A step 2): My Bets gets its own tab where Picks was; Cover Story's picks stay one tap away (button on My Bets, "All picks" on Today) */
 function betsStory(){var ft="";try{ft=footer()}catch(e){}return storyHTML("My Bets",[["My Bets",(window.paBetsPage?window.paBetsPage():"")+ft,"s2 stw","bets","My Bets"]])}
 (function(){try{ICON.bets='<svg class="il" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>';if(!PUB){TABS=TABS.map(function(t){return t[0]==="picks"?["bets","My Bets"]:t});CHAPS=TABS.slice()}}catch(e){}})();
@@ -2986,3 +2986,8 @@ var t=0;function q(){clearTimeout(t);t=setTimeout(fix,60)}try{new MutationObserv
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var s=document.querySelector(".pasheet");if(!s)return;var x=[].filter.call(s.querySelectorAll("button"),function(b){return /^(Skip|Close|Done)$/i.test(b.textContent.trim())})[0];if(x){x.click()}else if(s.parentNode)s.parentNode.removeChild(s)});
 /* v1436 (Scott OK Wed Dec 23 3:35 PM): finished games on Every pick show the final score big and the start time small */
 (function(){function tag(){try{document.querySelectorAll(".wrow:not([data-fin])").forEach(function(r){var f=r.querySelector(".favl");r.setAttribute("data-fin",f&&/\bFinal\b/.test(f.textContent)?"1":"0")})}catch(e){}}var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;tag()})}).observe(document.documentElement,{childList:true,subtree:true});tag()})();
+
+/* v1437 (Scott OK Wed Dec 23 4:38 PM, option A): a favorite team's game gets a faded wash in that team's color, a thin gold edge, and the gold pennant beside the team's name (Today rows; pennant on Scores cards) */
+(function(){function lift(c){var m=/^#?([0-9a-f]{6})$/i.exec(c||"");if(!m)return"#8E7A3A";var n=parseInt(m[1],16),r=n>>16,g=n>>8&255,b=n&255,L=(.2126*r+.7152*g+.0722*b)/255;return L<.09?"color-mix(in srgb,"+c+" 45%,#5A6E9E)":c}
+ function run(){try{if(!window.csFavT)return;document.querySelectorAll(".fav:not([data-fv])").forEach(function(r){r.setAttribute("data-fv","1");var hit=null;[].some.call(r.querySelectorAll("svg[data-tm]"),function(sv){var t=String(sv.getAttribute("data-tm")).split(":");if(t.length===2&&window.csFavT(t[0],t[1])){hit=sv;return true}return false});if(!hit)return;var rc=hit.querySelector("rect"),col=rc&&rc.getAttribute("fill");r.style.setProperty("--fvc",lift(col));r.classList.add("fvA");var lh=r.classList.contains("lrow")&&r.querySelector(".lhl");if(lh){if(!lh.querySelector(".fvpn")){var t9=document.createElement("span");t9.className="fvtg";t9.innerHTML='<i class="fvpn" aria-hidden="true"></i>Your team';lh.appendChild(t9)}return}var nm=hit.nextElementSibling;if(nm&&!nm.querySelector(".fvpn")){var i=document.createElement("i");i.className="fvpn";i.setAttribute("role","img");i.setAttribute("aria-label","Your team");nm.appendChild(i)}})}catch(e){}}
+ var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;run()})}).observe(document.documentElement,{childList:true,subtree:true});run()})();

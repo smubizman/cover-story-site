@@ -6527,3 +6527,9 @@ details.csownd{margin-top:10px}details.csownd>summary{list-style:none;cursor:poi
 .wrow[data-fin="1"] .mid .stt.hA .hAt b,.wrow[data-fin="1"] .mid .stt .hAt b{font-size:12px!important;font-weight:600!important;opacity:.7;letter-spacing:0!important}
 .wrow[data-fin="1"] .mid .stt.hA{margin-top:2px!important}
 .wrow[data-fin="1"] .mid .stt.hA .hic{display:none!important}
+/* v1437: favorite-team rows: team-color wash, gold edge, gold pennant */
+html body .stin.tdA .tnr.fav.fvA,html body .stin.tdA .tnl .tnr.fav.fvA,html body .tnr.fav.fvA{background:linear-gradient(90deg,color-mix(in srgb,var(--fvc) 55%,transparent),color-mix(in srgb,var(--fvc) 14%,transparent) 70%,transparent)!important;box-shadow:inset 3px 0 #E8C76A!important}
+html.light body .stin.tdA .tnr.fav.fvA,html.light body .stin.tdA .tnl .tnr.fav.fvA,html.light body .tnr.fav.fvA{background:linear-gradient(90deg,color-mix(in srgb,var(--fvc) 24%,transparent),color-mix(in srgb,var(--fvc) 6%,transparent) 70%,transparent)!important}
+.fvpn{display:inline-block;width:10px;height:12px;margin-left:6px;vertical-align:-1px;background:#E8C76A;clip-path:polygon(0 0,100% 50%,0 100%);flex:none}
+html.light .fvpn{background:#B08A2E}
+.fvtg{display:inline-flex;align-items:center;gap:0;margin-left:8px;font-size:11px;font-weight:600;color:#F0DA98;letter-spacing:.01em}.fvtg .fvpn{margin:0 5px 0 0}html.light .fvtg{color:#7A5A12}

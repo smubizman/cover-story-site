@@ -2,10 +2,10 @@
  "about": "Things Scott approved that must never quietly disappear. tools/guard.js checks each one on a phone screen. Add a line whenever Scott approves a new feature or a fix. 'page' is the bottom-bar tab and the chip inside it; 'sel' is what must be on screen; 'min' how many at least; 'text' (optional) words that must appear in it. Optional keys: 'absent': true means the item must NOT be on screen; 'optional': true means it only counts when today's data has it (missing is fine); 'code' is a pattern that must stay in app.js (for rules you can't see on screen).",
  "items": [
   {
-   "name": "Bottom bar: Today, My Bets, Scores, Game Room, News (v1427; Picks was here before, now reached from My Bets and Today)",
+   "name": "Bottom bar: Home, My Bets, Scores, Game Room, News (v1437; was Today until Dec 23)",
    "page": "",
    "sel": "nav",
-   "text": "Today[\\s\\S]*My Bets[\\s\\S]*Scores[\\s\\S]*Game Room[\\s\\S]*News"
+   "text": "Home[\\s\\S]*My Bets[\\s\\S]*Scores[\\s\\S]*Game Room[\\s\\S]*News"
   },
   {
    "name": "Search button in the header",
@@ -788,6 +788,16 @@
    "name": "First-open tour explains Ride CS / Fade CS and play money (v1436)",
    "file": "app.js",
    "code": "Tap Ride CS to go with it or Fade CS to go against it"
+  },
+  {
+   "name": "Favorite-team rows: team-color wash, gold edge, gold pennant; Scores cards say 'Your team' (v1437)",
+   "file": "app.css",
+   "code": "\\.tnr\\.fav\\.fvA\\{background:linear-gradient"
+  },
+  {
+   "name": "Bottom tab is named Home (Today stays as the first chip) (v1437)",
+   "file": "app.js",
+   "code": "TABS=\\[\\[\"today\",\"Home\"\\]"
   }
  ]
 }

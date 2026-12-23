@@ -9,12 +9,13 @@ Updated Wed Dec 23 2026, 9:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1436 (Dec 23). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1437 (Dec 23). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
+  - v1437 (Dec 23, Scott OK 4:38 PM, option A): favorite-team games get a faded wash in that team's color, a thin gold edge and the gold pennant by the name (Today rows); Scores cards say "Your team" in the header; bottom tab renamed Home (Today stays as the first chip).
   - v1436 (Dec 23, Scott OK 3:35 PM "go on all of them"): CFP late entry (pick games that have not started; each quarterfinal locks at its ESPN kickoff; picks made before the first kickoff stay locked); CFP results also fill from ESPN finals (Texas 44, Boise State 18 was missing); first-open tour explains Ride CS and Fade CS and play money; a new player sees "Cover Story is down $X since Nov 28. Your turn." instead of "You lead"; owner code behind an "Owner sign-in" link; Every pick finals show the score big; the backup live-score job (live-scores.yml) starts its next run itself 9 AM to 1 AM Central.
   - v1435 (Dec 23, new-user walkthrough): Follow on Scores fixed (a local "var gk" hid gk() in the tap handler); Game Room badge chip counts only earned badges; Today scoreboard and My Bets race show money riding on open bets; ★ no longer deleted mid-text ("(★★★ Pick)", By Stars, no glued "$10,000on"); "No Top Picks today" wording; Escape closes the bet sheet; started-game pop-up says picks are closed; live cards on Scores give names more room.
   - v1434 (Dec 23): phone tab buttons spread across the whole bar (side safe-area padding was squeezing them left on Scott's phone).
