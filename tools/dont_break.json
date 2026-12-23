@@ -693,6 +693,11 @@
    "name": "Picks folded into Today: Today page chips Today, Picks, Record, Every Pick; links to Picks open Today's Picks chapter (v1429)",
    "file": "app.js",
    "code": "picksStory=function\\(\\)\\{if\\(!STWANT\\)STWANT=\"picks\";TAB=\"today\""
+  },
+  {
+   "name": "Phones: Today tab row sits below the bankroll pill, gear and search, at the top and while sticky (v1430)",
+   "file": "app.css",
+   "code": "\\.app\\.stmode \\.stbar\\{margin-top:16px!important;padding-top:21px!important"
   }
  ]
 }

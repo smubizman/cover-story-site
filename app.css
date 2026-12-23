@@ -6493,3 +6493,5 @@ html body .mbfrr .n{width:16px;color:#A7B0BF}html body .mbfrr .nm{flex:1;min-wid
 html body .mbfrr .ct{color:#A7B0BF;font-weight:500;font-size:12px}
 html body .mbfrr b.up{color:#5FD3A0}html body .mbfrr b.dn{color:#F08A8A}
 html body .mbpage .tdsb .tdsb-wk,html body .mbpage .tdsb .tdsb-ld{display:none}
+/* v1430 (Scott "go", Wed Dec 23 10:03 AM): on phones the Today tab row (Today, Picks, Record, Every Pick) sits below the bankroll pill, gear and search, both at the top and when it sticks while scrolling */
+@media (max-width:760px){.app.stmode .stbar{margin-top:16px!important;padding-top:21px!important;top:calc(env(safe-area-inset-top,0px) + 41px)!important}}
