@@ -638,6 +638,16 @@
    "name": "Team records on Today's games, same style as Scores (v1420)",
    "file": "app.js",
    "code": "trow=function\\(ab,c,nm,sc,lo,st,sd\\)"
+  },
+  {
+   "name": "Games without our side get both pick buttons from the market line; started games say picks are closed (v1421)",
+   "file": "app.js",
+   "code": "Picks close when the game starts"
+  },
+  {
+   "name": "Bets on no-side games grade from the final score (v1421)",
+   "file": "app.js",
+   "code": "b.side===\"a\"\\|\\|b.side===\"h\""
   }
  ]
 }
