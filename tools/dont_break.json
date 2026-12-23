@@ -420,9 +420,9 @@
    "code": "function topLine\\(C\\)"
   },
   {
-   "name": "Today: Picks section shows Top Picks with their reason and the You vs Cover Story score (v1377)",
+   "name": "Today: Picks section shows Top Picks with their reason and the You vs Cover Story score (v1377) — from v1426 the score sits at the top of Today (.tdsb) and the lower strip is hidden",
    "page": "today",
-   "sel": ".hsxp .pasb",
+   "sel": ".tdsb, .hsxp .pasb",
    "min": 1
   },
   {
@@ -668,6 +668,11 @@
    "name": "You vs Cover Story streak chip counts all settled picks (Play Along + Pick'em) and sits on one line (v1425)",
    "file": "app.js",
    "code": "window\\.csMyStreak=function"
+  },
+  {
+   "name": "Today opens on You vs Cover Story (scoreboard + this week) and games with our side get Ride CS / Fade CS, gold outline on our side, white check on yours (v1426)",
+   "file": "app.js",
+   "code": "window\\.paRideFade=function"
   }
  ]
 }
