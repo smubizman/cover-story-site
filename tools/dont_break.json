@@ -658,6 +658,11 @@
    "name": "Open Top Picks show Data checked (sources loaded at the last build) (v1423)",
    "file": "app.js",
    "code": "function pklData\\(sp\\)"
+  },
+  {
+   "name": "Picks and bets on games that left the board still grade from Recent picks (v1424)",
+   "file": "app.js",
+   "code": "function rpRes\\(sp,a,h,st\\)"
   }
  ]
 }
