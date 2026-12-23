@@ -1,6 +1,6 @@
 # Cover Story: current state (read this first in any new chat)
 
-Updated Wed Dec 23 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
+Updated Wed Dec 23 2026, 9:05 AM CT, by Scott's pinned Cover Story chat.
 
 ## Who changes what
 - Only Scott's pinned Cover Story chat changes the website code (app.js, app.css, index.html), the rulebook (dashboard record code/addenda), betting rules and scheduled tasks (rule A181).
@@ -9,12 +9,13 @@ Updated Wed Dec 23 2026, 8:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1426 (Dec 23). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1427 (Dec 23). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
+  - v1427 (Dec 23, option A step 2 of 3, Scott OK 8:29 AM): My Bets is its own tab (bar: Today, My Bets, Scores, Game Room, News). Picks left the bar; it is reached from the "Cover Story's picks" button on My Bets and "All picks" on Today. Every bet is tagged With CS / Faded CS; settled bets graded from Recent picks show the final score. guard.js and tab_sweep.js reach Picks through its tab link. Next: step 3 weekly race + friends board.
   - v1426 (Dec 23, option A step 1 of 3, Scott OK 7:56 AM): Today opens on a You vs Cover Story scoreboard (bankrolls, this week's records, My bets); games with our side get Ride CS (gold) / Fade CS (white) buttons that open the Play Along sheet; our side has a gold outline + CS tag, your side a white check. Mockup: Visual Refresh canvas, artboard Matchup. Next: step 2 My Bets tab, step 3 weekly race + friends board.
   - v1425 (Dec 23): You vs Cover Story streak chip counts all settled picks and fits on one line.
   - v1424 (Dec 22): picks and Play Along bets on games that left the board (graded card removed, no picks row) grade from dash/recentPicks; fixed Bradley +5 stuck on "Waiting on a grade".
