@@ -6513,3 +6513,6 @@ html #tabs.tabs button svg.il{box-shadow:none!important;border:0!important}
 html.light #tabs.tabs button:not([aria-selected=true]) svg.il{color:#5A6580!important;stroke:#5A6580!important}
 
 @media (max-width:899px){html.light #tabs.tabs{box-shadow:0 -8px 22px rgba(2,8,20,.18),inset 0 1px #fff!important}}
+/* v1435: live game cards on Scores give the team names more room (names were cut mid-word: "New Mexic"); a single live card uses the full width */
+.lfeat .bug{grid-template-columns:minmax(62px,1fr) auto minmax(62px,1fr)!important}
+.hscr>.lfeat:only-child{max-width:100%!important;flex:1 1 100%!important}

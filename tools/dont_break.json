@@ -642,7 +642,7 @@
   {
    "name": "Games without our side get both pick buttons from the market line; started games say picks are closed (v1421)",
    "file": "app.js",
-   "code": "Picks close when the game starts"
+   "code": "This game has started, so picks are closed"
   },
   {
    "name": "Bets on no-side games grade from the final score (v1421)",
@@ -723,6 +723,41 @@
    "name": "Phones: the five tab buttons spread across the whole bar (no side safe-area padding pushing them left) (v1434)",
    "file": "app.css",
    "code": "padding:6px 8px calc\\(env\\(safe-area-inset-bottom,0px\\) \\+ 6px\\) 8px!important"
+  },
+  {
+   "name": "Scores: Follow works (a local 'var gk' no longer hides the gk() function in the tap handler) (v1435)",
+   "file": "app.js",
+   "code": "var gkP=String\\(el\\.getAttribute\\(\"data-k\"\\)"
+  },
+  {
+   "name": "Game Room: badge chip counts only badges you've earned (v1435)",
+   "file": "app.js",
+   "code": "var got=x&&\\(x\\.earned===true"
+  },
+  {
+   "name": "Today scoreboard and My Bets race say how much is riding on open bets before any finish (v1435)",
+   "file": "app.js",
+   "code": "riding on open bets"
+  },
+  {
+   "name": "Stars in the middle of text are no longer deleted ('(★★★ Pick)', By Stars, '1★ $50'), and no glued words like '$10,000on' (v1435)",
+   "file": "app.js",
+   "code": "EMO=/\\(\\?:\\^\\\\s\\*\\\\u\\{2605\\}"
+  },
+  {
+   "name": "Picks: 'No Top Picks today' (not 'No Top Picks Picks Today') (v1435)",
+   "file": "app.js",
+   "code": "\\[/Buy List \\[Pp\\]icks/g,\"Top Picks\"\\]"
+  },
+  {
+   "name": "Escape closes the Play Along bet sheet (v1435)",
+   "file": "app.js",
+   "code": "Escape closes the Play Along bet sheet"
+  },
+  {
+   "name": "Scores live cards: team-name columns 62px+, lone live card full width (v1435)",
+   "file": "app.css",
+   "code": "\\.lfeat \\.bug\\{grid-template-columns:minmax\\(62px,1fr\\)"
   }
  ]
 }

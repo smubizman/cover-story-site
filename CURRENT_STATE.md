@@ -9,12 +9,13 @@ Updated Wed Dec 23 2026, 9:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1434 (Dec 23). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1435 (Dec 23). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
+  - v1435 (Dec 23, new-user walkthrough): Follow on Scores fixed (a local "var gk" hid gk() in the tap handler); Game Room badge chip counts only earned badges; Today scoreboard and My Bets race show money riding on open bets; ★ no longer deleted mid-text ("(★★★ Pick)", By Stars, no glued "$10,000on"); "No Top Picks today" wording; Escape closes the bet sheet; started-game pop-up says picks are closed; live cards on Scores give names more room.
   - v1434 (Dec 23): phone tab buttons spread across the whole bar (side safe-area padding was squeezing them left on Scott's phone).
   - v1433 (Dec 23): on phones the tab bar sits flush on the bottom edge (solid behind the home bar, rounded top corners) instead of floating with page showing underneath.
   - v1432 (Dec 23, Scott OK 11:17 AM): tab bar is a floating dock (raised panel, soft shadow) with a lit gold button for the current tab that presses down on tap, phone and computer, dark and light; Game Room chip "Bracket" renamed "March Madness" (code still keys on "Bracket").
