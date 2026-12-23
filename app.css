@@ -6516,3 +6516,14 @@ html.light #tabs.tabs button:not([aria-selected=true]) svg.il{color:#5A6580!impo
 /* v1435: live game cards on Scores give the team names more room (names were cut mid-word: "New Mexic"); a single live card uses the full width */
 .lfeat .bug{grid-template-columns:minmax(62px,1fr) auto minmax(62px,1fr)!important}
 .hscr>.lfeat:only-child{max-width:100%!important;flex:1 1 100%!important}
+/* v1436: CFP late-entry note */
+.cflate{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:rgba(232,199,106,.12);border:1px solid rgba(232,199,106,.45);margin:0 0 10px}
+.cflate b{color:#F0DA98;font-size:15px}.cflate span{color:#C9D4E5;font-size:13px;line-height:1.45}
+html.light .cflate b{color:#7A5A12}html.light .cflate span{color:#3B4A63}
+/* v1436: small "Owner sign-in" link in Settings */
+details.csownd{margin-top:10px}details.csownd>summary{list-style:none;cursor:pointer;font-size:12px;color:#8E9BB8;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}details.csownd>summary::-webkit-details-marker{display:none}html.light details.csownd>summary{color:#5A6580}
+/* v1436: Every pick finals: score big, start time small */
+.wrow[data-fin="1"] .mid>b{font-size:30px!important;line-height:1.05!important;font-weight:800!important;letter-spacing:-.01em}
+.wrow[data-fin="1"] .mid .stt.hA .hAt b,.wrow[data-fin="1"] .mid .stt .hAt b{font-size:12px!important;font-weight:600!important;opacity:.7;letter-spacing:0!important}
+.wrow[data-fin="1"] .mid .stt.hA{margin-top:2px!important}
+.wrow[data-fin="1"] .mid .stt.hA .hic{display:none!important}

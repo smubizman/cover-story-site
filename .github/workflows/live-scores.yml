@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: live-scores
   cancel-in-progress: false
@@ -34,3 +35,16 @@ jobs:
             fi
             sleep 180
           done
+      # v1436 (Scott OK Wed Dec 23 3:35 PM): GitHub starts scheduled runs hours late, so during game hours
+      # (runs started 9 AM to 1 AM Central, so scores are live from about 10 AM) each run starts the next one itself. Overnight it waits for the schedule.
+      - name: Start the next run during game hours
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          h=$(TZ=America/Chicago date +%H)
+          if [ "$h" -ge 9 ] || [ "$h" -lt 1 ]; then
+            gh workflow run live-scores.yml --repo "${{ github.repository }}" --ref main || echo "could not start the next run"
+          else
+            echo "overnight: leaving it to the schedule"
+          fi

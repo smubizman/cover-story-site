@@ -758,6 +758,36 @@
    "name": "Scores live cards: team-name columns 62px+, lone live card full width (v1435)",
    "file": "app.css",
    "code": "\\.lfeat \\.bug\\{grid-template-columns:minmax\\(62px,1fr\\)"
+  },
+  {
+   "name": "CFP late entry: after the first kickoff, anyone can pick games that haven't started; each quarterfinal locks at its kickoff (v1436)",
+   "file": "app.js",
+   "code": "function cfOpen\\(k\\)"
+  },
+  {
+   "name": "CFP results also fill from ESPN finals and confirmed results (Texas 44, Boise State 18) (v1436)",
+   "file": "app.js",
+   "code": "\"251\\|68\":\\{w:\"251\""
+  },
+  {
+   "name": "Game Room: a new player with no bets sees 'Cover Story is down $X since Nov 28. Your turn.' (v1436)",
+   "file": "app.js",
+   "code": "since Nov 28\\. Your turn\\."
+  },
+  {
+   "name": "Settings: owner code sits behind a small 'Owner sign-in' link (v1436)",
+   "file": "app.js",
+   "code": "<summary>Owner sign-in</summary>"
+  },
+  {
+   "name": "Every pick: finished games show the score big and the start time small (v1436)",
+   "file": "app.css",
+   "code": "\\.wrow\\[data-fin=\"1\"\\] \\.mid>b\\{font-size:30px"
+  },
+  {
+   "name": "First-open tour explains Ride CS / Fade CS and play money (v1436)",
+   "file": "app.js",
+   "code": "Tap Ride CS to go with it or Fade CS to go against it"
   }
  ]
 }
