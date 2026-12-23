@@ -107,7 +107,7 @@
   },
   {
    "name": "Game Room: March Madness bracket slots",
-   "page": "arena|Bracket",
+   "page": "arena|March Madness",
    "sel": ".mmslot"
   },
   {
@@ -703,6 +703,16 @@
    "name": "Brackets (NFL, CFP, March Madness) keep their sideways scroll after each pick, so picking a later round doesn't jump back to round 1 (v1431)",
    "file": "app.js",
    "code": "box\\.innerHTML=nfInner\\(\\);\\[\\]\\.forEach\\.call\\(box\\.querySelectorAll\\(\"\\.mmbw\"\\)"
+  },
+  {
+   "name": "Tab bar is a floating dock with a lit gold button for the tab you're on (option A, v1432)",
+   "file": "app.css",
+   "code": "html #tabs\\.tabs button\\[aria-selected=true\\]\\{background:linear-gradient\\(#F6DC8E,#D9AE4E\\)"
+  },
+  {
+   "name": "Game Room's March Madness chip reads 'March Madness', not 'Bracket' (v1432)",
+   "file": "app.js",
+   "code": "<span>March Madness</span>"
   }
  ]
 }
