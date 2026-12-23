@@ -683,6 +683,11 @@
    "name": "Settled bets graded from Recent picks show the final score (v1427)",
    "file": "app.js",
    "code": "window\\.csRpScore=function"
+  },
+  {
+   "name": "My Bets: weekly race vs Cover Story (resets Monday), last-night line, Beat the Model weeks, friends ranked vs the model (v1428)",
+   "file": "app.js",
+   "code": "window\\.paRace=function"
   }
  ]
 }

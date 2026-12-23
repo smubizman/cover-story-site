@@ -6470,3 +6470,26 @@ html body .mbtag{display:inline-block;margin-left:8px;font:700 9px/1 var(--sys,I
 html body .mbtag.with{background:#E6C877;color:#0B2340}
 html body .mbtag.vs{color:#F3F5F9;box-shadow:inset 0 0 0 1px rgba(243,245,249,.6)}
 html body .mbph .mbsub{font:600 13px/1.3 var(--sys,Inter,system-ui,sans-serif);color:#A7B0BF}
+
+/* v1428 (option A step 3): weekly race and friends vs the model on My Bets */
+html body .mbrace{background:rgba(16,28,58,.92);border:1px solid #26385F;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+html body .mbrh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+html body .mbrh b{font:700 16px/1.3 var(--sys,Inter,system-ui,sans-serif);color:#F3F5F9}
+html body .mbrh small,html body .mbln small{font:600 11px/1 var(--sys,Inter,system-ui,sans-serif);color:#A7B0BF;text-transform:uppercase;letter-spacing:.06em}
+html body .mbrw{display:flex;justify-content:space-between;gap:8px;font:600 13px/1.3 var(--sys,Inter,system-ui,sans-serif);color:#F3F5F9}
+html body .mbrw .gd{color:#E6C877}html body .mbrw em{font-style:normal}html body .mbrw em.up{color:#5FD3A0}html body .mbrw em.dn{color:#F08A8A}
+html body .mbrace .tdsb-bar{height:5px;border-radius:99px;background:#D4B15A;overflow:hidden;display:flex}
+html body .mbrace .tdsb-bar span:first-child{background:#E9EDF3;display:block}
+html body .mbrn{margin:0;font:500 12px/1.4 var(--sys,Inter,system-ui,sans-serif);color:#A7B0BF}html body .mbrn b{color:#E6C877}
+html body .mbln{display:flex;flex-direction:column;gap:4px;border-top:1px solid #22345A;padding-top:8px}
+html body .mbln span{font:600 13px/1.4 var(--sys,Inter,system-ui,sans-serif);color:#E9EDF3}
+html body .mbfr{background:rgba(16,28,58,.92);border:1px solid #26385F;border-radius:18px;padding:12px 14px}
+html body .mbfr h4{margin:0 0 4px;font:700 14px/1.3 var(--sys,Inter,system-ui,sans-serif);color:#E6C877;display:flex;justify-content:space-between;gap:8px}
+html body .mbfr h4 small{font:600 11px/1.3 var(--sys,Inter,system-ui,sans-serif);color:#A7B0BF}
+html body .mbfrr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #22345A;font:600 13px/1.2 var(--sys,Inter,system-ui,sans-serif);color:#E9EDF3}
+html body .mbfrr:first-of-type{border-top:0}
+html body .mbfrr.me .nm{color:#fff;font-weight:800}
+html body .mbfrr .n{width:16px;color:#A7B0BF}html body .mbfrr .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .mbfrr .ct{color:#A7B0BF;font-weight:500;font-size:12px}
+html body .mbfrr b.up{color:#5FD3A0}html body .mbfrr b.dn{color:#F08A8A}
+html body .mbpage .tdsb .tdsb-wk,html body .mbpage .tdsb .tdsb-ld{display:none}
