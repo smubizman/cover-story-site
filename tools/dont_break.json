@@ -843,6 +843,16 @@
    "name": "Sideways phone in computer layout keeps clear of side status strips (v1440)",
    "file": "app.css",
    "code": "keep it clear of the side status strips"
+  },
+  {
+   "name": "Narrow live score cards (sideways phone): clock drops under the scores so scores never sit on names (v1441)",
+   "file": "app.css",
+   "code": "the clock drops under the scores"
+  },
+  {
+   "name": "Computer layout: top-right search, gear and bankroll pill clear a side status strip (v1441)",
+   "file": "app.css",
+   "code": "#srchb\\{right:calc\\(28px \\+ env\\(safe-area-inset-right"
   }
  ]
 }
