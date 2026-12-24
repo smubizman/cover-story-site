@@ -873,6 +873,11 @@
    "name": "No red dot on the News tab (Scott, Dec 23, v1442)",
    "file": "app.js",
    "code": "no red dot on the News tab"
+  },
+  {
+   "name": "Game Room: CFP, NFL and March Madness chips folded into Brackets; Brackets stays lit inside them (Scott, Dec 23, v1443)",
+   "file": "app.js",
+   "code": "Only Brackets shows now"
   }
  ]
 }

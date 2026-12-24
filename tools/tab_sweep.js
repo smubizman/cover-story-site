@@ -80,7 +80,8 @@ const dir = path.resolve(process.argv[2] || '.'), dev = process.argv[3] || 'phon
     await scan((label[t] || t) + (chips[0] ? ' › ' + chips[0] : ''));
     for (let i = 1; i < chips.length; i++) {
       const bt = await p.$$('.stm button');
-      await bt[i].click();
+      /* v1443: Game Room hides the CFP, NFL and March Madness chips (they open from Brackets); click hidden chips in the page so their chapters are still checked */
+      if (await bt[i].evaluate(x => x.offsetParent === null)) await bt[i].evaluate(x => x.click()); else await bt[i].click();
       await p.evaluate(() => window.scrollTo(0, 0));
       await scan((label[t] || t) + ' › ' + chips[i]);
     }

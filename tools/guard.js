@@ -26,7 +26,7 @@ const list = JSON.parse(fs.readFileSync(process.argv[3] || path.join(__dirname, 
     const [tab, chip] = page.split('|');
     await p.evaluate(t => { /* v1427: a page that left the bar (Picks) is reached by any tab link, e.g. Cover Story's picks on My Bets */ const q = `nav [data-tab="${t}"]`; let x = document.querySelector(q) || document.querySelector(`[data-act="tab"][data-tab="${t}"]`); if (!x) { const b = document.querySelector('nav [data-tab="bets"]') || document.querySelector('nav [data-tab="today"]'); if (b) b.click(); x = document.querySelector(`[data-act="tab"][data-tab="${t}"]`); } x.click(); }, tab); await p.waitForTimeout(500);
     if (chip) {
-      const ok = await p.evaluate(ch => { const x = [...document.querySelectorAll('.stm button')].find(b => b.offsetParent && b.innerText.trim() === ch); if (x) x.click(); return !!x; }, chip);
+      const ok = await p.evaluate(ch => { const all = [...document.querySelectorAll('.stm button')], x = all.find(b => b.offsetParent && b.innerText.trim() === ch) || all.find(b => b.textContent.trim() === ch); /* v1443: CFP, NFL and March Madness chips are hidden in Game Room (opened from Brackets) */ if (x) x.click(); return !!x; }, chip);
       if (!ok) throw new Error('no "' + chip + '" button');
       await p.waitForTimeout(500);
     }
