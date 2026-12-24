@@ -903,6 +903,16 @@
    "name": "Futures and NFL bracket saves sync across devices (v1448)",
    "file": "app.js",
    "code": "\"cs-fut-v1\",\"cs-nfl26b\"]"
+  },
+  {
+   "name": "Futures prices refresh daily: app prefers dash/futures from data.json when newer than futures.json (A206, v1449)",
+   "file": "app.js",
+   "code": "use it when it is newer than futures.json"
+  },
+  {
+   "name": "Site data builder publishes dash/futures (A206)",
+   "file": "tools/make_data.py",
+   "code": "\"myGames\", \"futures\"]"
   }
  ]
 }

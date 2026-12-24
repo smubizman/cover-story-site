@@ -17,7 +17,7 @@ owner's RSA public key. No passcode or private key is ever needed here.
 import json, os, re, sys, glob, datetime, base64, subprocess
 
 DASH_ALLOW = ["header", "buyStrip", "nextPicks", "radar", "recentPicks", "scorecard",
-              "sportStatus", "stories", "apSummary", "power", "health", "bargain", "spicy", "fantasy", "pretend", "myGames"]
+              "sportStatus", "stories", "apSummary", "power", "health", "bargain", "spicy", "fantasy", "pretend", "myGames", "futures"]  # futures: v1448 Game Room Futures board (prices + Cover Story tickets)
 HEADER_KEEP = ["footer", "updated", "weekOf"]
 DROP_KEYS = re.compile(r"^(mine|bet|bets|betsNet|betsStaked|betsTip|stake|stakeAmt|toWin|toWinAmt|paid|paidC|amt|own|"
                        r"bankroll|bankrollTip|change|changeUp|history0|allTime|allTimeUp|week|weekUp|weekNote|weekCount|"

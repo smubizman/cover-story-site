@@ -1,14 +1,29 @@
 """Futures board data for Game Room (v1448, Scott OK Thu Dec 24 2026 2:00 AM).
-Usage: python3 tools/make_futures.py RAW.json   (RAW = Odds API outright prices pulled by the caller)
+Usage: python3 tools/make_futures.py RAW.json [RAW2.json ...] [--experts EXPERTS.json] [--old PREV.json] [--out OUT.json]
+  RAW = prices from tools/odds_futures.py and tools/kalshi_awards.py merged; PREV = last saved board (keeps Cover Story's
+  tickets and settled results); default old/out = futures.json at the site root.
 Writes futures.json at the site root: each market's teams with price, fair chance (bookmaker cut
 removed), Cover Story's chance where we have a model (NFL: simulate the projected bracket with the
 same ratings the NFL bracket uses), and Cover Story's own play-money futures tickets (kept across runs).
 Never prints or stores API keys."""
 import json, math, random, re, sys, os, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-raw = json.load(open(sys.argv[1]))
-OUT = os.path.join(ROOT, 'futures.json')
-old = json.load(open(OUT)) if os.path.exists(OUT) else {}
+args = sys.argv[1:]
+def opt(name):
+    if name in args:
+        i = args.index(name); v = args[i+1]; del args[i:i+2]; return v
+    return None
+OUT = opt('--out') or os.path.join(ROOT, 'futures.json')
+OLD = opt('--old') or OUT
+EXPF = opt('--experts')
+raw = {}
+for a in args: raw.update(json.load(open(a)))
+def unwrap(d):
+    while isinstance(d, dict) and ('json' in d or 'data' in d) and 'markets' not in d:
+        d = d.get('json', d.get('data'))
+    return d
+old = unwrap(json.load(open(OLD))) if os.path.exists(OLD) else {}
+old = old if isinstance(old, dict) else {}
 now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 def implied(p): return 100/(p+100) if p > 0 else -p/(-p+100)
@@ -58,6 +73,8 @@ for sp, m in raw.items():
     R.sort(key=lambda x: -x['fair'])
     mk[sp] = {'title': m['title'], 'book': m['book'], 'ends': m['ends'], 'cut': round(tot-1, 3), 'rows': R}
 
+for sp, m in (old.get('markets') or {}).items():
+    if sp not in mk and m.get('rows'): mk[sp] = m  # a source missed this run: keep yesterday's prices
 if 'nfl' in mk and NFP:
     sim = nfl_sim()
     for x in mk['nfl']['rows']:
@@ -72,13 +89,14 @@ if 'nfl' in mk and not any(t['sp'] == 'nfl' for t in cs):
         cs.append({'id': 'cs-nfl-'+x.get('a', x['n']), 'sp': 'nfl', 'n': x['n'], 'p': x['p'], 'f': x['fair'], 'amt': 100, 'at': now})
 
 # Awards: Cover Story has no model, so it backs the expert consensus pick ($100), labeled as such (Scott OK Dec 24 2:05 AM)
-EXP = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else {}
+EXP = json.load(open(EXPF)) if EXPF else {}
 for sp, e in EXP.items():
     if sp in mk and not any(t['sp'] == sp for t in cs):
         r = next((x for x in mk[sp]['rows'] if x['n'] == e['n']), None)
         if r: cs.append({'id': 'cs-'+sp, 'sp': sp, 'n': r['n'], 'p': r['p'], 'f': r['fair'], 'amt': 100, 'at': now, 'why': e['why']})
 for sp, e in EXP.items():
     if sp in mk: mk[sp]['why'] = e['why']
+for t in cs: t['usd'] = t['amt']  # the website data builder drops fields named "amt"
 out = {'at': now, 'markets': mk, 'cs': cs, 'won': old.get('won', {}),
        'note': 'Prices from ' + ', '.join(sorted(set(m['book'] for m in mk.values()))) + '. Fair chance removes the bookmaker cut.'}
 json.dump(out, open(OUT, 'w'), separators=(',', ':'))
