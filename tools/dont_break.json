@@ -888,6 +888,11 @@
    "name": "NFL bracket: 1 seed starts in the Divisional column vs 'Lowest seed left', no Wild Card to Divisional lines, reseeding note from the start (v1445)",
    "file": "app.js",
    "code": "The 1 seed now starts in the Divisional column"
+  },
+  {
+   "name": "NFL bracket rounds stacked top to bottom, no side-by-side lines (v1446)",
+   "file": "app.css",
+   "code": "the NFL bracket stacks its rounds top to bottom"
   }
  ]
 }

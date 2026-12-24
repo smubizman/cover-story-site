@@ -6578,3 +6578,12 @@ html body .stbar .stm button.hbon,html body .stbar .stm button.hbon *{color:#0B2
 html.light .nfrs b{color:#8A6516}
 /* v1445: NFL reseeds, so no connector lines from Wild Card games to Divisional games */
 .nfrs2 .r1 .mmpair::after,.nfrs2 .r2 .mmslot::before{display:none!important}
+/* v1446 (Scott 1:00 AM, still confusing side by side): the NFL bracket stacks its rounds top to bottom (Wild Card, then Divisional, then the conference title), so no team sits next to a game it does not play */
+.nfrs2.mmbw{overflow:visible!important;scroll-snap-type:none!important}
+.nfrs2 .mmbx{display:flex!important;flex-direction:column!important;gap:22px!important;width:auto!important}
+.nfrs2 .mmbc{width:auto!important}
+.nfrs2 .mmbs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;flex:none!important}
+.nfrs2 .mmpair,.nfrs2 .mmslot{flex:none!important}
+.nfrs2 .mmslot{padding:0!important}
+.nfrs2 .mmpair::after,.nfrs2 .mmslot::before,.nfrs2 .mmpair::before,.nfrs2 .mmslot::after{display:none!important}
+.nfrs2 .mmrh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
