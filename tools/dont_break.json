@@ -817,7 +817,17 @@
   {
    "name": "Phone tab bar stops at the app edge beside a side system bar and follows the real bottom of the visible screen (iPhone Duo) (v1438)",
    "file": "app.js",
-   "code": "keep the tab bar on the bottom edge of what is actually visible"
+   "code": "measure where the bar really is"
+  },
+  {
+   "name": "Settled Pick'em rows show the final score (also for games that left the board) and covered/missed by how much (v1439)",
+   "file": "app.js",
+   "code": "var mg=function\\(c,res\\)"
+  },
+  {
+   "name": "Phone tab bar: measured correction, moves only so its bottom meets the visible bottom, never off screen; footer shows screen sizes (v1439)",
+   "file": "app.js",
+   "code": "measure where the bar really is"
   }
  ]
 }
