@@ -331,7 +331,7 @@
   },
   {
    "name": "My Teams follow the sign-in online (cs-fav-v1 synced) (v1361)",
-   "code": "function isSafe\\(k\\)\\{return k===\"cs-fav-v1\""
+   "code": "function isMir\\(k\\)\\{return k===\"cs-fav-v1\""
   },
   {
    "name": "No sign-in renewal while the app is in the background (v1363)",
@@ -902,7 +902,7 @@
   {
    "name": "Futures and NFL bracket saves sync across devices (v1448)",
    "file": "app.js",
-   "code": "\"cs-fut-v1\",\"cs-nfl26b\"]"
+   "code": "\"cs-fut-v1\",\"cs-nfl26b\"[,\\]]"
   },
   {
    "name": "Futures prices refresh daily: app prefers dash/futures from data.json when newer than futures.json (A206, v1449)",
@@ -918,6 +918,26 @@
    "name": "Computer: top tab bar slides left instead of covering the bankroll pill on narrower windows; page never scrolls sideways (v1450)",
    "file": "app.js",
    "code": "slide the bar left so it ends just before the pill"
+  },
+  {
+   "name": "v1451 changes from phone and computer are combined, not overwritten",
+   "file": "app.js",
+   "code": "var MERGE=\\{\\n\"cs-pa-v1\":function\\(L,R\\)"
+  },
+  {
+   "name": "v1451 streak, pins, bet size, bankroll and badges sync too (kept private)",
+   "file": "app.js",
+   "code": "var CSPRIV=\\[\"cs-streak-v1\",\"cs-pin-v1\",\"cs-betpct-v1\",\"cs-bank-v1\""
+  },
+  {
+   "name": "v1451 sync checks again when the computer window comes to the front and every minute",
+   "file": "app.js",
+   "code": "setInterval\\(pullSoon,60000\\)"
+  },
+  {
+   "name": "v1451 a removed bet stays removed on the other device",
+   "file": "app.js",
+   "code": "o2\\.x\\[w\\.dataset\\.id\\]=new Date\\(\\)\\.toISOString\\(\\)"
   }
  ]
 }
