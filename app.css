@@ -6576,3 +6576,5 @@ html body .stbar .stm button.hbon,html body .stbar .stm button.hbon *{color:#0B2
 .nfrs{margin:10px 0 4px;padding:10px 12px;border-radius:12px;border:1px solid rgba(212,177,90,.55);background:rgba(212,177,90,.1);font-size:14px;line-height:1.4;color:inherit}
 .nfrs b{color:#E6C877}
 html.light .nfrs b{color:#8A6516}
+/* v1445: NFL reseeds, so no connector lines from Wild Card games to Divisional games */
+.nfrs2 .r1 .mmpair::after,.nfrs2 .r2 .mmslot::before{display:none!important}

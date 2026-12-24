@@ -883,6 +883,11 @@
    "name": "NFL bracket: reseeding note and 'N more picks to fill' while Wild Card picks are missing (v1444)",
    "file": "app.js",
    "code": "the NFL reseeds, so Divisional games appear only once all 3 Wild Card games are picked"
+  },
+  {
+   "name": "NFL bracket: 1 seed starts in the Divisional column vs 'Lowest seed left', no Wild Card to Divisional lines, reseeding note from the start (v1445)",
+   "file": "app.js",
+   "code": "The 1 seed now starts in the Divisional column"
   }
  ]
 }
