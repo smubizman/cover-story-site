@@ -9,12 +9,13 @@ Updated Wed Dec 23 2026, 9:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1446 (Dec 24). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1447 (Dec 24). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
+  - v1447 (Dec 24, Scott 1:24 AM: make it look like the other brackets): the NFL bracket is a real bracket again (sideways rounds with lines). Wild Card games are placed by your picks: the 1 seed's bye pairs with the game whose winner is the lowest seed left (unpicked games count the higher seed), the other two games pair up, so games can swap places as you pick and the lines are always true. Replaces the v1445 layout and v1446 stacking.
   - v1446 (Dec 24, Scott 1:00 AM: side-by-side still looked like fixed matchups): the NFL bracket stacks its rounds top to bottom (Wild Card, Divisional, conference title), games in a grid, no connector lines; fine print says changing a Wild Card pick clears later picks that no longer fit.
   - v1445 (Dec 24, Scott 12:33 AM: the 1 seed sat above the 2 v 7 game, so it looked like the Bills play that winner): the 1 seed's bye card left the Wild Card column; the 1 seed starts in the Divisional column against 'Lowest seed left' (the other game says 'Other two winners'); no connector lines from Wild Card to Divisional; the reseeding note shows from the start and names the 1 seed.
   - v1444 (Dec 24, Scott 12:03 AM: Broncos didn't move forward): the NFL bracket was right (the NFL reseeds; the 2 seed can never play the 1 seed in the Divisional round, and Divisional games appear only after all 3 Wild Card picks). Now a note above the bracket names the teams moving on and how many Wild Card picks are left, and empty Divisional slots say 'N more picks to fill'.

@@ -6587,3 +6587,7 @@ html.light .nfrs b{color:#8A6516}
 .nfrs2 .mmslot{padding:0!important}
 .nfrs2 .mmpair::after,.nfrs2 .mmslot::before,.nfrs2 .mmpair::before,.nfrs2 .mmslot::after{display:none!important}
 .nfrs2 .mmrh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+/* v1447: NFL bracket drawn like the other brackets; Wild Card games are paired (bye + game, game + game) with the usual bracket lines */
+html body .nfrb .r1 .mmpair:not(.solo)::after{top:25%!important;bottom:25%!important;height:auto!important;border:1.5px solid var(--gold)!important;border-left:0!important;border-radius:0 6px 6px 0!important;width:10px!important;right:-10px!important;opacity:.55}
+.nfrb .r1 .mmbs{justify-content:space-around}
+.nfrb .r1 .mmpair{gap:8px}

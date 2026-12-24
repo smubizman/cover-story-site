@@ -880,19 +880,14 @@
    "code": "Only Brackets shows now"
   },
   {
-   "name": "NFL bracket: reseeding note and 'N more picks to fill' while Wild Card picks are missing (v1444)",
+   "name": "NFL bracket: reseeding note while Wild Card picks are missing (v1444, wording v1447)",
    "file": "app.js",
-   "code": "the NFL reseeds, so Divisional games appear only once all 3 Wild Card games are picked"
+   "code": "The NFL reseeds: the "
   },
   {
-   "name": "NFL bracket: 1 seed starts in the Divisional column vs 'Lowest seed left', no Wild Card to Divisional lines, reseeding note from the start (v1445)",
+   "name": "NFL bracket drawn like the other brackets, Wild Card games placed by your picks so the lines stay true to reseeding (v1447)",
    "file": "app.js",
-   "code": "The 1 seed now starts in the Divisional column"
-  },
-  {
-   "name": "NFL bracket rounds stacked top to bottom, no side-by-side lines (v1446)",
-   "file": "app.css",
-   "code": "the NFL bracket stacks its rounds top to bottom"
+   "code": "drawn as a real bracket again, but the Wild Card games are ordered by your picks"
   }
  ]
 }
