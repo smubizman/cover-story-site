@@ -6639,3 +6639,13 @@ html body .nfrb .r1 .mmpair:not(.solo)::after{top:25%!important;bottom:25%!impor
 .ovl li.ovcs b{color:var(--gold)}
 /* v1450: computer view never scrolls sideways (Scores looked shifted left on Scott's computer) */
 @media (min-width:900px){html,body{overflow-x:clip}}
+
+/* v1452 (Scott OK Dec 24 10:47 AM, Team marks option A): team names and scores beside the team chips in a condensed sports font */
+html.v2 body .tnS-nm,html.v2 body .bgt>b,html.v2 body .z3n,html.v2 body .lnfn,html.v2 body .sb2n{font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-weight:700!important;letter-spacing:.01em;font-size:1.12em}
+html.v2 body .tnS-sc,html.v2 body .lnfr>b,html.v2 body .sb2s,html.v2 body .bgsc{font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-weight:700!important;font-variant-numeric:tabular-nums}
+/* v1452 matchup: points big, projection under */
+.ffvr>div .ffpt{grid-row:1/3;grid-column:2;align-self:center;display:flex;flex-direction:column;align-items:center;min-width:0;line-height:1.1}
+.ffvr>div:last-child .ffpt{grid-column:1}
+.ffvr>div .ffpt strong{font-size:17px;font-variant-numeric:tabular-nums}
+.ffvr>div .ffpt em{font-style:normal;font-size:10px;color:var(--mut);white-space:nowrap;text-transform:none;letter-spacing:0}
+.ffvr>div .ffpt:not(.on) strong{color:var(--mut)}

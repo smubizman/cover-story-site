@@ -938,6 +938,26 @@
    "name": "v1451 a removed bet stays removed on the other device",
    "file": "app.js",
    "code": "o2\\.x\\[w\\.dataset\\.id\\]=new Date\\(\\)\\.toISOString\\(\\)"
+  },
+  {
+   "name": "v1452 team chips in Jersey style (second color outlines chip and letters)",
+   "file": "app.js",
+   "code": "font-family=\"Graduate,Barlow Condensed"
+  },
+  {
+   "name": "v1452 team names beside chips in Barlow Condensed",
+   "file": "app.css",
+   "code": "html\\.v2 body \\.tnS-nm,html\\.v2 body \\.bgt>b"
+  },
+  {
+   "name": "v1452 fantasy matchup shows points with the projection under it",
+   "file": "app.js",
+   "code": "<em>proj \"\\+ffProj\\(w,id\\)"
+  },
+  {
+   "name": "v1452 My League opens on the side-by-side matchup",
+   "file": "app.js",
+   "code": "FFL=\"matchup\""
   }
  ]
 }
