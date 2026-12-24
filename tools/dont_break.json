@@ -958,6 +958,11 @@
    "name": "v1452 My League opens on the side-by-side matchup",
    "file": "app.js",
    "code": "FFL=\"matchup\""
+  },
+  {
+   "name": "v1453 Game Room/Today chip row stays below the top buttons on a sideways phone",
+   "file": "app.css",
+   "code": "@media \\(max-width:899\\.98px\\)\\{\\.app\\.stmode \\.stbar\\{margin-top:16px"
   }
  ]
 }
