@@ -913,6 +913,11 @@
    "name": "Site data builder publishes dash/futures (A206)",
    "file": "tools/make_data.py",
    "code": "\"myGames\", \"futures\"]"
+  },
+  {
+   "name": "Computer: top tab bar slides left instead of covering the bankroll pill on narrower windows; page never scrolls sideways (v1450)",
+   "file": "app.js",
+   "code": "slide the bar left so it ends just before the pill"
   }
  ]
 }
