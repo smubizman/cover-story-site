@@ -853,6 +853,26 @@
    "name": "Computer layout: top-right search, gear and bankroll pill clear a side status strip (v1441)",
    "file": "app.css",
    "code": "#srchb\\{right:calc\\(28px \\+ env\\(safe-area-inset-right"
+  },
+  {
+   "name": "Glossy look on tap-and-win pieces: active tab, Ride CS, selected chip, bankroll pill, badges (Scott OK Dec 23, v1442)",
+   "file": "app.css",
+   "code": "the logo's shine on things you tap or win"
+  },
+  {
+   "name": "Glossy team chips: top shine drawn inside each team chip (v1442)",
+   "file": "app.js",
+   "code": "v1442 glossy team chips"
+  },
+  {
+   "name": "News sport chips: sat-out row follows the chip; an empty sport says no stories (v1442)",
+   "file": "app.js",
+   "code": "the sat-out row follows the sport chip"
+  },
+  {
+   "name": "No red dot on the News tab (Scott, Dec 23, v1442)",
+   "file": "app.js",
+   "code": "no red dot on the News tab"
   }
  ]
 }
