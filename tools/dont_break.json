@@ -888,6 +888,21 @@
    "name": "NFL bracket drawn like the other brackets, Wild Card games placed by your picks so the lines stay true to reseeding (v1447)",
    "file": "app.js",
    "code": "drawn as a real bracket again, but the Wild Card games are ordered by your picks"
+  },
+  {
+   "name": "Game Room Futures: wallet, board, bet sheet with locked price, live ticket value and sell, Cover Story's futures bets, award markets (Scott OK Dec 24, v1448)",
+   "file": "app.js",
+   "code": "FUTURES. Bet play money on who wins it all"
+  },
+  {
+   "name": "Overall leaderboard across Game Room games, 0-100 points per game added up, Pick'em tab kept (Scott OK Dec 24, v1448)",
+   "file": "app.js",
+   "code": "OVERALL leaderboard across every Game Room game"
+  },
+  {
+   "name": "Futures and NFL bracket saves sync across devices (v1448)",
+   "file": "app.js",
+   "code": "\"cs-fut-v1\",\"cs-nfl26b\"]"
   }
  ]
 }
