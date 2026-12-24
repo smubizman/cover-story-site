@@ -963,6 +963,11 @@
    "name": "v1453 Game Room/Today chip row stays below the top buttons on a sideways phone",
    "file": "app.css",
    "code": "@media \\(max-width:899\\.98px\\)\\{\\.app\\.stmode \\.stbar\\{margin-top:16px"
+  },
+  {
+   "name": "v1454 bankroll pill keeps its size next to the gear (no stretch/squeeze on a sideways phone)",
+   "file": "app.js",
+   "code": "pl\\.style\\.setProperty\\(\"right\",\"auto\",\"important\"\\)"
   }
  ]
 }
