@@ -755,9 +755,9 @@
    "code": "Escape closes the Play Along bet sheet"
   },
   {
-   "name": "Scores live cards: team-name columns 62px+, lone live card full width (v1435)",
+   "name": "Scores live cards: team-name columns 56px+ (scores get their room, v1440), lone live card full width (v1435)",
    "file": "app.css",
-   "code": "\\.lfeat \\.bug\\{grid-template-columns:minmax\\(62px,1fr\\)"
+   "code": "\\.lfeat \\.bug\\{grid-template-columns:minmax\\(56px,1fr\\)"
   },
   {
    "name": "CFP late entry: after the first kickoff, anyone can pick games that haven't started; each quarterfinal locks at its kickoff (v1436)",
@@ -828,6 +828,21 @@
    "name": "Phone tab bar: measured correction, moves only so its bottom meets the visible bottom, never off screen; footer shows screen sizes (v1439)",
    "file": "app.js",
    "code": "measure where the bar really is"
+  },
+  {
+   "name": "No gap between phone and computer layouts: phone rules use max-width:899.98px (v1440)",
+   "file": "app.css",
+   "code": "max-width:899.98px"
+  },
+  {
+   "name": "Live score cards: middle column fits the scores, names wrap, smaller scores on narrow cards, so scores never sit on team names (v1440)",
+   "file": "app.css",
+   "code": "names share what is left and wrap"
+  },
+  {
+   "name": "Sideways phone in computer layout keeps clear of side status strips (v1440)",
+   "file": "app.css",
+   "code": "keep it clear of the side status strips"
   }
  ]
 }

@@ -264,7 +264,7 @@ body{padding-block:78px 30px}
 }
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 
-@media (max-width:899px){
+@media (max-width:899.98px){
 .wt{gap:4px;min-width:0;max-width:100%}
 .wt button{flex:1 1 auto;padding:10px 4px;letter-spacing:.06em;font-size:10.5px;min-width:0}
 .dd{flex:1 1 64px;min-width:64px;width:64px;max-width:none;margin-left:0;letter-spacing:.06em;font-size:10.5px;padding:0 18px 0 8px;background-position:right 6px center}
@@ -350,7 +350,7 @@ main.app{overflow:clip}
 .life{width:16px;height:16px}
 .hist{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 0 0;font-size:11.5px;color:var(--mut)}
 .hist span.w{color:var(--up)}.hist span.l{color:var(--dn)}
-@media (max-width:899px){.arena .wt button{letter-spacing:.04em;padding:10px 3px}}
+@media (max-width:899.98px){.arena .wt button{letter-spacing:.04em;padding:10px 3px}}
 @media (min-width:900px){
 .h2h .sd{flex-direction:row;justify-content:center;gap:14px;padding:12px 16px}
 .h2h .sd>b{font-size:32px}
@@ -540,9 +540,9 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .qa p{margin:0 2px 10px;line-height:1.5}
 .tl b{overflow-wrap:break-word}
 .cap{font-size:11px}
-@media (max-width:899px){.tl b{font-size:15px}}
+@media (max-width:899.98px){.tl b{font-size:15px}}
 .book.pat>div{grid-template-columns:minmax(0,1fr) auto}.book.pat span:nth-child(2){font-size:14px;white-space:nowrap}
-@media (max-width:899px){
+@media (max-width:899.98px){
 .side{display:block;margin-top:12px;background:rgba(255,255,255,.055);border-radius:14px;padding:10px 10px 4px}
 .side .shd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .side .shd h3{margin:0;font:600 14px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
@@ -753,7 +753,7 @@ body *:not(svg):not(svg *){text-transform:none!important;letter-spacing:0!import
 .gh4{margin:14px 0 6px;font:700 15px/1.2 var(--sys);color:var(--fg)}
 .hc .tv{font:500 11.5px/1.2 var(--sys);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* selector dots sit clear of the fanned cards behind the front card */
-@media(max-width:899px){.dots{position:relative;z-index:25;padding:24px 0 4px}.dots button{width:8px;height:8px;background:rgba(201,214,232,.6);background-clip:content-box}.dots button[aria-current=true]{width:20px}}
+@media(max-width:899.98px){.dots{position:relative;z-index:25;padding:24px 0 4px}.dots button{width:8px;height:8px;background:rgba(201,214,232,.6);background-clip:content-box}.dots button[aria-current=true]{width:20px}}
 .dots button.me[aria-current="true"]{background:var(--me);background-clip:content-box}
 .fx b.up{color:var(--up)}.fx b.dn{color:var(--dn)}
 /* Nov 13: split record by grade; plain Home swipe cards centre their content */
@@ -905,7 +905,7 @@ body *:not(svg):not(svg *){text-transform:none!important;letter-spacing:0!import
 .hc .tag.mt{background:rgba(255,255,255,.1);color:var(--fg);border-bottom:1px solid var(--line)}
 .hstrip .hdv{flex:none;width:1px;margin:8px 1px;background:linear-gradient(transparent,var(--gold2),transparent)}
 /* ---- v882: phone header: the wordmark is sized to fill the row and the tagline spreads to the same width ---- */
-@media(max-width:899px){.hdr .wm{line-height:1.05}}
+@media(max-width:899.98px){.hdr .wm{line-height:1.05}}
 /* ---- v884: the Home header sits on top of every tab; on Record the header's bankroll boxes are hidden because the big bankroll figure is right below ---- */
 .app.t-record .hdr .chips{display:none}
 /* ---- v886: counts on tab rows sit in a small badge so they don't read as part of the label ---- */
@@ -930,7 +930,7 @@ body *:not(svg):not(svg *){text-transform:none!important;letter-spacing:0!import
 .scbar .hdv{flex:none;width:1px;margin:6px 1px;background:linear-gradient(transparent,var(--gold2),transparent)}
 /* ---- v888: phones use less height on every tab: shorter header (one-line date), smaller logos, tighter rows and sections ---- */
 .hdr .asof .nx u{text-decoration:none}.hdr .asof .nx u.sh{display:none}
-@media(max-width:899px){
+@media(max-width:899.98px){
 .hdr .asof .nx u.sh{display:inline}
 .hdr{min-height:62px!important;padding:6px 12px 6px 84px!important}
 .hdr .crest{width:62px!important;top:-6px!important}
@@ -984,7 +984,7 @@ body *:not(svg):not(svg *){text-transform:none!important;letter-spacing:0!import
 /* ---- v889: ticker shows only your picks and bets (upcoming, live, results) plus news; other games live in the Scores bar ---- */
 .tick em.kw.win{color:var(--up)}.tick em.kw.loss{color:var(--dn)}
 /* ---- v890: phone header: the help button drops to the date line so the name and tagline run the full width; tagline letters are spaced by script to match the name ---- */
-@media(max-width:899px){.hdr .q{position:absolute;right:12px;bottom:8px}.hdr .asof{padding-right:36px}}
+@media(max-width:899.98px){.hdr .q{position:absolute;right:12px;bottom:8px}.hdr .asof{padding-right:36px}}
 /* ---- v892: Scores bar chips show both team names stacked (away over home) with time and day on the right ---- */
 .sc{flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;padding:6px 10px;min-width:0;text-align:left}
 .sc .sct{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -1029,7 +1029,7 @@ body *:not(svg):not(svg *){text-transform:none!important;letter-spacing:0!import
 /* ---- v902: computer: more room between the stacked pick cards and the right column so they no longer touch ---- */
 @media(min-width:900px){.cols{gap:64px}}
 /* ---- v903: the news column is always built and simply hidden on phones, and the page redraws when the window crosses a size breakpoint ---- */
-@media(max-width:899px){.buy .side{display:none!important}}
+@media(max-width:899.98px){.buy .side{display:none!important}}
 /* ---- v904: computer news column is one story per row so full headlines fit; up to three lines before trimming ---- */
 .side .list.wl.news{grid-template-columns:1fr;column-gap:0}
 .side .list.wl.news .nrow .nh{-webkit-line-clamp:3;font-size:15px;line-height:1.3}
@@ -1042,15 +1042,15 @@ body *:not(svg):not(svg *){text-transform:none!important;letter-spacing:0!import
 .hdr .q{position:relative}
 .hdr .q:after,.board .lr:after{content:"";position:absolute;inset:-9px}
 .board .lr{position:relative}
-@media(max-width:899px){.hdr .q{position:absolute}}
+@media(max-width:899.98px){.hdr .q{position:absolute}}
 @media(min-width:900px){.wl>button.wrow,.wl>.wrow{align-content:center;justify-content:center}}
 /* ---- v906: phone header date line drops the weekday so it stays on one line beside the help button ---- */
 .hdr .asof u{text-decoration:none}
-@media(max-width:899px){.hdr .asof>u.lo{display:none}}
+@media(max-width:899.98px){.hdr .asof>u.lo{display:none}}
 /* ---- v907: phone cleanups: team abbreviation on record-tile results, one-line Arena head-to-head that opens on tap, folded lower sections on Record ---- */
 .rr u .sh{display:none}
 .h2l{display:none}
-@media(max-width:899px){
+@media(max-width:899.98px){
 .board .rr u .lo{display:none}.board .rr u .sh{display:inline}
 .h2l{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:6px 0 4px;padding:10px 8px;border:1px solid rgba(240,218,152,.55);border-radius:12px;background:rgba(255,255,255,.05);font:600 12.5px/1.2 var(--sys);color:var(--fg);white-space:nowrap}
 .h2l i{font-style:normal;font-weight:500;color:var(--mut)}.h2l b{font-size:14.5px}.h2l em{font-style:normal;font-weight:500;font-size:11.5px;color:var(--mut)}.h2l em.y{color:var(--up)}.h2l u{text-decoration:none;font-size:11.5px;color:var(--mut)}.h2l s{text-decoration:none;color:var(--soft);margin-left:2px}
@@ -1109,7 +1109,7 @@ body *:not(svg):not(svg *){text-transform:none!important;letter-spacing:0!import
 @media(min-width:900px){.card .row .lg .tv{font-size:11.5px;padding:4px 7px}}
 .card .row .lg .spd{width:7px!important;height:7px!important;min-width:0!important;border-radius:50%!important;padding:0!important;flex:none;display:inline-block!important;font-size:0!important}
 /* v916 phones: smaller help button, lined up with the date line so it never touches the tagline */
-@media(max-width:899px){.hdr .q{width:18px!important;height:18px!important;min-width:0!important;min-height:0!important;font-size:11px!important;line-height:1!important;bottom:6px!important;border-width:1px!important;padding:0!important}.hdr .q:after{inset:-13px}.hdr .asof{padding-right:26px}}
+@media(max-width:899.98px){.hdr .q{width:18px!important;height:18px!important;min-width:0!important;min-height:0!important;font-size:11px!important;line-height:1!important;bottom:6px!important;border-width:1px!important;padding:0!important}.hdr .q:after{inset:-13px}.hdr .asof{padding-right:26px}}
 /* v917 computer: tagline no longer stretched to the title's width */
 @media(min-width:900px){.hdr .tg{font-size:16px!important}}
 
@@ -1668,7 +1668,7 @@ html body .hdr .tg,html body .hdr .tg span{font-family:var(--serif)!important;fo
 .board .vnx{display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-top:4px;font:600 11.5px/1.3 var(--sys);min-width:0}
 .board .vnx span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board .vnx u{text-decoration:none;color:var(--gold2);white-space:nowrap}
 .bdots{display:none}
-@media(max-width:899px){
+@media(max-width:899.98px){
 .board{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .board::-webkit-scrollbar{display:none}
 .board>.tile{flex:0 0 calc(50% - 4px);scroll-snap-align:start}
@@ -1682,7 +1682,7 @@ html body .hdr .tg,html body .hdr .tg span{font-family:var(--serif)!important;fo
 .board .tile.vt .lf{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0}
 .board .tile.vt .lf .lbl{display:flex;justify-content:space-between;gap:6px}
 .board .tile.vt .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
-@media(max-width:899px){.board .tile.vt .rec{font-size:clamp(22px,7vw,30px)}}
+@media(max-width:899.98px){.board .tile.vt .rec{font-size:clamp(22px,7vw,30px)}}
 .board .tile.vt{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:4px;overflow:hidden}
 .board .tile.vt .lf{flex:1 1 auto;width:100%;flex-wrap:nowrap}
 .board .tile.vt .lf>*{flex:none}
@@ -1697,7 +1697,7 @@ html body .hdr .tg,html body .hdr .tg span{font-family:var(--serif)!important;fo
 @media (prefers-reduced-motion:reduce){.pdots i{transition:none}}
 @media(min-width:900px){.prail{overflow:visible;scroll-snap-type:none}.prail>.pinc{flex:1 1 0}.pdots{display:none}}
 .pinm .pt b{overflow-wrap:break-word;word-break:normal;hyphens:none}
-@media(max-width:899px){.prail .pinm .ps b{font-size:24px}.prail .pinm .pt b{font-size:14px}.prail .pinm{gap:6px}}
+@media(max-width:899.98px){.prail .pinm .ps b{font-size:24px}.prail .pinm .pt b{font-size:14px}.prail .pinm{gap:6px}}
 @media(min-width:900px){.prail .pinm .ps b{font-size:30px}}
 @media(max-width:380px){.prail .pinm .ps b{font-size:21px}.prail .pinm .pt b{font-size:13.5px}}
 /* v1012 Home section labels: one tab style for every section; The Buy List gets the only solid gold one */
@@ -1715,7 +1715,7 @@ html body .hdr .tg,html body .hdr .tg span{font-family:var(--serif)!important;fo
 .sch.sec+.board,.sch.sec+.tick{border-top:0!important}
 /* v1013 Games strip under the header; on phones the sport buttons fold into one small menu */
 .sch .sbsel{display:none}
-@media(max-width:899px){
+@media(max-width:899.98px){
 .sch .schf{display:none}
 .sch .sbsel{display:block;margin-left:auto;align-self:center;-webkit-appearance:none;appearance:none;font:600 12px/1 var(--sys);color:var(--goldl);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23F0DA98' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center/9px 6px;border:1px solid rgba(240,218,152,.55);border-radius:99px;padding:6px 24px 6px 11px;min-height:30px;max-width:60%;cursor:pointer}
 .sch .sbsel option{color:#0B2340;background:#fff}
@@ -1788,7 +1788,7 @@ html body .hdr .tg,html body .hdr .tg span{font-family:var(--serif)!important;fo
 .sch .sbtyp{display:block;align-self:center;margin-left:6px;-webkit-appearance:none;appearance:none;font:600 12px/1 var(--sys);color:var(--goldl);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23F0DA98' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center/9px 6px;border:1px solid rgba(240,218,152,.55);border-radius:99px;padding:6px 24px 6px 11px;min-height:30px;max-width:44%;cursor:pointer;text-overflow:ellipsis}
 .sch .sbtyp.on{background-color:var(--goldl);color:#0B2340;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230B2340' stroke-width='1.6'/%3E%3C/svg%3E")}
 .sch .sbtyp option{color:#0B2340;background:#fff}
-@media(max-width:899px){.sch .sbsel{max-width:40%}}
+@media(max-width:899.98px){.sch .sbsel{max-width:40%}}
 @media(min-width:900px){.sch .sbtyp{margin-left:10px;margin-right:4px;max-width:none}}
 .scnone{flex:none;align-self:center;font:500 12.5px/1.3 var(--sys);color:var(--mut);padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
 /* v1020 picks menu on Scores and The Arena (same look as Home's) */
@@ -1896,9 +1896,9 @@ html body .hdr .tg,html body .hdr .tg span{font-family:var(--serif)!important;fo
 .lrow .ldraw{font:500 12px/1.2 var(--sys);color:var(--mut);margin:-2px 0 0 34px}
 @media(min-width:900px){.lrow .ldraw{margin-left:38px}}
 /* v1040 phones: the Games strip stays inside the app frame (it ran 9px past the right edge) */
-@media(max-width:899px){.app>.scbar{margin-left:1.5px!important;margin-right:1.5px!important;padding-left:10px!important;padding-right:10px!important;scroll-padding-left:10px!important}}
-@media(max-width:899px){.app>.sch .sbtyp{margin-right:10px;min-width:0;flex:0 1 auto}.app>.sch .sbsel{min-width:0;flex:0 1 auto}}
-@media(max-width:899px){.app>.sch .sbsel{flex:none;max-width:none}.app>.sch .sbtyp{flex:1 1 0;max-width:none;width:0}}
+@media(max-width:899.98px){.app>.scbar{margin-left:1.5px!important;margin-right:1.5px!important;padding-left:10px!important;padding-right:10px!important;scroll-padding-left:10px!important}}
+@media(max-width:899.98px){.app>.sch .sbtyp{margin-right:10px;min-width:0;flex:0 1 auto}.app>.sch .sbsel{min-width:0;flex:0 1 auto}}
+@media(max-width:899.98px){.app>.sch .sbsel{flex:none;max-width:none}.app>.sch .sbtyp{flex:1 1 0;max-width:none;width:0}}
 
 /* v1043 row header: date line on the left, chip + pin kept together on the right */
 .lrow .lh{flex-wrap:nowrap}
@@ -2022,7 +2022,7 @@ i.pos,.pos{position:relative;width:16px!important;height:10px!important;margin:0
 .mtb{flex:none;display:flex;align-items:center;gap:5px;font:600 13px/1 var(--sys);color:var(--goldl);border:1px solid rgba(240,218,152,.55);border-radius:999px;padding:7px 11px;min-height:36px;white-space:nowrap;background:rgba(255,255,255,.04)}
 .mtb.on{background:var(--goldl);color:var(--navy);border-color:var(--goldl)}
 .mtb .cbd{margin-left:2px}
-@media(max-width:899px){.wb{flex-wrap:wrap;row-gap:8px}.wb .wtyp{flex:1 1 120px;max-width:none}}
+@media(max-width:899.98px){.wb{flex-wrap:wrap;row-gap:8px}.wb .wtyp{flex:1 1 120px;max-width:none}}
 /* v1056 pinned games: the regular team-row chip inside the pinned frame (band, pick line, chance bar, gold outline) */
 .sc.pinned{flex-direction:column;align-items:stretch;gap:6px;border:1.5px solid var(--goldl)!important;min-width:250px}
 .sc.pinned .pscr{display:flex;align-items:center;gap:9px;min-width:0}
@@ -2323,7 +2323,7 @@ i.pos,.pos{position:relative;width:16px!important;height:10px!important;margin:0
 .tabs button svg .f{fill:currentColor;stroke:none;opacity:0;transition:opacity .2s}
 .tabs button[aria-selected=true] svg .f{opacity:.3}
 .tabs button[aria-selected=true] svg{stroke-width:1.9}
-@media (max-width:899px){
+@media (max-width:899.98px){
 .tabs button{gap:4px;padding:6px 4px 5px;font:600 11px/1 var(--sys);letter-spacing:.02em}
 .tabs button svg{box-sizing:content-box;width:24px;height:24px;padding:4px 16px;border-radius:999px;transition:background .2s}
 .tabs button[aria-selected=true] svg{background:rgba(212,177,90,.16);box-shadow:inset 0 0 0 1px rgba(212,177,90,.35)}
@@ -2692,7 +2692,7 @@ img.crest{max-width:100%}
 /* v1154 (Scott, Thu 3:50 AM): the longer slogan was cut off on phones; stack its three phrases there, one line on computers */
 .hdr .tg{white-space:normal!important;display:flex;flex-wrap:wrap;column-gap:.4em;row-gap:1px}
 .hdr .tg span{white-space:nowrap}
-@media(max-width:899px){.hdr .tg{flex-direction:row!important;flex-wrap:nowrap!important;font-size:min(15px,3.5vw)!important;line-height:1.25!important}}
+@media(max-width:899.98px){.hdr .tg{flex-direction:row!important;flex-wrap:nowrap!important;font-size:min(15px,3.5vw)!important;line-height:1.25!important}}
 /* v1157 (Scott, Thu 4:05 AM): slogan always one line; the page shrinks it to fit the space on each device */
 .hdr .tg{display:block!important;white-space:nowrap!important;overflow:visible}
 .hdr .tg span{display:inline!important;white-space:nowrap}
@@ -2960,7 +2960,7 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 .srp{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(159,179,207,.18)}
 .srp span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.srp b{font:700 14px/1.25 Inter,sans-serif;color:#EEF2F8}.srp small{font:500 12px/1.2 Inter,sans-serif;color:#9FB3CF}
 .srp em{font-style:normal;font:700 13px/1 Inter,sans-serif;color:#C9D5E6;white-space:nowrap}.srp em.w{color:#5BD394}.srp em.l{color:#FF7A7A}
-@media (max-width:899px){#app .stm{margin-right:44px}}
+@media (max-width:899.98px){#app .stm{margin-right:44px}}
 .stcw.stfin{color:#C9D5E6;font-weight:700;letter-spacing:.02em}
 
 /* v1191: Buy List cards fill the screen; extra content scrolls inside the card */
@@ -3106,7 +3106,7 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 
 .tabs button svg.ia,.tabs button[aria-selected=true] svg.ia{border:0!important;outline:0;box-shadow:none!important}
 /* v1224 (Scott 6:49 PM, "This looks messy"): Arena phone cleanup - record bar as a two-sided scoreboard that never spills, smaller gap under the title, hoop/ball art faded into the corner so it never sits behind a team name */
-@media(max-width:899px){
+@media(max-width:899.98px){
 .h2l{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 12px;gap:4px 6px;white-space:normal;padding:7px 10px;align-items:center}
 .h2l>span{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:5px;row-gap:0;min-width:0;text-align:center}
 .h2l>span i{flex-basis:100%;font-size:10.5px;line-height:1.3;text-transform:uppercase;letter-spacing:.08em}
@@ -3118,7 +3118,7 @@ div.stlive:has(.cbar) .cvn{display:none!important}
 .arow .aob{width:40px!important;height:auto!important;opacity:.16!important;top:2px!important;right:2px!important;bottom:auto!important;left:auto!important;z-index:0}
 .arow>*:not(.aob){position:relative;z-index:1}
 .slimbar[hidden]{display:none!important}
-@media(max-width:899px){
+@media(max-width:899.98px){
 .h2l>span em{flex-basis:100%;line-height:1.3}
 .stcard.sta .stin{row-gap:4px!important;gap:4px!important}
 .stcard.sta .wire.arena{padding-top:0!important;margin-top:0!important}
@@ -3216,7 +3216,7 @@ button.gdstrk{border:0;cursor:pointer;appearance:none;-webkit-appearance:none}
 .band .provtag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid rgba(233,215,156,.55);color:#F0DA98;background:rgba(233,215,156,.12);font-size:.82em;letter-spacing:.04em;vertical-align:1px}
 h4 .provtag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid rgba(233,215,156,.55);color:#F0DA98;background:rgba(233,215,156,.12);font-size:.72em;font-weight:600;letter-spacing:.04em;vertical-align:2px}
 /* v1236: long card text fades at the bottom edge (scroll for more) — an overlay on the deck, inside the card's gold border */
-@media(max-width:899px){#deck{position:relative}#deck::after{content:"";position:absolute;left:4px;right:4px;bottom:3px;height:44px;border-radius:0 0 20px 20px;background:linear-gradient(to bottom,rgba(8,17,32,0),rgba(8,17,32,.98) 70%,rgb(8,17,32));pointer-events:none;z-index:60}}
+@media(max-width:899.98px){#deck{position:relative}#deck::after{content:"";position:absolute;left:4px;right:4px;bottom:3px;height:44px;border-radius:0 0 20px 20px;background:linear-gradient(to bottom,rgba(8,17,32,0),rgba(8,17,32,.98) 70%,rgb(8,17,32));pointer-events:none;z-index:60}}
 
 /* v1238 social & fun: crowd line, leaderboard, feed, You page */
 .acrowd{margin:6px 2px 0;font-size:.82rem;color:var(--mu,#9fb0c8)}.acrowd b{color:#F0DA98}
@@ -3565,7 +3565,7 @@ body{background:radial-gradient(1200px 600px at 50% -200px,rgba(46,92,170,.28),t
 .mtg .lvdot{position:absolute;top:10px;right:10px}
 /* returning visitors: a smaller Home header */
 @media (min-width:900px){html.seen body .hdr .wm{font-size:46px!important}html.seen #story .hdr{padding-left:128px!important}html.seen .hdr .crest{width:88px!important}}
-@media (max-width:899px){html.seen body .hdr .wm{font-size:clamp(24px,7.4vw,30px)!important}}
+@media (max-width:899.98px){html.seen body .hdr .wm{font-size:clamp(24px,7.4vw,30px)!important}}
 .tour{display:flex;flex-direction:column;gap:10px;text-align:center;align-items:center;padding:6px 4px 2px}
 .tourem{font-size:44px;line-height:1}.tour h3{margin:0;font-size:21px;color:var(--goldl)}.tour p{margin:0;max-width:44ch;color:var(--soft);font-size:15px;line-height:1.5}
 .tourdots{display:flex;gap:6px}.tourdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}.tourdots i.on{background:var(--goldl);width:20px;border-radius:4px}
@@ -3772,7 +3772,7 @@ html.light #thb{background:rgba(255,255,255,.95);border-color:rgba(138,101,20,.4
 /*v1269 tighter Buy List card, golf fold visible, header date clear of buttons*/
 #deck .card.buy .wcall>.lab,#deck .card.buy .wcall>.win,#deck .card.buy .wcc{display:none}
 #deck .card.rad{padding-bottom:16px}
-@media(max-width:899px){.stmini>span{display:none}}
+@media(max-width:899.98px){.stmini>span{display:none}}
 html body #deck .card .rball{display:block!important;opacity:.95!important;top:66px!important;bottom:auto!important;right:16px!important;width:58px!important;height:auto!important;z-index:2!important;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
 html body #deck .card .rball-cfbg{width:64px!important;filter:brightness(1.6) drop-shadow(0 4px 8px rgba(0,0,0,.45))}
 html body #deck .card .rball-golf{width:34px!important;right:24px!important}
@@ -3819,13 +3819,13 @@ h1,h2,h3,h4,.stt,.pgt{text-wrap:balance}
 .mmbc:not(.r4) .mmpair::after{content:"";position:absolute;right:-10px;top:25%;bottom:25%;width:10px;border:1.5px solid var(--gold);border-left:0;border-radius:0 6px 6px 0;opacity:.55}
 .mmbc:not(.r1) .mmslot::before{content:"";position:absolute;left:-8px;top:50%;width:8px;border-top:1.5px solid var(--gold);opacity:.55}
 .mmswipe{margin-top:6px}
-@media(max-width:899px){.mmlay{display:flex}}
+@media(max-width:899.98px){.mmlay{display:flex}}
 @media(min-width:900px){.mmonly-b{display:none!important}.mmonly-l{display:block!important}}
 /* champion pennant */
 .mmchamp{border:0;border-radius:0;padding:18px 16px 34px;background:linear-gradient(180deg,#14335F,#0B2340);clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);box-shadow:none;outline:2px solid var(--gold);outline-offset:-6px}
 .mmchamp b{color:#F0DA98}
 .mmchamp small{color:#C9D6E8}
-@media(max-width:899px){.slimbar span{display:none}}
+@media(max-width:899.98px){.slimbar span{display:none}}
 @media(min-width:900px){.slimbar span{margin-right:112px}}
 .ffr{gap:7px!important}
 .ffr .ffs{min-width:0!important;width:auto!important;padding:3px 7px!important;font-size:11px!important}
@@ -4067,7 +4067,7 @@ html.light .legacy details{border-bottom:1px solid rgba(19,35,63,0.126)}
 html.light .legacy tr{border-bottom:1px solid rgba(19,35,63,0.126)}
 html.light .legacy .chk.pass{border-color:rgba(19,35,63,0.35)}
 html.light .qa{border-bottom:1px solid rgba(19,35,63,0.126)}
-@media (max-width:899px){html.light .side{background:rgba(19,35,63,0.06)}html.light .side .shd button{border:1px solid rgba(19,35,63,0.28)}}
+@media (max-width:899.98px){html.light .side{background:rgba(19,35,63,0.06)}html.light .side .shd button{border:1px solid rgba(19,35,63,0.28)}}
 html.light .brag{background:linear-gradient(180deg,#FFFFFF,#FFFFFF)}
 html.light .tick .cell{border-left:1px solid rgba(19,35,63,0.154)}
 html.light .hc{background:rgba(19,35,63,0.055)}
@@ -4110,7 +4110,7 @@ html.light .sc{background:rgba(19,35,63,0.055)}
 html.light .sc.fav:not(.buy):not(.rad):not(.me){border-color:rgba(19,35,63,0.46)}
 html.light .sc .scw .tv{background:rgba(19,35,63,0.136)}
 html.light .sclead{background:#FFFFFF;box-shadow:8px 0 10px rgba(5,14,31,0.21)}
-@media(max-width:899px){html.light .h2l{border:1px solid rgba(19,35,63,0.5);background:rgba(19,35,63,0.055)}html.light .rec h4.fold4{border-top:1px solid rgba(19,35,63,0.14)}}
+@media(max-width:899.98px){html.light .h2l{border:1px solid rgba(19,35,63,0.5);background:rgba(19,35,63,0.055)}html.light .rec h4.fold4{border-top:1px solid rgba(19,35,63,0.14)}}
 html.light .fx1>span+span{border-left:1px solid rgba(19,35,63,0.21)}
 html.light .sc .scw b.lv{color:#B23434}
 html.light .pos{box-shadow:inset 0 0 0 .5px rgba(0,0,0,0.087)}
@@ -4208,9 +4208,9 @@ html.light .wnr .wn{color:#8A6514}
 html.light .fcard{background:rgba(255,255,255,0.9);border:1px solid rgba(19,35,63,0.28)}
 html.light .fdots i{background:rgba(19,35,63,0.21)}
 html.light .board .tile.vt{box-shadow:inset 0 0 0 1px rgba(19,35,63,0.12)}
-@media(max-width:899px){html.light .bdots i{background:rgba(19,35,63,0.21)}}
+@media(max-width:899.98px){html.light .bdots i{background:rgba(19,35,63,0.21)}}
 html.light .pdots i{background:rgba(19,35,63,0.28)}
-@media(max-width:899px){html.light .sch .sbsel{border:1px solid rgba(19,35,63,0.5)}}
+@media(max-width:899.98px){html.light .sch .sbsel{border:1px solid rgba(19,35,63,0.5)}}
 html.light .pch{background:linear-gradient(90deg,color-mix(in srgb,var(--a) 40%,#FFFFFF),#FFFFFF 50%,color-mix(in srgb,var(--h) 40%,#FFFFFF))}
 html.light .pchh .lvd{color:#B23434}
 html.light .hcd{background:rgba(19,35,63,0.06)}
@@ -5672,7 +5672,7 @@ html.light .dots button,html.light :is(#deck .card,.mtg,.lfeat,.cvL) .dots butto
 .bgour{margin-top:6px;text-align:center;font-size:12.5px;line-height:1.3;color:#B9C4D4}.bgour b{color:#E6C877;font-weight:700}html.light .bgour{color:#4E5F78}html.light .bgour b{color:#8A6514}html.light :is(#deck .card,.mtg,.lfeat,.cvL) .bgour{color:#B9C4D4}html.light :is(#deck .card,.mtg,.lfeat,.cvL) .bgour b{color:#E6C877}
 .wbet{margin:2px 0 8px;padding:8px 12px;border-radius:12px;background:rgba(233,215,156,.10);border:1px solid rgba(233,215,156,.35);font-size:14px;line-height:1.3;color:#E8EDF7;display:flex;align-items:center;justify-content:space-between;gap:8px}.wbet b{color:#F0DA98;font-variant-numeric:tabular-nums}.wbet small{font-size:11px;color:#AEC0D9;white-space:nowrap}
 @media(max-width:420px){.wbet small{display:none}}
-.pbsec{margin-top:4px}.pbsec .pbrec>svg{display:block;width:100%;height:110px}.pbsec .pbrec>.cap1{text-align:left;margin:0}.pbsec .pbrec>h4{margin:10px 0 2px}@media(max-width:899px){.board .tile .lf .beb{flex:1 1 100%;max-width:none;margin:6px 0 2px}}@media(min-width:900px){.pbsec .pbrec{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:12px 24px;align-items:center}.pbsec .pbtop{grid-template-columns:1fr}.pbsec .pbrec>*:not(.pbtop):not(svg){grid-column:1/-1}.pbsec .pbrec>svg{height:120px}.pbsec .pbl{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.rec>.sfb{display:inline-flex;width:auto;vertical-align:top}.rec>.sfb>div{min-width:220px}}
+.pbsec{margin-top:4px}.pbsec .pbrec>svg{display:block;width:100%;height:110px}.pbsec .pbrec>.cap1{text-align:left;margin:0}.pbsec .pbrec>h4{margin:10px 0 2px}@media(max-width:899.98px){.board .tile .lf .beb{flex:1 1 100%;max-width:none;margin:6px 0 2px}}@media(min-width:900px){.pbsec .pbrec{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:12px 24px;align-items:center}.pbsec .pbtop{grid-template-columns:1fr}.pbsec .pbrec>*:not(.pbtop):not(svg){grid-column:1/-1}.pbsec .pbrec>svg{height:120px}.pbsec .pbl{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.rec>.sfb{display:inline-flex;width:auto;vertical-align:top}.rec>.sfb>div{min-width:220px}}
 .pbsp line,.pbsp polyline{vector-effect:non-scaling-stroke}
 .pg-all details.qa{max-width:none!important;margin-left:0!important;margin-right:0!important}.wrow .t span{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}@media(min-width:900px){.calc .clg,.calc .clwk{width:100%;max-width:640px;margin-left:auto;margin-right:auto}}
 @media(min-width:900px){.stin>details.mored{max-width:none!important;width:100%}}
@@ -6505,16 +6505,17 @@ html #tabs.tabs button[aria-selected=true]{background:linear-gradient(#F6DC8E,#D
 html #tabs.tabs button[aria-selected=true] span,html #tabs.tabs button[aria-selected=true] b,html #tabs.tabs button[aria-selected=true] em{color:#0B2340!important}
 html #tabs.tabs button[aria-selected=true] svg.il{color:#0B2340!important;stroke:#0B2340!important;opacity:1}
 html #tabs.tabs button[aria-selected=true]::after,html #tabs.tabs button[aria-selected=true]::before{display:none!important}
-@media (max-width:899px){html #tabs.tabs{left:env(safe-area-inset-left,0px)!important;right:env(safe-area-inset-right,0px)!important;bottom:0!important;border-radius:22px 22px 0 0!important;border-width:1px 0 0!important;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px) 8px!important;box-shadow:0 -10px 24px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.12)!important}
+@media (max-width:899.98px){html #tabs.tabs{left:env(safe-area-inset-left,0px)!important;right:env(safe-area-inset-right,0px)!important;bottom:0!important;border-radius:22px 22px 0 0!important;border-width:1px 0 0!important;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px) 8px!important;box-shadow:0 -10px 24px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.12)!important}
  html #tabs.tabs button{border-radius:18px!important}}
 html.light #tabs.tabs{background:linear-gradient(#FFFFFF,#F1ECE0)!important;border:1px solid rgba(19,35,63,.14)!important;box-shadow:0 12px 26px rgba(2,8,20,.22),0 2px 6px rgba(2,8,20,.12),inset 0 1px #fff!important}
 html #tabs.tabs button svg.il{box-shadow:none!important;border:0!important}
-@media (max-width:899px){html body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)!important}}
+@media (max-width:899.98px){html body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)!important}}
 html.light #tabs.tabs button:not([aria-selected=true]) svg.il{color:#5A6580!important;stroke:#5A6580!important}
 
-@media (max-width:899px){html.light #tabs.tabs{box-shadow:0 -8px 22px rgba(2,8,20,.18),inset 0 1px #fff!important}}
+@media (max-width:899.98px){html.light #tabs.tabs{box-shadow:0 -8px 22px rgba(2,8,20,.18),inset 0 1px #fff!important}}
 /* v1435: live game cards on Scores give the team names more room (names were cut mid-word: "New Mexic"); a single live card uses the full width */
-.lfeat .bug{grid-template-columns:minmax(62px,1fr) auto minmax(62px,1fr)!important}
+/* v1440: the middle (scores + clock) always gets the room it needs; names share what is left and wrap (narrow computer cards had scores over names) */.lfeat .bug{grid-template-columns:minmax(56px,1fr) minmax(0,max-content) minmax(56px,1fr)!important;column-gap:6px}.lfeat{container-type:inline-size}@container (max-width:330px){.lfeat .bgm.bsc b{font-size:24px!important;letter-spacing:-.02em}.lfeat .bgm.bsc span,.lfeat .bgm.bsc small{font-size:11px!important}}.lfeat .bgt b{overflow-wrap:anywhere;word-break:normal!important;hyphens:auto}
+
 .hscr>.lfeat:only-child{max-width:100%!important;flex:1 1 100%!important}
 /* v1436: CFP late-entry note */
 .cflate{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:rgba(232,199,106,.12);border:1px solid rgba(232,199,106,.45);margin:0 0 10px}
@@ -6542,7 +6543,7 @@ html #tabs.tabs button[aria-selected=true] svg.ilc .i-trf{fill:#8A6A1E}html #tab
 html #tabs.tabs button[aria-selected=true] svg.ilc .i-shf{fill:#0B2340;stroke:#0B2340}
 html.light #tabs svg.ilc .i-shf{fill:#0B2340}
 html.light #tabs.tabs button:not([aria-selected=true]) svg.il.ilc,html.light #tabs.tabs button svg.il.ilc{stroke:none!important;color:inherit!important}
-@media (max-width:899px){html #tabs.tabs button svg.il.ilc{width:28px;height:28px}}
+@media (max-width:899.98px){html #tabs.tabs button svg.il.ilc{width:28px;height:28px}}
 /* v1438: fantasy You vs Cover Story line */
 .ffvs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:100%;margin:8px 0 10px;padding:10px 14px;border-radius:14px;border:1px solid rgba(232,199,106,.45);background:rgba(232,199,106,.08);color:#C9D4E5;font:500 14px/1.3 Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
 .ffvs b{color:#EEF2F8;font-weight:800}.ffvs span.ld b{color:#F0DA98}.ffvs i{font-style:normal;color:#8E9BB8;font-size:12px}.ffvs em{margin-left:auto;font-style:normal;color:#E8C76A;font-weight:700;font-size:13px}
@@ -6551,4 +6552,7 @@ html body .ffvs{display:flex!important;border:1px solid rgba(232,199,106,.45)!im
 html.light body .ffvs{background:rgba(232,199,106,.14)!important}
 
 /* v1438: phones with a side system bar (iPhone Duo folded): the tab bar stops where the app stops instead of running under the bar; the bar follows the real bottom of the visible screen (iPhone Duo opened) */
-@media (max-width:899px){html #tabs.tabs{transform:translateY(var(--csvvb,0px))!important}}
+@media (max-width:899.98px){html #tabs.tabs{transform:translateY(var(--csvvb,0px))!important}}
+
+/* v1440: sideways phones (iPhone Duo landscape) get the computer layout; keep it clear of the side status strips */
+@media (min-width:900px){body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}}
