@@ -973,6 +973,11 @@
    "name": "v1455 TV channel sits under the game time on Today's games",
    "file": "app.js",
    "code": "<small class=\"tnS-tv\">"
+  },
+  {
+   "name": "v1456 a pick named with the full team name (Los Angeles Rams +5) still matches the game, so it can be bet",
+   "file": "app.js",
+   "code": "pa=pre\\(g\\.an\\),ph=pre\\(g\\.hn\\)"
   }
  ]
 }
