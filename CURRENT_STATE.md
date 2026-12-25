@@ -9,12 +9,13 @@ Updated Wed Dec 23 2026, 9:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1454 (Dec 24). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1455 (Dec 25). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
+  - v1455 (Dec 25, Scott 4:40 AM): on Today's games the TV channel sits under the game time (left column) instead of on the line under the teams, so it never crowds the Our side tag.
   - v1454 (Dec 24, Scott 12:57 PM screenshot, sideways phone): the bankroll pill no longer stretches wide or squeezes under the gear; placePill sets right:auto as important so the 900px+ rule that pins it from the right no longer also applies.
   - v1453 (Dec 24, Scott 12:09 PM screenshot, sideways phone): the chip row (Game Room, Today) stays below the bankroll pill, gear and search on phones up to 899px wide (the v1430 rule only covered up to 760px, so a sideways phone hid the chips under the top buttons when scrolling).
   - v1452 (Dec 24, Scott OK 10:47 AM "go with all your picks"): team chips in the Jersey style (main color fills, second color outlines the chip and the letters, varsity Graduate lettering, white outline when the two colors are too close, long abbreviations squeezed to fit); team names and scores beside chips in Barlow Condensed; fantasy My League opens on Matchup, each player shows points scored big with "proj" under it (a dash until his game starts).

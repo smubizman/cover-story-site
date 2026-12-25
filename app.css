@@ -6649,3 +6649,7 @@ html.v2 body .tnS-sc,html.v2 body .lnfr>b,html.v2 body .sb2s,html.v2 body .bgsc{
 .ffvr>div .ffpt strong{font-size:17px;font-variant-numeric:tabular-nums}
 .ffvr>div .ffpt em{font-style:normal;font-size:10px;color:var(--mut);white-space:nowrap;text-transform:none;letter-spacing:0}
 .ffvr>div .ffpt:not(.on) strong{color:var(--mut)}
+
+/* v1455: TV channel under the game time */
+.tnS-l .tnS-tv{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tnS-ft{justify-content:flex-end!important}
