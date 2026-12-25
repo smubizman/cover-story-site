@@ -134,6 +134,10 @@ def _clean_bet_text(o):
 
 
 def no_real_money(snap):
+    # Dec 24 (the 9:04 PM publish run held for this): ui/bank holds the real-money bankroll adjustment from Nov 27,
+    # so it stays off the public site like the rest of the real bankroll (Scott's Dec 9 rule). Favorite teams and pins stay.
+    if isinstance(snap.get("ui"), dict):
+        snap["ui"].pop("bank", None)
     d = snap.get("dash", {})
     if "betsStrip" in d:
         d["betsStrip"] = {"bets": []}
