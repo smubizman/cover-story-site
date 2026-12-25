@@ -977,7 +977,17 @@
   {
    "name": "v1456 a pick named with the full team name (Los Angeles Rams +5) still matches the game, so it can be bet",
    "file": "app.js",
-   "code": "pa=pre\\(g\\.an\\),ph=pre\\(g\\.hn\\)"
+   "code": "function sideOf\\(g,nm\\)"
+  },
+  {
+   "name": "v1457 every game not started can be bet from its pop-up (market line when we have no side yet, also before the 8:45 AM pick posts)",
+   "file": "app.js",
+   "code": "if\\(!g\\.ats\\|\\|!window\\.paRF\\(g\\)\\)\\{"
+  },
+  {
+   "name": "v1457 the pop-up falls back to the Scores market line",
+   "file": "app.js",
+   "code": "window\\.csMline=function\\(g\\)"
   }
  ]
 }
