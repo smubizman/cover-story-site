@@ -988,6 +988,11 @@
    "name": "v1457 the pop-up falls back to the Scores market line",
    "file": "app.js",
    "code": "window\\.csMline=function\\(g\\)"
+  },
+  {
+   "name": "v1458 bowl/event names in Last night sit on their own line above the teams",
+   "file": "app.css",
+   "code": "\\.lnfg\\.evg\\{flex-wrap:wrap"
   }
  ]
 }

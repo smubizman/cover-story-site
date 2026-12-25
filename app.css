@@ -6653,3 +6653,9 @@ html.v2 body .tnS-sc,html.v2 body .lnfr>b,html.v2 body .sb2s,html.v2 body .bgsc{
 /* v1455: TV channel under the game time */
 .tnS-l .tnS-tv{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tnS-ft{justify-content:flex-end!important}
+
+/* v1458 (Scott, Fri Dec 25 6:32 AM "Looks bad"): a bowl or big-event name in Last night sits on its own line above the teams, so it never squeezes out the team names; no box around those rows */
+.lnfg.evg{flex-wrap:wrap;box-shadow:none!important;row-gap:4px}
+html body .lnfg .evl{flex:0 0 100%;order:-1;margin:0!important;padding:0!important;background:none!important;border:0!important;font-size:12px;line-height:1.3;color:#E6C877}
+html.light body .lnfg .evl{color:#8A6514}
+.lnfx{min-width:56px}

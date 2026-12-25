@@ -65,6 +65,8 @@ const dir = path.resolve(process.argv[2] || '.'), dev = process.argv[3] || 'phon
         const c2 = e.cloneNode(true); c2.querySelectorAll('.mtm,.mtsp,.nxinfo').forEach(x => x.remove());
         if (/\b[A-Z]{2,5} ?[−+-]\d/.test(c2.textContent)) R.push('game with a line but no chance bar: ' + e.innerText.replace(/\s+/g, ' ').slice(0, 40));
       });
+      // v1458 (Dec 25, bowl names in Last night squeezed the team names to nothing): a team name with text that is squeezed too narrow to read
+      document.querySelectorAll('.lnfn,.tnS-nm,.bgt>b,.z3n,.sb2n').forEach(e => { if (!e.parentElement || !vis(e.parentElement)) return; const t = (e.textContent || '').trim(); const w = e.getBoundingClientRect().width; if (t.length > 2 && w < 24) R.push('team name squeezed out: ' + t.slice(0, 30)); });
       if (txt.trim().length < 80) R.push('page is nearly empty');
       return [...new Set(R)].slice(0, 6);
     });

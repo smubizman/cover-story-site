@@ -9,12 +9,13 @@ Updated Wed Dec 23 2026, 9:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1457 (Dec 25). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1458 (Dec 25). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
+  - v1458 (Dec 25, Scott 6:32 AM "Looks bad"): in Last night, a bowl or big-event name (the Dec 4 event label) sits on its own gold line above the teams instead of a pill beside them that squeezed the team names out; no gold box around those rows. tools/tab_sweep.js now flags any team name squeezed under 24px wide (it only sees it when the test page has that data, e.g. bowl labels from ESPN).
   - v1457 (Dec 25, Scott 5:17 AM: "I should be able to click on any game from the home tab or the scores tab and bet on it"): one team matcher (sideOf) for row buttons, the game pop-up and Ride/Fade; any game that hasn't started opens with two bet buttons. Games with no side yet (including "Pick at 8:45 AM" placeholders, which blocked all of today's NBA games) use the market line Scores shows (window.csMline). Checked by tapping every upcoming game on Home and Scores.
   - v1456 (Dec 25, Scott 5:03 AM: couldn't bet Rams at Seahawks): a pick written with the full team name ("Los Angeles Rams +5") now matches the game's shorter name ("Los Angeles") when only one team fits, so Ride CS / Fade CS and the team taps work and the tag reads "LAR +5".
   - v1455 (Dec 25, Scott 4:40 AM): on Today's games the TV channel sits under the game time (left column) instead of on the line under the teams, so it never crowds the Our side tag.
