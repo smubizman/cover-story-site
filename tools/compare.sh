@@ -16,7 +16,10 @@ run () { # $1 dir  $2 tag
   node "$T/tab_sweep.js" "$1" desk >> "$W/$2.sweep" 2>&1
   if [ "${QUICK:-0}" != 1 ]; then node "$T/phone_check.js" "$1" "iPhone 13" > "$W/$2.phone" 2>&1; else : > "$W/$2.phone"; fi
 }
-run "$B" before & run "$A" after & wait
+run "$B" before & run "$A" after &
+# practice day (Scott OK Fri Dec 25 2026): the same recorded day every time, on 5 screen sizes; the new site must be fully clean
+node "$T/practice_day.js" "$A" > "$W/after.pday" 2>&1 &
+wait
 norm () { sed -E 's/[0-9]+(\.[0-9]+)?/#/g' "$1" | sort -u; }
 {
   echo "Cover Story before/after check $(date '+%a %b %-d %-I:%M %p %Z')"
@@ -28,17 +31,23 @@ norm () { sed -E 's/[0-9]+(\.[0-9]+)?/#/g' "$1" | sort -u; }
   ERR_B=$(grep -o 'errors: .*' "$W/before.phone" "$W/before.guard" 2>/dev/null | sed 's/.*errors: //' | sort -u)
   ERR_A=$(grep -o 'errors: .*' "$W/after.phone" "$W/after.guard" 2>/dev/null | sed 's/.*errors: //' | sort -u)
   NEW_ERR=$(comm -13 <(echo "$ERR_B" | grep -v '^none$') <(echo "$ERR_A" | grep -v '^none$'))
+  PDAY=$(grep '^PROBLEM' "$W/after.pday" | sed 's/^PROBLEM //' | sort -u)
+  # on GitHub's own run the practice day is shown but never puts files back (a slow runner must not undo a good push); the push from the chat is the gate
+  PDAYG=""; if [ "${GITHUB_ACTIONS:-}" = true ] && [ -n "$PDAY" ]; then PDAYG="$PDAY"; PDAY=""; fi
   CANT=$(grep -h -E 'could not run|^guard could not' "$W"/after.* || true)
   STAMP=$(cd "$A" && python3 -I -c "import hashlib;print(hashlib.md5(open('app.js','rb').read()+open('app.css','rb').read()).hexdigest()[:8])")
   N=$(grep -o "$STAMP" "$A/index.html" | wc -l); grep -q "\"$STAMP\"" "$A/version.json" || N=0
   [ "$N" -ge 3 ] || CANT="$CANT${CANT:+
 }version stamp out of step: index.html/version.json should say $STAMP (phones would not get the new version)"
   echo "Don't-break list (after): $(tail -1 "$W/after.guard")"
+  echo "Practice day (after): $(tail -1 "$W/after.pday")"
   [ -n "$NEW_MISSING" ] && { echo; echo "WORKED BEFORE, MISSING NOW:"; echo "$NEW_MISSING" | sed 's/^MISSING */  - /'; }
   [ -n "$NEW_SWEEP" ]   && { echo; echo "NEW PROBLEMS ON THE TAB SWEEP:"; echo "$NEW_SWEEP" | sed 's/^/  - /'; }
   [ -n "$NEW_PHONE" ]   && { echo; echo "NEW PROBLEMS ON THE PHONE CHECK:"; echo "$NEW_PHONE" | sed 's/^/  - /'; }
+  [ -n "$PDAY" ]        && { echo; echo "PRACTICE DAY PROBLEMS (must be none):"; echo "$PDAY" | head -40 | sed 's/^/  - /'; }
+  [ -n "$PDAYG" ]       && { echo; echo "PRACTICE DAY (report only on GitHub):"; echo "$PDAYG" | head -40 | sed 's/^/  - /'; }
   [ -n "$NEW_ERR" ]     && { echo; echo "NEW SCRIPT ERRORS:"; echo "$NEW_ERR" | sed 's/^/  - /'; }
   [ -n "$CANT" ]        && { echo; echo "A CHECK COULD NOT RUN ON THE NEW SITE:"; echo "$CANT" | sed 's/^/  - /'; }
-  if [ -z "$NEW_MISSING$NEW_SWEEP$NEW_PHONE$NEW_ERR$CANT" ]; then echo; echo "RESULT: nothing got worse"; else echo; echo "RESULT: something got worse"; fi
+  if [ -z "$NEW_MISSING$NEW_SWEEP$NEW_PHONE$NEW_ERR$CANT$PDAY" ]; then echo; echo "RESULT: nothing got worse"; else echo; echo "RESULT: something got worse"; fi
 } | tee "$OUT"
 grep -q 'RESULT: nothing got worse' "$OUT"

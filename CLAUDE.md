@@ -7,6 +7,7 @@ The Claude dashboard artifact is only a place to try ideas. Scott decided on Sun
 1. Before pushing any change to app.js, app.css or index.html, run the before-and-after check:
    `git worktree add /tmp/before HEAD && bash tools/compare.sh /tmp/before . && git worktree remove --force /tmp/before`
    It must end with "RESULT: nothing got worse". If it doesn't, fix it before pushing.
+   It includes the practice day (tools/practice_day.js, Scott OK Dec 25 2026): one recorded day with the tricky cases (bowl games in Last night, a pick written with the full team name, unposted picks, 13 open bets) on an upright phone, two sideways phones and two computer widths. The new version must show no practice-day problems at all. When a new kind of break gets past it, add a check for it there. Re-record the day (node tools/practice/record.js .) only on purpose.
 2. Keep the version stamp in step: index.html (3 places) and version.json use the first 8 hex of md5(app.js + app.css). tools/compare.sh checks this.
 3. When Scott approves a new feature or fix, add one line for it to tools/dont_break.json in the same push.
 4. Bringing a change over from the dashboard artifact: copy only that change. Never paste the whole artifact over app.js; that is how earlier fixes were lost.

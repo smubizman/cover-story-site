@@ -993,6 +993,11 @@
    "name": "v1458 bowl/event names in Last night sit on their own line above the teams",
    "file": "app.css",
    "code": "\\.lnfg\\.evg\\{flex-wrap:wrap"
+  },
+  {
+   "name": "v1459 chip row stays below the top band when scrolling on computers and wide sideways phones",
+   "file": "app.css",
+   "code": "@media \\(min-width:900px\\)\\{\\.app\\.stmode \\.stbar\\{top:calc\\(env\\(safe-area-inset-top,0px\\) \\+ 76px\\)"
   }
  ]
 }

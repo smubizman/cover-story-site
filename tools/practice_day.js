@@ -1,0 +1,76 @@
+// Cover Story practice-day check (Scott OK Fri Dec 25 2026 6:58 AM, after a week of breaks that only showed
+// with certain data or screen sizes). Replays the same recorded day (tools/practice/day/) with the clock fixed,
+// 13 open bets saved, on an upright phone, two sideways phones and two computer widths, and prints one PROBLEM
+// line for each thing that looks broken. tools/compare.sh runs it on the version before and after a change.
+// The recorded day (Dec 25 2026, 6:58 AM CT) has: bowl games in Last night, a pick written with the full team
+// name (Los Angeles Rams +5), today's NBA games still saying "Pick at 8:45 AM", NFL games with our side.
+// Usage: node tools/practice_day.js <site_dir> [quick]
+const {chromium} = require('playwright');
+const path = require('path'), fs = require('fs');
+const dir = path.resolve(process.argv[2] || '.'), quick = process.argv[3] === 'quick';
+const day = path.join(__dirname, 'practice', 'day');
+const R = JSON.parse(fs.readFileSync(path.join(day, 'responses.json'))), when = JSON.parse(fs.readFileSync(path.join(day, 'when.json'))).at;
+const strip = u => { try { const x = new URL(u); x.searchParams.delete('t'); x.searchParams.delete('_'); return x.toString(); } catch (e) { return u; } };
+const RS = {}; Object.keys(R).forEach(u => { RS[strip(u)] = R[u]; });
+const SIZES = [
+  ['phone', {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true}],
+  ['sideways phone', {viewport: {width: 765, height: 538}, deviceScaleFactor: 2, isMobile: true, hasTouch: true}],
+  ['wide sideways phone', {viewport: {width: 960, height: 540}, deviceScaleFactor: 2, isMobile: true, hasTouch: true}],
+  ['small computer', {viewport: {width: 952, height: 800}}],
+  ['computer', {viewport: {width: 1280, height: 900}}]];
+function bets() { const o = {v: 1, b: {}}, st = new Date(Date.parse(when) + 3 * 864e5).toISOString();
+  for (let i = 0; i < 13; i++) o.b['t' + i] = {id: 'nfl|PA' + i + '|PB' + i + '|' + st, lab: 'PA' + i + ' −3', amt: 100, sp: 'nfl', st, at: when, side: 'm'}; return JSON.stringify(o); }
+(async () => {
+  const b = await chromium.launch(), probs = [];
+  for (const [nm, opt] of (quick ? SIZES.slice(0, 2) : SIZES)) {
+    const c = await b.newContext({...opt, timezoneId: 'America/Chicago'});
+    await c.route('**/*', r => {
+      const u = r.request().url();
+      if (u.startsWith('https://site.test/')) { const pn = new URL(u).pathname.slice(1) || 'index.html'; const f = pn === 'data.json' ? path.join(day, 'data.json') : path.join(dir, pn); return fs.existsSync(f) && fs.statSync(f).isFile() ? r.fulfill({path: f}) : r.fulfill({status: 404, body: ''}); }
+      if (/supabase\.co/.test(u)) return r.fulfill({status: 200, contentType: 'application/json', headers: {'access-control-allow-origin': '*'}, body: '[]'});
+      const hit = R[u] || RS[strip(u)];
+      if (hit) return r.fulfill({status: 200, body: Buffer.from(hit.b, 'base64'), headers: {'content-type': hit.ct, 'access-control-allow-origin': '*'}});
+      return r.fulfill({status: 404, body: ''});
+    });
+    const p = await c.newPage(), P = x => probs.push(nm + ' · ' + x);
+    p.on('pageerror', e => P('script error: ' + e.message.slice(0, 140)));
+    await p.clock.install({time: new Date(when)});
+    await p.addInitScript(s => { try { if (!localStorage.getItem('cs-pd')) { localStorage.setItem('cs-pa-v1', s); localStorage.setItem('cs-tour-v1', '1'); localStorage.setItem('cs-pd', '1'); } } catch (e) {} new MutationObserver(() => { document.querySelectorAll('.ov').forEach(o => { if (o.querySelector('.rv')) o.remove(); }); }).observe(document, {subtree: true, childList: true}); }, bets());
+    await p.goto('https://site.test/index.html'); await p.waitForTimeout(6000);
+    // live scores load on the first refresh; nudge it now instead of waiting a minute
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForTimeout(6000);
+    const look = async (tab, scrolled) => (await p.evaluate(([tab, scrolled]) => {
+      const out = [], vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+      const W = document.documentElement.clientWidth;
+      if (document.documentElement.scrollWidth > W + 1) out.push(tab + ': page scrolls sideways (' + document.documentElement.scrollWidth + ' wide on a ' + W + ' screen)');
+      const rc = s => { const e = document.querySelector(s); return e && vis(e) ? e.getBoundingClientRect() : null; };
+      const pill = rc('#bankpill'), gear = rc('#gearb'), srch = rc('#srchb');
+      const ov = (a, c) => a && c && Math.min(a.right, c.right) - Math.max(a.left, c.left) > 4 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 4;
+      if (pill) { if (pill.width > 260) out.push(tab + ': bankroll pill stretched (' + Math.round(pill.width) + 'px wide)'); if (pill.width < 50) out.push(tab + ': bankroll pill squeezed (' + Math.round(pill.width) + 'px wide)'); if (ov(pill, gear) || ov(pill, srch)) out.push(tab + ': bankroll pill sits on the gear or search button'); if (pill.right > W + 1 || pill.left < -1) out.push(tab + ': bankroll pill runs off the screen'); }
+      // chip row: each visible chip must be the top thing on screen at its own middle (not hidden under the top bar)
+      const sb = document.querySelector('.stbar'), stuck = sb && /sticky|fixed/.test(getComputedStyle(sb).position);
+      if (stuck || !scrolled) document.querySelectorAll('.stbar .stm button').forEach(e => { if (!vis(e) || e.offsetParent === null || /^(CFP|NFL|March Madness)$/.test(e.innerText.trim())) return; const r = e.getBoundingClientRect(); /* the three bracket chips are hidden in Game Room a moment after it opens (v1443) */ if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > W) return; const x = Math.min(W - 2, Math.max(2, r.left + r.width / 2)), y = r.top + r.height / 2; const t = document.elementFromPoint(x, y); if (t && !e.contains(t) && !t.closest('.stm')) out.push(tab + (scrolled ? ' (scrolled)' : '') + ': chip "' + e.innerText.trim() + '" is covered by ' + (t.id ? '#' + t.id : t.className ? '.' + String(t.className).split(' ')[0] : t.tagName)); });
+      document.querySelectorAll('.lnfn,.tnS-nm,.bgt>b,.z3n,.sb2n').forEach(e => { const row = e.closest('button,.lnfg,.tnr,.bug,.mtg,.card') || e.parentElement; if (!row || !vis(row)) return; const t = (e.textContent || '').trim(); if (t.length > 2 && e.getBoundingClientRect().width < 24) out.push(tab + ': team name squeezed out: ' + t.slice(0, 30)); });
+      return out; }, [tab, scrolled])).forEach(P);
+    for (const t of ['today', 'wire', 'arena']) {
+      await p.evaluate(t => { const x = document.querySelector('nav [data-tab="' + t + '"]'); x && x.click(); window.scrollTo(0, 0); }, t); await p.waitForTimeout(1500);
+      if (t === 'today' && !(await p.waitForSelector('.lnf .evl', {timeout: 15000}).catch(() => null))) P('practice day did not load (no bowl games in Last night on Home)');
+      await look(t, false);
+      await p.evaluate(() => window.scrollTo(0, 700)); await p.waitForTimeout(600); await look(t, true);
+      await p.evaluate(() => window.scrollTo(0, 0));
+      if (nm !== 'phone' || t === 'arena') continue;
+      // every game that hasn't started opens with two bet buttons
+      const n = await p.evaluate(() => document.querySelectorAll('[data-act=game]').length);
+      for (let i = 0, done = 0; i < n && done < 30; i++) {
+        const g = await p.evaluate(i => { const r = document.querySelectorAll('[data-act=game]')[i]; if (!r || r.offsetParent === null || r.closest('.lnf')) return null; const tx = r.innerText.replace(/\s+/g, ' ').trim(); if (/\bFinal\b|\bLive\b|\bQ[1-4]\b|\bHalf\b|\bOT\b|\d+(st|nd|rd|th)\b/i.test(tx)) return null; r.click(); return tx.slice(0, 50); }, i);
+        if (!g) continue; done++; await p.waitForTimeout(500);
+        const k = await p.evaluate(() => { const o = document.querySelector('.ov'); if (!o) return -1; const n2 = o.querySelectorAll('[data-pa=open]').length, st = /picks are closed/i.test(o.innerText); document.querySelectorAll('.ov').forEach(x => x.remove()); return st ? 2 : n2; });
+        if (k < 2) P((t === 'today' ? 'Home' : 'Scores') + ': game has no bet buttons: ' + g);
+      }
+    }
+    await c.close();
+  }
+  await b.close();
+  [...new Set(probs)].forEach(x => console.log('PROBLEM ' + x));
+  console.log('practice day done: ' + new Set(probs).size + ' problems');
+})().catch(e => { console.log('PROBLEM practice day could not run: ' + e.message.slice(0, 160)); process.exit(1); });
