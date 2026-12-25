@@ -998,6 +998,11 @@
    "name": "v1459 chip row stays below the top band when scrolling on computers and wide sideways phones",
    "file": "app.css",
    "code": "@media \\(min-width:900px\\)\\{\\.app\\.stmode \\.stbar\\{top:calc\\(env\\(safe-area-inset-top,0px\\) \\+ 76px\\)"
+  },
+  {
+   "name": "v1460 TV channel shown in its network's main color (Netflix red)",
+   "file": "app.css",
+   "code": "\\[data-net=netflix\\]\\{color:#F0313A"
   }
  ]
 }

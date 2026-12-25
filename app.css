@@ -6661,3 +6661,36 @@ html.light body .lnfg .evl{color:#8A6514}
 .lnfx{min-width:56px}
 /* v1459 (practice-day check, Dec 25): on computers and wide sideways phones the chip row (Today, Picks...; Game Room's Home, Pick'em...) slid under the 74px top band when you scrolled, so it vanished; it now stops just below the band, the way it does on a phone */
 @media (min-width:900px){.app.stmode .stbar{top:calc(env(safe-area-inset-top,0px) + 76px)!important}}
+
+/* v1460: TV channel in its network's main color (dark screens use a brighter shade so it reads on navy) */
+[data-net]{font-weight:700!important}
+[data-net=netflix]{color:#F0313A!important}
+[data-net=espn]{color:#FF4F4F!important}
+[data-net=abc]{color:#F4F6FA!important}
+[data-net=cbs]{color:#4D8DF5!important}
+[data-net=nbc]{color:#F9B21B!important}
+[data-net=fox]{color:#5A96FF!important}
+[data-net=prime]{color:#1FB8F0!important}
+[data-net=tnt]{color:#E8E8E8!important}
+[data-net=nfln]{color:#6A9BE8!important}
+[data-net=nbatv]{color:#F05A5F!important}
+[data-net=cw]{color:#2FC46B!important}
+[data-net=youtube]{color:#FF3B3B!important}
+[data-net=apple]{color:#F4F6FA!important}
+[data-net=paramount]{color:#3D86FF!important}
+[data-net=usa]{color:#5C82E6!important}
+[data-net=nhln]{color:#C9CED8!important}
+[data-net=mlbn]{color:#4F86E8!important}
+html.light [data-net=netflix]{color:#C8101A!important}
+html.light [data-net=espn]{color:#C40000!important}
+html.light [data-net=abc],html.light [data-net=apple]{color:#111!important}
+html.light [data-net=cbs]{color:#0B3E99!important}
+html.light [data-net=nbc]{color:#B57800!important}
+html.light [data-net=fox]{color:#0033A0!important}
+html.light [data-net=prime]{color:#00799E!important}
+html.light [data-net=tnt],html.light [data-net=nhln]{color:#222!important}
+html.light [data-net=nfln]{color:#013369!important}
+html.light [data-net=nbatv]{color:#C1272D!important}
+html.light [data-net=cw]{color:#00843D!important}
+html.light [data-net=youtube]{color:#D00000!important}
+html.light [data-net=paramount],html.light [data-net=usa],html.light [data-net=mlbn]{color:#0A3FB0!important}
