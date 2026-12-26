@@ -1003,6 +1003,19 @@
    "name": "v1460 TV channel shown in its network's main color (Netflix red)",
    "file": "app.css",
    "code": "\\[data-net=netflix\\]\\{color:#F0313A"
+  },
+  {
+   "name": "v1461 Home tidy: Last night shows 3 finals on Home",
+   "code": "var rows=G\\.slice\\(0,3\\)\\.map\\(function\\(g\\)"
+  },
+  {
+   "name": "v1461 solid slim top bar (no see-through)",
+   "file": "app.css",
+   "code": "\\.slimbar\\{background:rgb\\(8,26,54\\)!important"
+  },
+  {
+   "name": "v1462 NFL toss-up (within 1 point of the market) shows Toss-up, no CS side",
+   "code": "g\\.toss&&!g\\.ats\\?'<span class=\"tnp toss\">Toss-up</span>'"
   }
  ]
 }

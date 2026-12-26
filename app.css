@@ -6694,3 +6694,15 @@ html.light [data-net=nbatv]{color:#C1272D!important}
 html.light [data-net=cw]{color:#00843D!important}
 html.light [data-net=youtube]{color:#D00000!important}
 html.light [data-net=paramount],html.light [data-net=usa],html.light [data-net=mlbn]{color:#0A3FB0!important}
+
+/* v1461 (Scott OK Sat Dec 26 4:44 AM): Home tidy. Solid slim top bar (team names showed through it when scrolling); tighter gaps between Home sections and smaller section titles; on computers the logo and chip row line up with the Home column */
+.slimbar{background:rgb(8,26,54)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.light .slimbar{background:#fff!important}
+html.light :is(#deck .card,.mtg,.lfeat,.cvL) .slimbar{background:rgb(8,26,54)!important}
+html body .stin.tdA>.hsx,html body .stin.tdA>.hsxp>.hsx{margin-top:10px!important;margin-bottom:8px!important}
+html body .stin.tdA>.tdsb,html body .stin.tdA>.lnf{margin-bottom:8px!important}
+html body .stin.tdA .hsx b{font-size:21px!important}
+@media(min-width:900px){html body .stin.tdA>.hdr{max-width:760px!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
+html body .app.t-today .stbar .stm{max-width:760px!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important}}
+/* v1462: NFL toss-up tag (our number within 1 point of the market) */
+html body .tnp.toss{color:var(--mut,#9AA8BD)!important;border-color:rgba(154,168,189,.45)!important;background:transparent!important}
