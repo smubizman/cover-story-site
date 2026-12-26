@@ -91,7 +91,7 @@ Updated Sat Dec 26 2026, 5:40 AM CT, by Scott's pinned Cover Story chat.
 ## Coming up
 - Next basketball season (fall 2027): revisit the KenPom API ($95/yr; game-by-game rating history for honest college hoops back-tests). Scott, Dec 25: free advice only for now.
 - NBA rating test (A190, dash/nbaShadow) now also grades against the DraftKings opening line (summary.vsOpen), since the Dec 6 study found its edge vs the open; first read at 30 graded.
-- Late January: Super Bowl Party section (shows the two weeks before the game): props (anthem length, coin toss, Gatorade color, first score) with Cover Story's tongue-in-cheek picks that don't count in its record, and Super Bowl squares (10x10, claim squares before the numbers are drawn, quarter payouts, Cover Story and made-up party guests fill empty squares). Scott liked both Dec 24; build once the matchup and prop lists are out.
+- Late January: Super Bowl Party section (shows the two weeks before the game): props (anthem length, coin toss, Gatorade color, first score) with Cover Story's tongue-in-cheek picks that don't count in its record, and Super Bowl squares (10x10, claim squares before the numbers are drawn, quarter payouts, Cover Story and made-up party guests fill empty squares). Scott liked both Dec 24; build once the matchup and prop lists are out. Playable mockup (Dec 26, example teams BUF vs SF, test buttons that play out the props and quarters): https://claude.ai/artifact/FPY93ogtFsggZp45pgTRuW
 - Around Jan 10: when Week 18 sets the NFL field, update NFP seeds in app.js and switch the bracket model to our NFL ratings + betting lines.
 - Odds API 20K plan ($30/mo) kept; on auto-pay (Scott, Dec 22).
 - Jan 1: December Wrapped is built from Pick'em picks.
