@@ -38,6 +38,16 @@ def get(u):
     return None
 
 
+def sane_open(op, cl):
+    """ESPN sometimes lists the opener with the sign flipped (e.g. open +3.5 / close -3.5 on the same team).
+    A real 7-point swing in an NBA spread is very rare, so a mirror image of the close is read as a sign slip."""
+    if op is None or cl is None:
+        return op
+    if op * cl < 0 and abs(op + cl) <= 1.0 and abs(op) >= 1.5:
+        return -op
+    return op
+
+
 def day_events(d):
     sb = get(SB.format(d.strftime("%Y%m%d"))) or {}
     out = []
@@ -65,6 +75,17 @@ def day_events(d):
                     g["espnHome"] = v
                 except Exception:
                     pass
+            # Dec 25 2026 (Scott OK, free): DraftKings opening spread too, because our Dec 6 test found the
+            # rating's edge is against the OPENING line (54% at 2+ points), not the afternoon line
+            try:
+                _cl = None
+                try:
+                    _cl = float(str(od["pointSpread"]["home"]["close"]["line"]).replace("+", ""))
+                except Exception:
+                    pass
+                g["espnOpenHome"] = sane_open(float(str(od["pointSpread"]["home"]["open"]["line"]).replace("+", "")), _cl)
+            except Exception:
+                pass
             out.append(g)
         except Exception:
             continue
@@ -153,14 +174,41 @@ def main():
             edge = ours + line  # >0 means home covers by our number
             row.update({"line": line, "src": src, "edge": round(float(edge), 1),
                         "side": g["home"] if edge > 0 else g["away"]})
+        if "espnOpenHome" in g:
+            eo = ours + g["espnOpenHome"]
+            row.update({"open": g["espnOpenHome"], "edgeOpen": round(float(eo), 1), "sideOpen": g["home"] if eo > 0 else g["away"]})
         rows.append(row)
         added += 1
+    # fill in the opening line on rows logged before Dec 25 2026 (our number was already saved before tip-off)
+    byk = {(g["date"], g["away"] + " @ " + g["home"]): g for g in G}
+    for r in rows:
+        g = byk.get((r.get("date"), r.get("game")))
+        if g and r.get("open") is None and "espnOpenHome" not in g and r.get("ours") is not None:
+            # finished games drop odds from the scoreboard; ESPN's odds record keeps the opener
+            od = get("https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/%s/competitions/%s/odds" % (g["id"], g["id"])) or {}
+            try:
+                _h = od["items"][0]["homeTeamOdds"]
+                _cl = None
+                try:
+                    _cl = float(str(_h["close"]["pointSpread"]["american"]).replace("+", ""))
+                except Exception:
+                    pass
+                g["espnOpenHome"] = sane_open(float(str(_h["open"]["pointSpread"]["american"]).replace("+", "")), _cl)
+            except Exception:
+                pass
+        if g and r.get("open") is None and "espnOpenHome" in g and r.get("ours") is not None:
+            eo = r["ours"] + g["espnOpenHome"]
+            r.update({"open": g["espnOpenHome"], "edgeOpen": round(float(eo), 1), "sideOpen": g["home"] if eo > 0 else g["away"]})
     fin = {(g["date"], g["away"] + " @ " + g["home"]): g for g in G if g["done"]}
     graded = 0
     for r in rows:
+        g = fin.get((r.get("date"), r.get("game")))
+        if g and r.get("open") is not None and not r.get("resOpen"):
+            mo = g["hs"] - g["as"] + r["open"]
+            ho = "W" if mo > 0 else "L" if mo < 0 else "P"
+            r["resOpen"] = ho if r["sideOpen"] == g["home"] else {"W": "L", "L": "W", "P": "P"}[ho]
         if r.get("res") or r.get("line") is None:
             continue
-        g = fin.get((r.get("date"), r.get("game")))
         if not g:
             continue
         m = g["hs"] - g["as"] + r["line"]
@@ -173,12 +221,16 @@ def main():
     w = sum(1 for r in gr if r["res"] == "W")
     big = [r for r in gr if abs(r.get("edge", 0)) >= 2]
     wb = sum(1 for r in big if r["res"] == "W")
+    go = [r for r in rows if r.get("resOpen") in ("W", "L")]
+    bo = [r for r in go if abs(r.get("edgeOpen", 0)) >= 2]
+    wo, wbo = sum(1 for r in go if r["resOpen"] == "W"), sum(1 for r in bo if r["resOpen"] == "W")
     out = {"note": "A190 NBA rating shadow (tracking only, never shown or posted)", "asOf": now.strftime("%a %m/%d %I:%M %p CT"),
            "homeEdge": round(float(home_edge), 2), "games": len(H), "rows": rows,
-           "summary": {"graded": len(gr), "w": w, "l": len(gr) - w, "edge2": {"w": wb, "l": len(big) - wb}}}
+           "summary": {"graded": len(gr), "w": w, "l": len(gr) - w, "edge2": {"w": wb, "l": len(big) - wb},
+                       "vsOpen": {"graded": len(go), "w": wo, "l": len(go) - wo, "edge2": {"w": wbo, "l": len(bo) - wbo}}}}
     json.dump(out, open(outp, "w"), separators=(",", ":"))
-    print("nbaShadow: fit on %d games, added %d today, graded %d, record %d-%d (edge 2+: %d-%d)"
-          % (len(H), added, graded, w, len(gr) - w, wb, len(big) - wb))
+    print("nbaShadow: fit on %d games, added %d today, graded %d, record %d-%d (edge 2+: %d-%d); vs opening line %d-%d (edge 2+: %d-%d)"
+          % (len(H), added, graded, w, len(gr) - w, wb, len(big) - wb, wo, len(go) - wo, wbo, len(bo) - wbo))
 
 
 if __name__ == "__main__":
