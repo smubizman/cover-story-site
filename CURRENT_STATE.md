@@ -84,6 +84,8 @@ Updated Wed Dec 23 2026, 9:40 AM CT, by Scott's pinned Cover Story chat.
 - Watching: 10:45 AM and 6:45 PM runs drop steps for time (self-check, CBB absence tags, website picks check); the 10:45 AM run listed "Torvik computed" numbers on two for-fun rows.
 
 ## Coming up
+- Next basketball season (fall 2027): revisit the KenPom API ($95/yr; game-by-game rating history for honest college hoops back-tests). Scott, Dec 25: free advice only for now.
+- NBA rating test (A190, dash/nbaShadow) now also grades against the DraftKings opening line (summary.vsOpen), since the Dec 6 study found its edge vs the open; first read at 30 graded.
 - Late January: Super Bowl Party section (shows the two weeks before the game): props (anthem length, coin toss, Gatorade color, first score) with Cover Story's tongue-in-cheek picks that don't count in its record, and Super Bowl squares (10x10, claim squares before the numbers are drawn, quarter payouts, Cover Story and made-up party guests fill empty squares). Scott liked both Dec 24; build once the matchup and prop lists are out.
 - Around Jan 10: when Week 18 sets the NFL field, update NFP seeds in app.js and switch the bracket model to our NFL ratings + betting lines.
 - Odds API 20K plan ($30/mo) kept; on auto-pay (Scott, Dec 22).
