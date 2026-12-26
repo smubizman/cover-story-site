@@ -1,6 +1,6 @@
 # Cover Story: current state (read this first in any new chat)
 
-Updated Sat Dec 26 2026, 5:40 AM CT, by Scott's pinned Cover Story chat.
+Updated Sat Dec 26 2026, 9:10 AM CT, by Scott's pinned Cover Story chat.
 
 ## Who changes what
 - Only Scott's pinned Cover Story chat changes the website code (app.js, app.css, index.html), the rulebook (dashboard record code/addenda), betting rules and scheduled tasks (rule A181).
@@ -9,12 +9,13 @@ Updated Sat Dec 26 2026, 5:40 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1462 (Dec 26). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1463 (Dec 26). Site: https://smubizman.github.io/cover-story-site/
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.
   - v1401: tap any game to make a Play Along pick on either side (our side marked); a bankroll pill next to the gear on every screen opens My bets (open Play Along and Pick'em bets, bankroll trend since Nov 28).
   - v1402–v1404: bankroll pill shows in every look and sits just left of the gear; search, gear and pill moved down a bit on phones.
   - v1405–v1407: NFL playoffs + Super Bowl bracket (projected field until Week 18, picks lock at the first Wild Card kickoff; model is a point-margin rating until the field is set, then our NFL ratings + betting lines) and one Brackets spot in Game Room (CFP, NFL, March Madness, chip per event). On for everyone Dec 21.
+  - v1463 (Dec 26, Scott OK 8:35 AM and 8:36 AM): (1) Overall leaderboard: the 2026 practice March Madness bracket never counts (only MM.yr >= 2027); when only two players are on the board (you and Cover Story) it shows each game's real numbers (Pick'em dollars, bracket points, Survivor wins, a check for the leader) and "games ahead" instead of 100 or 0. (2) Game Room chip "Super Bowl Party" (practice, for fun before the real game): party/index.html shown in a frame that grows to its height (postMessage h/toast/fx to the app); props (10, Cover Story's tongue-in-cheek picks, never in its record) and squares (10x10, $100 play pot, Q1/Half/Q3 $20, Final $40); solo vs Cover Story or a party of 2 to 8 players on one phone, each with a color; animations (prop reveal, coin flip, number spin, score count-up, winning-square pop, confetti); example teams BUF vs SF and made-up test results. Saves cs-sbp-v1 through the app's storage, synced privately (CSPRIV). Standalone page: party/index.html.
   - v1462 (Dec 26, Scott OK 5:10 AM, rulebook A209): an NFL game from Dec 26 on where our line and the market line (tierTip "Our line: X by N · <book>: Y by M") differ by less than 1 point is a toss-up: no CS side (o.ats emptied, o.toss set in games()), a gray "Toss-up" tag instead of "Our side", both bet buttons from the market line, no Ride/Fade. Toss-ups don't count in the NFL record.
   - v1461 (Dec 26, Scott OK 4:44 AM): Home tidy. Last night shows 3 finals (our picks and your teams first) then "All N finals on Scores"; the slim top bar is solid (team names showed through it when scrolling); smaller gaps between Home sections and 21px section titles; on computers the logo and Today/Picks/Record/Every pick chips line up with the 760px Home column. The bankroll pill keeps its short "$10.0K" form on narrow phones on purpose (v1409, so it never touches the title).
   - v1460 (Dec 25, Scott 8:19 AM): each TV channel name (Home rows, score cards, pick cards) shows in its network's main color: Netflix red, ESPN red, ABC white, CBS blue, NBC gold, Fox blue, Prime Video light blue, TNT white, NFL Network blue, NBA TV red, CW green, YouTube red; brighter shades on dark screens, true shades in light mode; unknown channels stay gray (data-net set by a small pass at the end of app.js).
@@ -91,7 +92,7 @@ Updated Sat Dec 26 2026, 5:40 AM CT, by Scott's pinned Cover Story chat.
 ## Coming up
 - Next basketball season (fall 2027): revisit the KenPom API ($95/yr; game-by-game rating history for honest college hoops back-tests). Scott, Dec 25: free advice only for now.
 - NBA rating test (A190, dash/nbaShadow) now also grades against the DraftKings opening line (summary.vsOpen), since the Dec 6 study found its edge vs the open; first read at 30 graded.
-- Late January: Super Bowl Party section (shows the two weeks before the game): props (anthem length, coin toss, Gatorade color, first score) with Cover Story's tongue-in-cheek picks that don't count in its record, and Super Bowl squares (10x10, claim squares before the numbers are drawn, quarter payouts, Cover Story and made-up party guests fill empty squares). Scott liked both Dec 24; build once the matchup and prop lists are out. Playable mockup (Dec 26, example teams BUF vs SF, test buttons that play out the props and quarters): https://claude.ai/artifact/FPY93ogtFsggZp45pgTRuW
+- Late January: Super Bowl Party section (shows the two weeks before the game): props (anthem length, coin toss, Gatorade color, first score) with Cover Story's tongue-in-cheek picks that don't count in its record, and Super Bowl squares (10x10, claim squares before the numbers are drawn, quarter payouts, Cover Story and made-up party guests fill empty squares). Scott liked both Dec 24; build once the matchup and prop lists are out. Practice version is live in Game Room since Dec 26 (v1463); mockup https://claude.ai/artifact/FPY93ogtFsggZp45pgTRuW. Still to do for the real party: real teams and prop lines once the matchup is set, real results instead of the test buttons.
 - Around Jan 10: when Week 18 sets the NFL field, update NFP seeds in app.js and switch the bracket model to our NFL ratings + betting lines.
 - Odds API 20K plan ($30/mo) kept; on auto-pay (Scott, Dec 22).
 - Jan 1: December Wrapped is built from Pick'em picks.

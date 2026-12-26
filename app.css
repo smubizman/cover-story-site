@@ -6706,3 +6706,9 @@ html body .stin.tdA .hsx b{font-size:21px!important}
 html body .app.t-today .stbar .stm{max-width:760px!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important}}
 /* v1462: NFL toss-up tag (our number within 1 point of the market) */
 html body .tnp.toss{color:var(--mut,#9AA8BD)!important;border-color:rgba(154,168,189,.45)!important;background:transparent!important}
+/* v1463 Super Bowl Party chapter: the party page sits in a frame that grows to its full height */
+.sbpw{margin:4px 0 0}
+.sbpf{display:block;width:100%;min-height:900px;border:0;background:transparent;color-scheme:dark}
+.sbpo{text-align:center;margin:8px 0 0;font-size:12.5px}
+.sbpo a{color:var(--gold,#D4B15A);font-weight:700}
+.sbph{display:flex;flex-direction:column;gap:3px;margin:2px 2px 10px}.sbph b{font:800 17px/1.2 "Barlow Condensed",Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gold,#D4B15A)}.sbph small{font-size:12.5px;line-height:1.4;color:var(--mut,#9AA8BD)}

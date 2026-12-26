@@ -1016,6 +1016,19 @@
   {
    "name": "v1462 NFL toss-up (within 1 point of the market) shows Toss-up, no CS side",
    "code": "g\\.toss&&!g\\.ats\\?'<span class=\"tnp toss\">Toss-up</span>'"
+  },
+  {
+   "name": "v1463 Overall board: 2026 practice bracket never counts; two players see real numbers head to head",
+   "code": "if\\(k===\"mm\"&&!\\(typeof MM!==\"undefined\"&&MM&&MM\\.yr>=2027\\)\\)return;"
+  },
+  {
+   "name": "v1463 Game Room Super Bowl Party chip (practice), synced privately",
+   "code": "C\\.push\\(\\[\"Super Bowl Party\",sbpHTML\\(\\)"
+  },
+  {
+   "name": "v1463 Super Bowl Party page exists",
+   "file": "party/index.html",
+   "code": "cs-sbp-v1"
   }
  ]
 }
