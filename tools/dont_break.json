@@ -1029,6 +1029,23 @@
    "name": "v1463 Super Bowl Party page exists",
    "file": "party/index.html",
    "code": "cs-sbp-v1"
+  },
+  {
+   "name": "v1465 Today's cover: featured game at the top of Home",
+   "code": "function cvrPick\\(\\)"
+  },
+  {
+   "name": "v1465 CASHED stamp on won bets",
+   "code": "s\\.className=\"cashed\""
+  },
+  {
+   "name": "v1465 bankroll pill counts to its new number",
+   "code": "localStorage\\.setItem\\(\"cs-pill-last\""
+  },
+  {
+   "name": "v1465 classier look: serif chapter titles",
+   "file": "app.css",
+   "code": "html body h2\\.stt\\{font-family:var\\(--serif\\)"
   }
  ]
 }
