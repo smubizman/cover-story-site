@@ -1046,6 +1046,15 @@
    "name": "v1465 classier look: serif chapter titles",
    "file": "app.css",
    "code": "html body h2\\.stt\\{font-family:var\\(--serif\\)"
+  },
+  {
+   "name": "v1466 weekly challenge ring on the Home scoreboard",
+   "code": "class=\"tdsb-ch "
+  },
+  {
+   "name": "v1466 Top Pick glow, big-game wash, press feel, loading shimmer",
+   "file": "app.css",
+   "code": "\\.tnr\\.tnS:has\\(\\.tnp\\.buy\\)"
   }
  ]
 }
