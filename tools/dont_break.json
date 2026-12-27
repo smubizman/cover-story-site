@@ -1055,6 +1055,11 @@
    "name": "v1466 Top Pick glow, big-game wash, press feel, loading shimmer",
    "file": "app.css",
    "code": "\\.tnr\\.tnS:has\\(\\.tnp\\.buy\\)"
+  },
+  {
+   "name": "v1467 light mode: Game Room You vs Cover Story card keeps light text",
+   "file": "app.css",
+   "code": "html\\.light body \\.pastrip\\.pasb \\.pasy b"
   }
  ]
 }

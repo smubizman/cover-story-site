@@ -6794,3 +6794,6 @@ html body #story button{transition:transform .12s ease}
 .ld{background:linear-gradient(100deg,var(--mut,#9AA8BD) 30%,#F4E7C4 50%,var(--mut,#9AA8BD) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:csshim 1.4s linear infinite}
 @keyframes csshim{from{background-position:120% 0}to{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){.ld{animation:none}html body #story button:active{transform:none}}
+/* v1467 (Scott OK Sun Dec 27 8:10 AM): light mode, the dark You vs Cover Story card in Game Room keeps light text (bankrolls and the lead line were dark on dark) */
+html.light body .pastrip.pasb .pasy b,html.light body .pastrip.pasb .pasm b,html.light body .pastrip.pasb .pal,html.light body .pastrip.pasb .pal *:not(em),html.light body .pastrip.pasb p:not(.pafine),html.light body .pastrip.pasb p:not(.pafine) b{color:#F4F6FA!important}
+html.light body .pastrip.pasb .pah small{color:#9FB0C8!important}
