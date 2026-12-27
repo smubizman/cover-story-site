@@ -6797,3 +6797,8 @@ html body #story button{transition:transform .12s ease}
 /* v1467 (Scott OK Sun Dec 27 8:10 AM): light mode, the dark You vs Cover Story card in Game Room keeps light text (bankrolls and the lead line were dark on dark) */
 html.light body .pastrip.pasb .pasy b,html.light body .pastrip.pasb .pasm b,html.light body .pastrip.pasb .pal,html.light body .pastrip.pasb .pal *:not(em),html.light body .pastrip.pasb p:not(.pafine),html.light body .pastrip.pasb p:not(.pafine) b{color:#F4F6FA!important}
 html.light body .pastrip.pasb .pah small{color:#9FB0C8!important}
+/* v1468 rebuy */
+.parb{display:block;width:100%;margin:10px 0 4px;border:0;border-radius:14px;padding:12px;font:800 15px/1 Inter,var(--sys),sans-serif;color:#0B2340;background:linear-gradient(#f1d58c,#c9a04a);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #8a6a28;cursor:pointer}
+.parbw{margin:10px 0;padding:12px 14px;border:1px solid rgba(212,177,90,.35);border-radius:14px;background:rgba(212,177,90,.07)}
+.parbw p{margin:0;font-weight:700}.parbw small{display:block;color:var(--mut,#9AA8BD);font-size:12px;line-height:1.35}
+.rbn{display:block;font:600 11px/1.2 Inter,sans-serif;color:var(--mut,#9AA8BD);margin-top:2px}

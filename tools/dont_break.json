@@ -377,7 +377,7 @@
   {
    "name": "Bankroll shows your real balance even with no open bets (v1370)",
    "file": "app.js",
-   "code": "pb=CS\\(\\)\\.pb&&CS\\(\\)\\.pb\\(\\),yb=k\\.bal"
+   "code": "pb=CS\\(\\)\\.pb&&CS\\(\\)\\.pb\\(\\),yb=\\(?k\\.(net|bal)"
   },
   {
    "name": "Both bankrolls count from the same start date (v1371)",
@@ -1060,6 +1060,18 @@
    "name": "v1467 light mode: Game Room You vs Cover Story card keeps light text",
    "file": "app.css",
    "code": "html\\.light body \\.pastrip\\.pasb \\.pasy b"
+  },
+  {
+   "name": "v1468 Rebuy $10,000 when free bankroll is under $100 (counted, scoreboards use net)",
+   "code": "window\\.paRebuy=function"
+  },
+  {
+   "name": "v1468 Pick'em picks need $100 free (no going below $0)",
+   "code": "if\\(!prev&&window\\.paFree&&window\\.paFree\\(\\)<100\\)"
+  },
+  {
+   "name": "v1468 cover shows your pick once you have one",
+   "code": "Your pick is in ›"
   }
  ]
 }
