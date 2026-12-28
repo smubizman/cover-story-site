@@ -1116,6 +1116,10 @@
   {
    "name": "v1472 Phone alerts in Settings (locked address, push row)",
    "code": "csPickPush\\(\\{push:\\{e:e"
+  },
+  {
+   "name": "v1473 Key-number note in the best line (A223)",
+   "code": "a key number\""
   }
  ]
 }

@@ -6869,3 +6869,6 @@ html.light .dlh b,html.light .fyh b,html.light .swh b,html.light .fsh>b,html.lig
 
 /* v1472 phone alerts in Settings */
 .pushset .pshb{margin-top:8px;padding:10px 14px;border-radius:10px;border:0;background:#F0DA98;color:#0B2340;font-weight:700;font-size:14px;cursor:pointer}.pushset .pshb.on{background:transparent;color:inherit;border:1px solid currentColor;opacity:.85}.pushset .pshb[disabled]{opacity:.6}.pushset .pshm{margin:8px 0 0;font-size:13px;opacity:.85}
+
+/* v1473 key-number note in the best line (A223) */
+.pabl .pakn{font-style:normal;font-size:12px;font-weight:700;color:#7FD6A4}
