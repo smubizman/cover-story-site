@@ -1080,6 +1080,10 @@
   {
    "name": "v1469 Ride/Fade bets on games that end with no CS pick grade from the final score",
    "code": "f3\\.fin&&f3\\.side&&f3\\.cov!=null"
+  },
+  {
+   "name": "v1470 NHL side needs our win chance 2+ points above Pinnacle, else Toss-up (A211)",
+   "code": "if\\(ne<2\\)\\{o\\.toss=true"
   }
  ]
 }

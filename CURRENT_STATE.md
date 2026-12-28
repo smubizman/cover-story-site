@@ -1,6 +1,6 @@
 # Cover Story: current state (read this first in any new chat)
 
-Updated Mon Dec 28 2026, 7:45 AM CT, by Scott's pinned Cover Story chat.
+Updated Mon Dec 28 2026, 8:30 AM CT, by Scott's pinned Cover Story chat.
 
 ## Who changes what
 - Only Scott's pinned Cover Story chat changes the website code (app.js, app.css, index.html), the rulebook (dashboard record code/addenda), betting rules and scheduled tasks (rule A181).
@@ -9,7 +9,8 @@ Updated Mon Dec 28 2026, 7:45 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1469 (Dec 28). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1470 (Dec 28). Site: https://smubizman.github.io/cover-story-site/
+  - v1470 (Dec 28, Scott OK 7:56 AM, rulebook A211): an NHL game from Dec 28 on is a toss-up unless our win chance is at least 2 points above Pinnacle's for the team picked (tierTip "Our line: <Team> X% to win · Pinnacle Y%"); toss-ups show the Toss-up tag and both bet buttons, the cover says just "Toss-up" for NHL.
   - v1469 (Dec 28, Scott 7:17 AM: bankroll looked off, Jacksonville win not counted): (1) records saved with the database tool's new "notice" wrapper are read through (app J() and tools/make_data.py unwrap); the 7:04 AM data update had made Cover Story's bankroll read $10,000 and let old real-money header lines onto the public site for about 20 minutes (data.json rebuilt 7:20 AM). (2) Ride/Fade bets on a game that ends with no CS pick (QB change, toss-up, pulled pick) grade from the final score and the bet's own line.
   - v1468 (Dec 27): Rebuy. When free bankroll drops under $100, a gold Rebuy $10,000 button shows in the bet sheet and My Bets. Rebuys are counted next to your name (scoreboards, Overall board) and your score vs Cover Story still counts from your first $10,000. Pick'em needs $100 free for a new pick. The cover game now shows "Your pick: MIA +4 · with CS" once you've picked.
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
@@ -62,7 +63,7 @@ Updated Mon Dec 28 2026, 7:45 AM CT, by Scott's pinned Cover Story chat.
   - v1425 (Dec 23): You vs Cover Story streak chip counts all settled picks and fits on one line.
   - v1424 (Dec 22): picks and Play Along bets on games that left the board (graded card removed, no picks row) grade from dash/recentPicks; fixed Bradley +5 stuck on "Waiting on a grade".
   - v1408-v1423 (Dec 21-22): open Top Picks show Data checked (dash/dataCheck); My bets Your numbers (last 7 days, all time, you vs. the model, highlights, by sport); games without our side get both pick buttons from the market line (graded from the final score), started games say picks are closed; team records on Today's games (Scores style); My bets option A (Won/Lost/Live/Open counts, Live now/Open/Settled rows with scores and cover margins, Pick'em bets show team names); Picks list labels Coming up and Recent results; Data status in Settings; pick cards as a scrolling list; Every game rows with quick picks; How we're doing line; last night's finals until 10 AM; Game Room tile text wraps; leaderboard treats the owner device as signed in; checks close the result pop-up; {data:...} records read through; Picks list also holds golf picks, tracked bets and no-picks-today days; game pop-up side buttons work for moneyline picks; By sport card has an Every game / Top Picks switch (Top Picks since Nov 28). Public data.json also drops old real-money notes (Money Makers, bet streaks, real-bet CLV, bet lines in old status/report).
-- Rulebook: newest item A210 (Dec 26), next number A211. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
+- Rulebook: newest item A213 (Dec 28), next number A214. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
 
 ## Rules added recently (all in NEW ITEMS)
 - A189 (Dec 15): no soccer every-game sides; rule freeze until the college formula (cbb-v2) has 150 graded games.
@@ -87,6 +88,9 @@ Updated Mon Dec 28 2026, 7:45 AM CT, by Scott's pinned Cover Story chat.
 - A208 (Dec 26): the same playoff-situation check for the NBA (last 15 days, play-in counts), NHL (last 10 days, goalie rested), MLB (last 10 days, opener or bullpen game counts as rest) and soccer (last 3 matchdays, cup last group matchday) when picks are on; skipped games logged at $0, reviewed at the end of each regular season.
 - A209 (Dec 26): NFL toss-ups. Every-game sides within 1 point of the market (75 of 81 graded sides were, and went 30-45) have no CS side, a Toss-up tag (v1462), and don't count in any record; runs add "tossup": true; the Tuesday review splits the NFL record.
 - A210 (Dec 26, Scott OK 9:35 AM): every run reads Dunks & Threes team ratings with Firecrawl (dunksandthrees.com/ratings, maxAge 0), never a direct download; if that fails or is stale, the A39 backup (Cleaning the Glass, then Massey) is used in the same run so NBA keeps two rating sources.
+- A211 (Dec 28): NHL sides need our win chance 2+ points above Pinnacle's no-vig chance; everything else is a toss-up (no side, not counted), never a side we rate below the market. Review at 30 graded.
+- A212 (Dec 28): CFB every-game gap of 2+ points from the market is a caution: tier Lower at most, never a Top/Proving/fun pick from the gap alone (gap 2+ went 22-31).
+- A213 (Dec 28): CBB Top Picks and the cbb-v2 tracker graded at the opener AND the posted line; no CBB pick above 1 unit until the posted-price record beats 52.4% over 30+ with the line moving our way more often than against (Top Picks 14-16 since Nov 28, CBB 10-14, 3-star 7-11). Review doc: claude/research/logic-review-2026-12-28.md.
 - Real-money betting ended Dec 6; bankrolls use standard -110 odds with no fees.
 
 ## Scheduled tasks check (Tue Dec 22 2026, 8:30-9:00 PM)
