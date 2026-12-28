@@ -2771,6 +2771,125 @@ function cvrHTML(g,k){var ca=colors(g.sp,g.a,{team:""})||{},ch=colors(g.sp,g.h,{
  var row=function(ab,c,nm,s){return'<span class="cvt">'+chip(ab,c)+'<span class="cvn">'+esc(nm)+(typeof srec==="function"?srec(g,ab===g.a?"a":"h"):"")+"</span>"+(L?'<b class="cvs">'+esc(String(s))+"</b>":"")+"</span>"};
  return'<button type="button" class="cvr'+(g.buy?" top":"")+'" data-act="game" data-k="'+k+'" style="--ca:'+A+';--ch:'+H+'"><span class="cvbg" aria-hidden="true"></span><span class="cveb">'+eb+'</span><span class="cvh">'+esc(cvrHead(g))+'</span><span class="cvm">'+row(g.a,ca,an,L?L.a:"")+row(g.h,ch,hn,L?L.h:"")+'</span><span class="cvf">'+(tag?'<span class="cvtag">'+tag+"</span>":"<span></span>")+'<span class="cvgo">'+(L?"Follow it ›":mineIn?"Your pick is in ›":"Tap to make your pick ›")+"</span></span></button>"}
 (function(){var _rc=render;render=function(){var o=_rc.apply(this,arguments);try{if(TAB==="today"&&window.CS_V2){var st=document.querySelector(".stin.tdA");if(st){var old=st.querySelector(".cvr"),g=cvrPick();if(old)old.remove();if(g){if(typeof GC==="undefined"||!GC)GC=[];GC.push(g);var tmp=document.createElement("div");tmp.innerHTML=cvrHTML(g,GC.length-1);var el=tmp.firstChild,sb=st.querySelector(".tdsb");if(sb&&sb.parentNode===st)sb.parentNode.insertBefore(el,sb.nextSibling);else{var hd=st.querySelector(".hdr");if(hd&&hd.parentNode===st)st.insertBefore(el,hd.nextSibling);else st.insertBefore(el,st.firstChild)}}}}}catch(e){}try{csFlip()}catch(e){}try{csCashed()}catch(e){}try{csLoadMark()}catch(e){}return o}})();
+/* ===== v1471 Fun pack (Scott OK Mon Dec 28 2026 9:07 AM: "Let's just go with all of your recommendations here"):
+   (1) friend groups with an invite link, a group board and weekly reactions; (2) the daily pick, one tap on Today's cover,
+   with a streak and a share line; (3) live sweat bars for open bets; (4) monthly ranks, Rookie to Hall of Fame;
+   (5) a simpler start for new players (Game Room extras unlock after 3 picks); (6) a "For you" strip of in-app alerts.
+   Groups and daily picks save to cs-grp-v1 / cs-daily-v1, which sync and are shared with friends (public board table). */
+(function(){
+var OWN="2e116b69-43bf-4da6-af73-d6a2ff94867d",SITE="https://smubizman.github.io/cover-story-site/";
+function lj(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}}
+function sj(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function ct(t){try{return new Date(t).toLocaleDateString("en-CA",{timeZone:"America/Chicago"})}catch(e){return""}}
+function today(){return ct(Date.now())}
+function me(){var u="";try{u=(window.csMyUid&&window.csMyUid())||localStorage.getItem("cs-my-uid")||"";if(!u&&localStorage.getItem("cs-owner-dev")==="1")u=OWN}catch(e){}return u}
+function isOwner(){try{return localStorage.getItem("cs-owner-dev")==="1"||localStorage.getItem("cs-my-uid")===OWN||(window.csMyUid&&window.csMyUid()===OWN)}catch(e){return false}}
+function mo(v){v=Math.round(v||0);return(v>0?"+":v<0?"−":"")+"$"+Math.abs(v).toLocaleString("en-US")}
+function bets(pa){var b=(pa&&pa.b)||{},x=(pa&&pa.x)||{};return Object.keys(b).filter(function(id){return!x[id]}).map(function(id){return b[id]})}
+var WIN={W:1,HW:1},LOSS={L:1,HL:1};
+/* ---------- daily pick ---------- */
+function dly(){var o=lj("cs-daily-v1",null);if(!o||typeof o!=="object")o={v:1,d:{}};o.d=o.d||{};return o}
+function dlyGrade(o){var ch=0;Object.keys(o.d).forEach(function(day){var x=o.d[day];if(!x||x.r||!x.lab)return;try{var f=window.csBetInfo?window.csBetInfo(x.sp,x.a,x.h,x.st,x.lab,null):null;if(f&&f.fin&&f.side&&f.cov!=null){x.r=f.ml?(f.cov>0?"W":"L"):(f.cov>0?"W":f.cov<0?"L":"P");x.res=(f.sa!=null?f.sa+"–"+f.sh:"");ch=1}}catch(e){}});if(ch)sj("cs-daily-v1",o);return o}
+function dlyStats(o){var days=Object.keys(o.d).sort(),st=0,best=0,run=0,w=0,l=0;days.forEach(function(d){var r=o.d[d]&&o.d[d].r;if(r==="W"){w++;run++;best=Math.max(best,run)}else if(r==="L"){l++;run=0}});for(var i=days.length-1;i>=0;i--){var r=o.d[days[i]]&&o.d[days[i]].r;if(!r)continue;if(r==="W")st++;else if(r==="L")break}return{streak:st,best:best,w:w,l:l,played:days.length,days:days}}
+function dlyEmoji(o){var days=Object.keys(o.d).sort().slice(-7);return days.map(function(d){var r=o.d[d].r;return r==="W"?"✅":r==="L"?"❌":r==="P"?"➖":"⏳"}).join("")}
+function lines(g){var m=null;try{m=window.csMline?window.csMline(g):null}catch(e){}var fa,fh;if(m&&m.side&&m.n!=null&&!isNaN(+m.n)){var n=Math.abs(+m.n),s=String(n).replace(/\.0$/,"");if(n===0)return{a:g.a+" PK",h:g.h+" PK"};return m.side==="h"?{a:g.a+" +"+s,h:g.h+" −"+s}:{a:g.a+" −"+s,h:g.h+" +"+s}}
+ var c=String(g.ats||g.tossAts||"").match(/^(.*?)\s*([+\-−])(\d+(?:\.\d+)?)\s*$/);if(c){var neg=c[2]!=="+",num=c[3],picksH=c[1].indexOf(g.hn||"~~")===0||c[1].indexOf(g.h)===0;var hl=(picksH?(neg?"−":"+"):(neg?"+":"−"))+num;return{a:g.a+" "+(hl[0]==="+"?"−":"+")+num,h:g.h+" "+hl}}return null}
+function dlyCard(g){if(!g)return"";var o=dlyGrade(dly()),td=today(),x=o.d[td],S=dlyStats(o),started=Date.parse(g.start)<=Date.now();
+ var head='<div class="dlh"><b>Daily pick</b><small>'+(S.streak?'<span class="dlfire">🔥 '+S.streak+"</span> in a row · ":"")+(S.w+S.l?S.w+"–"+S.l+" all time":"one tap a day")+"</small></div>";
+ if(x){var lab=esc(x.lab),res=x.r==="W"?'<span class="dlw">Covered ✅</span>':x.r==="L"?'<span class="dll">Missed ❌</span>':x.r==="P"?"<span>Push</span>":'<span class="dlp">Result after the game</span>';
+  return'<div class="dly">'+head+'<div class="dlm"><span>Your pick: <b>'+lab+"</b></span>"+res+'</div><div class="dls"><span class="dle">'+dlyEmoji(o)+'</span><button type="button" class="dlsh" data-fun="dshare">Share</button></div></div>'}
+ var L=lines(g);if(!L||started)return'<div class="dly">'+head+'<p class="dln">'+(started?"Today's game has started. A new daily pick comes tomorrow.":"Today's line isn't out yet. Check back soon.")+"</p></div>";
+ var an=g.an||g.a,hn=g.hn||g.h;
+ return'<div class="dly">'+head+'<p class="dlq">Who covers: <b>'+esc(an)+"</b> at <b>"+esc(hn)+'</b>?</p><div class="dlb"><button type="button" data-fun="dpick" data-sd="a" data-lab="'+esc(L.a)+'">'+esc(L.a)+'</button><button type="button" data-fun="dpick" data-sd="h" data-lab="'+esc(L.h)+'">'+esc(L.h)+'</button></div><p class="dln">Free, one tap, no bankroll. Keep the streak going.</p></div>'}
+var DG=null;
+function dlyPick(sd,lab){var g=DG;if(!g)return;if(Date.parse(g.start)<=Date.now()){toast("Too late","Today's game has started.");return}var o=dly(),td=today();if(o.d[td]){toast("Already in","You made today's daily pick.");return}o.d[td]={k:g.sp+"|"+g.a+"|"+g.h+"|"+g.start,sp:g.sp,a:g.a,h:g.h,st:g.start,sd:sd,lab:lab,at:new Date().toISOString()};var ks=Object.keys(o.d).sort();while(ks.length>120){delete o.d[ks.shift()]}sj("cs-daily-v1",o);toast("Daily pick in",lab+". Come back tomorrow for the result.");try{render()}catch(e){}}
+function dlyShare(){var o=dlyGrade(dly()),S=dlyStats(o),txt="Cover Story daily pick\n"+dlyEmoji(o)+(S.streak?"\n🔥 "+S.streak+" in a row":"")+"\n"+(S.w+S.l?S.w+"–"+S.l+" all time\n":"")+SITE;share(txt,"Daily pick copied")}
+function share(txt,done){try{if(navigator.share){navigator.share({text:txt}).catch(function(){});return}}catch(e){}try{navigator.clipboard.writeText(txt).then(function(){toast(done||"Copied","Paste it to your friends.")},function(){prompt0(txt)})}catch(e){prompt0(txt)}}
+function prompt0(txt){toast("Copy this",txt)}
+/* ---------- ranks ---------- */
+var TIERS=[[0,"Rookie"],[40,"Starter"],[100,"Pro"],[200,"All-Star"],[350,"MVP"],[550,"Hall of Fame"]];
+function rankPts(pa,dl,month){var p=0,act=0;bets(pa).forEach(function(b){if(!b||String(ct(b.st||b.at)).slice(0,7)!==month)return;act++;if(WIN[b.r])p+=10;else if(LOSS[b.r])p-=3});p+=Math.min(30,act);var d=(dl&&dl.d)||{};Object.keys(d).forEach(function(day){if(day.slice(0,7)!==month)return;p+=2;if(d[day].r==="W")p+=5});return Math.max(0,p)}
+function rankOf(pts){var t=TIERS[0],nx=null;for(var i=0;i<TIERS.length;i++){if(pts>=TIERS[i][0]){t=TIERS[i];nx=TIERS[i+1]||null}}return{name:t[1],pts:pts,next:nx?nx[1]:null,need:nx?nx[0]-pts:0,i:TIERS.indexOf(t)}}
+function myRank(){return rankOf(rankPts(lj("cs-pa-v1",{}),dly(),today().slice(0,7)))}
+function rchip(r){return'<span class="rkc rk'+r.i+'">'+esc(r.name)+"</span>"}
+/* ---------- groups ---------- */
+function grp(){var o=lj("cs-grp-v1",null);if(!o||typeof o!=="object")o={v:1,g:[],r:{}};o.g=o.g||[];o.r=o.r||{};return o}
+function code6(){var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
+var GR={at:0,busy:0,blobs:null,names:{},err:"",sel:""};
+function grLoad(force){if(GR.busy||!window.csAllLs)return;if(!force&&Date.now()-GR.at<120000&&GR.blobs)return;GR.busy=1;
+ Promise.all([window.csAllLs(),window.csProfiles?window.csProfiles().catch(function(){return[]}):Promise.resolve([])]).then(function(R){var B={},N={};(R[0]||[]).forEach(function(r){if(!r||!r.k||!r.v||typeof r.v.s!=="string")return;var k=r.k.slice(3);if(k!=="cs-grp-v1"&&k!=="cs-pa-v1"&&k!=="cs-daily-v1")return;try{(B[r.user_id]=B[r.user_id]||{})[k]=JSON.parse(r.v.s)}catch(e){}});(R[1]||[]).forEach(function(r){if(r&&r.v&&r.v.name)N[r.user_id]=String(r.v.name).slice(0,24)});GR.blobs=B;GR.names=N;GR.err=""}).catch(function(){GR.err="Couldn’t load your group right now."}).then(function(){GR.at=Date.now();GR.busy=0;grRedraw()})}
+function grRedraw(){try{[].forEach.call(document.querySelectorAll(".grc"),function(el){if(el.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;var t=document.createElement("div");t.innerHTML=grCard();if(t.firstChild)el.replaceWith(t.firstChild)})}catch(e){}try{fyRedraw()}catch(e){}}
+function nameOf(u){if(GR.names[u])return GR.names[u];if(u===OWN)return"Scott";return"Player "+String(u).slice(0,4).toUpperCase()}
+function members(code){var u0=me()||"_me",B=GR.blobs||{},M=[];Object.keys(B).forEach(function(u){var g=B[u]["cs-grp-v1"];if(g&&(g.g||[]).some(function(x){return x.c===code}))M.push(u)});
+ if(u0&&M.indexOf(u0)<0&&grp().g.some(function(x){return x.c===code}))M.push(u0);
+ var ws=wkStart(new Date().toISOString()),wk=String(ws),mon=today().slice(0,7);
+ return M.map(function(u){var B1=B[u]||{},pa=u===u0?lj("cs-pa-v1",{}):B1["cs-pa-v1"],dl=u===u0?dly():B1["cs-daily-v1"],w=0,l=0,pl=0,tot=0;bets(pa).forEach(function(b){if(!b||!b.r)return;tot+=b.pl||0;if(Date.parse(b.st||b.at)>=ws){if(WIN[b.r])w++;else if(LOSS[b.r])l++;pl+=b.pl||0}});
+  var S=dl&&dl.d?dlyStats({d:dl.d}):{streak:0},rx={};Object.keys(B).forEach(function(v){var g=B[v]["cs-grp-v1"];var e=g&&g.r&&g.r[wk]&&g.r[wk][u];if(e)rx[e]=(rx[e]||0)+1});
+  return{u:u,me:u===u0,name:u===u0?"You":nameOf(u),w:w,l:l,pl:pl,tot:tot,streak:S.streak||0,rank:rankOf(rankPts(pa,dl,mon)),rx:rx,mine:((grp().r[wk])||{})[u]||""}}).sort(function(a,b){return b.pl-a.pl||b.w-a.w||b.tot-a.tot})}
+var EMO=["🔥","👏","😂","😬"];
+function grCard(){var o=grp(),u0=me(),signed=!!(window.csMyUid&&window.csMyUid());if(o.g.length&&!GR.blobs)setTimeout(function(){grLoad()},0);
+ var h='<div class="grc"><div class="grhd"><b>👥 Your groups</b><small>Play against friends. Same games, same $10,000, one weekly winner.</small></div>';
+ if(!o.g.length){h+='<div class="grnew"><label for="grnm">Start a group</label><div><input id="grnm" maxlength="24" placeholder="Group name, e.g. Office crew"><button type="button" data-fun="gnew">Create</button></div><label for="grjn">Or join with a code</label><div><input id="grjn" maxlength="6" autocapitalize="characters" placeholder="6-letter code"><button type="button" data-fun="gjoin">Join</button></div></div>';
+  if(!signed&&!isOwner())h+='<p class="grnote">Sign in (Settings) so your friends can see you on the group board.</p>';return h+"</div>"}
+ var sel=o.g.filter(function(x){return x.c===GR.sel})[0]||o.g[0];GR.sel=sel.c;
+ if(o.g.length>1)h+='<div class="grtabs">'+o.g.map(function(x){return'<button type="button" data-fun="gsel" data-c="'+esc(x.c)+'" aria-pressed="'+(x.c===sel.c)+'">'+esc(x.n)+"</button>"}).join("")+"</div>";
+ h+='<div class="grtop"><span class="grn">'+esc(sel.n)+'</span><span class="grcode">Code <b>'+esc(sel.c)+'</b></span><button type="button" class="grinv" data-fun="ginv" data-c="'+esc(sel.c)+'">Invite friends</button></div>';
+ if(!GR.blobs)h+='<p class="lbnote">'+(GR.err||"Loading…")+"</p>";else{var M=members(sel.c);
+  h+='<p class="grwk">This week · resets Monday</p><ol class="grl">'+M.map(function(m,i){var rx=Object.keys(m.rx).map(function(e){return'<span class="grx">'+e+(m.rx[e]>1?m.rx[e]:"")+"</span>"}).join("");
+   var rb=m.me?"":'<span class="grrb">'+EMO.map(function(e){return'<button type="button" data-fun="greact" data-u="'+esc(m.u)+'" data-e="'+e+'" aria-pressed="'+(m.mine===e)+'" aria-label="React '+e+'">'+e+"</button>"}).join("")+"</span>";
+   return'<li class="'+(m.me?"you":"")+'"><span class="grr">'+(i+1)+(i===0&&(m.w+m.l)?" 👑":"")+'</span><span class="grpn"><b>'+esc(m.name)+"</b>"+rchip(m.rank)+"<small>"+m.w+"–"+m.l+" this week"+(m.streak?" · 🔥"+m.streak+" daily":"")+"</small>"+(rx?'<span class="grxs">'+rx+"</span>":"")+"</span><strong class=\""+(m.pl>0?"up":m.pl<0?"dn":"")+"\">"+mo(m.pl)+"</strong>"+rb+"</li>"}).join("")+"</ol>";
+  if(M.length<2)h+='<p class="grnote">Just you so far. Tap Invite friends and send them the link.</p>'}
+ if(!signed&&!isOwner())h+='<p class="grnote">Sign in (Settings) so your friends can see you on the group board.</p>';
+ h+='<details class="grmore"><summary>Add or leave a group</summary><div class="grnew"><label for="grnm">Start another group</label><div><input id="grnm" maxlength="24" placeholder="Group name"><button type="button" data-fun="gnew">Create</button></div><label for="grjn">Join with a code</label><div><input id="grjn" maxlength="6" autocapitalize="characters" placeholder="6-letter code"><button type="button" data-fun="gjoin">Join</button></div><button type="button" class="grleave" data-fun="gleave" data-c="'+esc(sel.c)+'">Leave '+esc(sel.n)+"</button></div></details>";
+ return h+"</div>"}
+function gAdd(c,n){var o=grp();c=String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);if(c.length!==6)return toast("Check the code","Group codes have 6 letters and numbers."),false;if(o.g.some(function(x){return x.c===c})){GR.sel=c;return true}if(o.g.length>=5)return toast("Group limit","You can be in up to 5 groups."),false;o.g.push({c:c,n:String(n||"Group "+c).slice(0,24),at:new Date().toISOString()});sj("cs-grp-v1",o);GR.sel=c;GR.at=0;return true}
+/* invite link: ?join=CODE&gn=Name joins on open */
+try{var q=new URLSearchParams(location.search),jc=q.get("join");if(jc){var jn=q.get("gn")||"";setTimeout(function(){if(gAdd(jc,jn)){toast("You're in",(jn||"The group")+" is in Game Room › Friends. Make a pick to get on the board.");try{history.replaceState(null,"",location.pathname)}catch(e){}}},800)}}catch(e){}
+/* ---------- live sweat ---------- */
+function sweat(){var k=null;try{k=window.paBook&&window.paBook()}catch(e){}if(!k)return"";var L=[];bets(k.o).forEach(function(b){if(!b||b.r||!b.id||!b.lab)return;var q=String(b.id).split("|");try{var f=window.csBetInfo?window.csBetInfo(q[0],q[1],q[2],q.slice(3).join("|"),b.lab,null):null;if(f&&f.live&&f.cov!=null&&f.side)L.push({b:b,f:f})}catch(e){}});if(!L.length)return"";
+ return'<div class="swt"><div class="swh"><span class="swdot"></span><b>Sweating now</b><small>'+L.length+" live bet"+(L.length>1?"s":"")+"</small></div>"+L.slice(0,4).map(function(x){var c=x.f.cov,ml=x.f.ml,pos=Math.max(3,Math.min(97,50+c*(ml?8:3.2))),st=ml?(c>0?"Winning by "+c:c<0?"Down "+(-c):"Tied"):(c>0?"Covering by "+c:c<0?"Needs "+(-c)+" more":"Right on the number");
+  return'<div class="swr"><div class="swt1"><b>'+esc(x.b.lab)+'</b><span>'+esc(x.f.an||"")+" "+x.f.sa+" · "+esc(x.f.hn||"")+" "+x.f.sh+(x.f.detail?" · "+esc(String(x.f.detail).slice(0,16)):"")+'</span></div><div class="swbar'+(c>0?" up":c<0?" dn":"")+'"><i style="left:'+pos.toFixed(1)+'%"></i></div><small class="'+(c>0?"up":c<0?"dn":"")+'">'+st+" · $"+Math.round(+x.b.amt||0).toLocaleString("en-US")+" riding</small></div>"}).join("")+"</div>"}
+/* ---------- for you (in-app alerts) ---------- */
+function fyItems(){var out=[],k=null;try{k=window.paBook&&window.paBook()}catch(e){}var last=+(localStorage.getItem("cs-fy-seen")||0),now=Date.now();
+ if(k){var set=bets(k.o).filter(function(b){return b&&b.r&&b.at2&&Date.parse(b.at2)>last&&last>0}),pl=set.reduce(function(s,b){return s+(b.pl||0)},0);if(set.length)out.push({i:pl>=0?"💰":"📉",t:set.length+" bet"+(set.length>1?"s":"")+" settled since your last visit: "+mo(pl),go:"mybets"});
+  var soon=bets(k.o).filter(function(b){var s=Date.parse(b.st);return b&&!b.r&&s>now&&s-now<90*6e4}).sort(function(a,b){return Date.parse(a.st)-Date.parse(b.st)})[0];if(soon)out.push({i:"⏰",t:soon.lab+" starts in "+Math.max(1,Math.round((Date.parse(soon.st)-now)/6e4))+" min",go:"mybets"})}
+ var o=dly();if(!o.d[today()]&&DG&&Date.parse(DG.start)>now)out.push({i:"🎯",t:"Today's daily pick is waiting. One tap.",go:"daily"});
+ var G=grp();if(G.g.length&&GR.blobs){G.g.forEach(function(g){var M=members(g.c),pos=M.findIndex(function(m){return m.me}),pk="cs-grp-pos-"+g.c,old=+(localStorage.getItem(pk)||0);if(pos>=0){if(old&&pos+1>old&&M[pos-1])out.push({i:"👀",t:M[pos-1].name+" passed you in "+g.n,go:"friends"});try{localStorage.setItem(pk,String(pos+1))}catch(e){}}})}
+ return out.slice(0,3)}
+var FYD=0;function fyHTML(){if(FYD)return"";var I=fyItems();if(!I.length)return"";return'<div class="fyw"><div class="fyh"><b>For you</b><button type="button" data-fun="fyx" aria-label="Dismiss">×</button></div>'+I.map(function(x){return'<button type="button" class="fyi" data-fun="fygo" data-go="'+x.go+'"><span>'+x.i+"</span><em>"+esc(x.t)+"</em><b>›</b></button>"}).join("")+"</div>"}
+function fyRedraw(){var el=document.querySelector(".fyw");if(!el)return;var t=document.createElement("div");t.innerHTML=fyHTML();if(t.firstChild)el.replaceWith(t.firstChild);else el.remove()}
+/* ---------- simpler start for new players ---------- */
+function picksN(){var n=0;try{n+=bets(lj("cs-pa-v1",{})).length}catch(e){}try{n+=Object.keys(dly().d).length}catch(e){}try{n+=Object.keys((lj("cs-arena-v1",{})||{}).btm||{}).length}catch(e){}return n}
+function isNew(){try{if(localStorage.getItem("cs-newbie-test")==="1")return picksN()<3;if(navigator.webdriver||isOwner())return false}catch(e){return false}return picksN()<3}
+function lockHTML(gone){return'<div class="lockn"><b>🔒 More games unlock after 3 picks</b><small>'+esc(gone.join(" · "))+". You have "+Math.min(picksN(),3)+" of 3.</small></div>"}
+function startHTML(){if(!isNew())return"";var n=picksN(),o=dly(),hasB=bets(lj("cs-pa-v1",{})).length>0,step=function(ok,t,s){return'<li class="'+(ok?"ok":"")+'"><i>'+(ok?"✓":"")+"</i><span><b>"+t+"</b><small>"+s+"</small></span></li>"};
+ return'<div class="fsh"><b>Start here</b><ol>'+step(!!o.d[today()],"Make today's daily pick","One tap on the game below. Free.")+step(hasB,"Ride or Fade Cover Story","Tap any game and take a side with your $10,000.")+step(n>=3,"Make 3 picks","Unlocks all of Game Room: Survivor, brackets, futures, fantasy and the Super Bowl Party. "+Math.min(n,3)+" of 3.")+"</ol></div>"}
+/* ---------- wiring ---------- */
+function wrapPm(){var _pm=window.paMini;if(!_pm||_pm.__fun)return;window.paMini=function(){var h=_pm.apply(this,arguments);try{var r=myRank(),nx=r.next?' <small>'+r.need+" to "+esc(r.next)+"</small>":"";if(h&&h.lastIndexOf("</div>")>0){var i=h.lastIndexOf("</div>");h=h.slice(0,i)+'<div class="frk">This month '+rchip(r)+" <span>"+r.pts+" pts</span>"+nx+"</div>"+sweat()+h.slice(i)}}catch(e){}return h};window.paMini.__fun=1}wrapPm();
+var _sh=storyHTML;storyHTML=function(ch,C){try{if(ch==="Play"&&C&&C.length&&C[0][0]==="Home"){var f=C.filter(function(c){return c[0]==="Friends"})[0];if(f){if(f[1].indexOf('class="grc"')<0)f[1]=grCard()+f[1]}else C.push(["Friends",grCard()+footer(),"s3 sta","friends","Friends"]);
+  if(isNew()){var keep={"Home":1,"Pick'em":1,"Friends":1},HIDE={"CFP":1,"NFL":1,"March Madness":1,"Bracket":1},gone=C.filter(function(c){return!keep[c[0]]}).map(function(c){return c[0]}).filter(function(n){return!HIDE[n]});for(var i=C.length-1;i>=0;i--)if(!keep[C[i][0]])C.splice(i,1);/* later wrappers (Futures, Super Bowl Party) push their chapters after this one runs: catch those too */var _push=C.push;C.push=function(x){if(x&&!keep[x[0]]){if(!HIDE[x[0]]&&gone.indexOf(x[0])<0){gone.push(x[0]);try{var lk=C[0][1].match(/<div class="lockn">[\s\S]*?<\/div>/);if(lk)C[0][1]=C[0][1].replace(lk[0],lockHTML(gone))}catch(e){}}return C.length}return _push.apply(C,arguments)};C[0][1]=lockHTML(gone)+C[0][1]}}}catch(e){}return _sh(ch,C)};
+var _rd=render;render=function(){try{wrapPm()}catch(e){}var o=_rd.apply(this,arguments);try{if(TAB==="today"&&window.CS_V2){var st=document.querySelector(".stin.tdA");if(st){[].forEach.call(st.querySelectorAll(".dly,.fyw,.fsh"),function(e){e.remove()});DG=null;try{DG=cvrPick()}catch(e){}var cv=st.querySelector(".cvr"),sb=st.querySelector(".tdsb"),mk=function(h){var t=document.createElement("div");t.innerHTML=h;return t.firstChild};
+  var dc=DG?mk(dlyCard(DG)):null;if(dc){if(cv&&cv.parentNode)cv.parentNode.insertBefore(dc,cv.nextSibling);else if(sb&&sb.parentNode)sb.parentNode.insertBefore(dc,sb.nextSibling)}
+  var fy=mk(fyHTML()),sh=mk(startHTML());if(sb&&sb.parentNode){if(fy)sb.parentNode.insertBefore(fy,sb);if(sh)sb.parentNode.insertBefore(sh,sb.nextSibling)}
+  if(grp().g.length&&!GR.blobs)grLoad()}}}catch(e){}return o};
+window.addEventListener("pagehide",function(){try{localStorage.setItem("cs-fy-seen",String(Date.now()))}catch(e){}});
+try{if(!localStorage.getItem("cs-fy-seen"))localStorage.setItem("cs-fy-seen",String(Date.now()))}catch(e){}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fun]");if(!b)return;var a=b.getAttribute("data-fun");e.preventDefault();e.stopPropagation();
+ if(a==="dpick")return dlyPick(b.getAttribute("data-sd"),b.getAttribute("data-lab"));
+ if(a==="dshare")return dlyShare();
+ if(a==="gnew"){var w=b.closest(".grnew"),i=w&&w.querySelector("#grnm"),n=(i&&i.value||"").replace(/\s+/g," ").trim();if(!n){i&&i.focus();return}if(gAdd(code6(),n)){toast("Group created",n+". Tap Invite friends to send the link.");grLoad(true);grRedraw()}return}
+ if(a==="gjoin"){var w2=b.closest(".grnew"),j=w2&&w2.querySelector("#grjn");if(gAdd(j&&j.value,"")){toast("Joined","You're in. Your friends' names show once the board loads.");grLoad(true);grRedraw()}return}
+ if(a==="gsel"){GR.sel=b.getAttribute("data-c");return grRedraw()}
+ if(a==="ginv"){var c=b.getAttribute("data-c"),g=grp().g.filter(function(x){return x.c===c})[0]||{n:""},url=SITE+"?join="+encodeURIComponent(c)+"&gn="+encodeURIComponent(g.n||"");return share("Join my Cover Story group \""+(g.n||c)+"\": "+url+"\nOr enter code "+c+" in Game Room › Friends.","Invite link copied")}
+ if(a==="gleave"){var c2=b.getAttribute("data-c"),o=grp();o.g=o.g.filter(function(x){return x.c!==c2});sj("cs-grp-v1",o);GR.sel="";toast("Left the group","You can rejoin any time with the code "+c2+".");return grRedraw()}
+ if(a==="greact"){var u=b.getAttribute("data-u"),em=b.getAttribute("data-e"),o2=grp(),wk=String(wkStart(new Date().toISOString()));Object.keys(o2.r).forEach(function(x){if(x!==wk)delete o2.r[x]});o2.r[wk]=o2.r[wk]||{};if(o2.r[wk][u]===em)delete o2.r[wk][u];else o2.r[wk][u]=em;sj("cs-grp-v1",o2);return grRedraw()}
+ if(a==="fyx"){FYD=1;var el=document.querySelector(".fyw");if(el)el.remove();return}
+ if(a==="fygo"){var go=b.getAttribute("data-go");if(go==="daily"){var d=document.querySelector(".dly");if(d)d.scrollIntoView({behavior:"smooth",block:"center"});return}var tab=go==="mybets"?"My Bets":"Game Room",nv=[].filter.call(document.querySelectorAll("nav a,nav button"),function(x){return x.innerText.trim().split("\n").pop()===tab})[0];if(nv)nv.click();if(go==="friends")setTimeout(function(){var ch=[].filter.call(document.querySelectorAll(".stm button,.stm a"),function(x){return x.innerText.trim()==="Friends"})[0];if(ch)ch.click()},300);return}
+},true);
+window.csFun={grp:grp,dly:dly,members:members,myRank:myRank,isNew:isNew,grLoad:grLoad};
+})();
+
+
 /* v1466: "Loading…" lines shimmer while they wait */function csLoadMark(){[].forEach.call(document.querySelectorAll("p.soon:not(.ld),p.lbnote:not(.ld)"),function(e){if(/^\s*Loading/.test(e.textContent))e.classList.add("ld")})}setInterval(function(){try{csLoadMark()}catch(e){}},1500);
 /* scores that flip when they change (live rows on Home, Scores cards) */
 var CSFLIP={};function csFlip(){[].forEach.call(document.querySelectorAll(".stcard.on .tnS-sc,.stcard.on .cvs,.stcard.on .sbsc,.stcard.on .lsc"),function(e,i){var r=e.closest("button,.card,.lcard,div"),key=(r?r.textContent.replace(/\d+/g,"").slice(0,60):"")+"|"+i,v=e.textContent;if(CSFLIP[key]!=null&&CSFLIP[key]!==v){e.classList.remove("csflip");void e.offsetWidth;e.classList.add("csflip")}CSFLIP[key]=v})}
@@ -2874,7 +2993,7 @@ window.addEventListener("resize",soon);setTimeout(deckFade,600)})();
    meant to sit in a website; it cannot read anyone's data without that person's sign-in. Local copies stay as a backup. */
 (function(){
 var SB="https://hfhjarvjlfuecpkoikwo.supabase.co",KEY="sb_publishable_0qCLtTte8j52MK4_6yKYEw_Wpo9-qCx",SK="cs-sb-sess",TK="cs-sbts",SYNC=0;
-function isMir(k){return k==="cs-fav-v1"||k==="cs-ff-v1"||k==="cs-mm26"||k==="cs-cfp26r"||k==="cs-pa-v1"||k==="cs-arena-v1"||k==="cs-fut-v1"||k==="cs-nfl26b"||/^cs-ffc-/.test(k)}
+function isMir(k){return k==="cs-fav-v1"||k==="cs-grp-v1"||k==="cs-daily-v1"||/* v1471: friend groups and the daily pick are shared with your group */k==="cs-ff-v1"||k==="cs-mm26"||k==="cs-cfp26r"||k==="cs-pa-v1"||k==="cs-arena-v1"||k==="cs-fut-v1"||k==="cs-nfl26b"||/^cs-ffc-/.test(k)}
 /* v1451 (Scott, Thu Dec 24 9:10 AM: "every game and everything really that we do needs to sync across both computer and mobile"): your streak, pinned games, bet size, bankroll, badges and celebrations you already saw follow you too. These stay private (never copied to the public leaderboard table). */
 var CSPRIV=["cs-streak-v1","cs-pin-v1","cs-betpct-v1","cs-bank-v1","cs-badge-seen-v1","cs-reveal-v1","cs-celeb-v1","cs-sbp-v1"];/* v1463: Super Bowl Party saves sync too (private) */
 function isSafe(k){return isMir(k)||CSPRIV.indexOf(k)>=0}
@@ -2955,7 +3074,7 @@ window.csSignBox=function(){try{var w="";try{var y=JSON.parse(localStorage.getIt
 /* v1352 (Scott OK Wed Dec 9 2026): Pick'em picks are also copied to the shared table cs_picks (anyone can read,
    only the owner can write) so the scheduled runs can see website picks and the app is the same everywhere. */
 function pickUid(t){try{return JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub||""}catch(e){return""}}
-window.csAllPicks=function(){return api("/rest/v1/cs_picks?select=user_id,k,v&k=not.like.ls:*&limit=20000")};window.csAllLs=function(){return api("/rest/v1/cs_picks?select=user_id,k,v&k=like.ls:*&limit=20000")};/* v1448: Game Room saves for the overall leaderboard */
+window.csAllPicks=function(){return api("/rest/v1/cs_picks?select=user_id,k,v&k=not.like.ls:*&limit=20000")};window.csAllLs=function(){return api("/rest/v1/cs_picks?select=user_id,k,v&k=like.ls:*&limit=20000")};window.csProfiles=function(){return api("/rest/v1/cs_picks?select=user_id,v&k=eq.profile&limit=5000")};/* v1471: names for friend groups *//* v1448: Game Room saves for the overall leaderboard */
 window.csMyUid=function(){var s=sess();return s?pickUid(s.access_token):""};
 /* v1367 (Scott, Thu Dec 10 9:36 AM: "I don't wanna have to re-pick every game"): your picks are in the public picks table, so this device remembers who you are and reloads them from there on every open, signed in or not. Signing in is only needed to SAVE a new pick. */
 window.csRestorePicks=function(){var u="";try{u=(window.csMyUid&&window.csMyUid())||"";if(u)localStorage.setItem("cs-my-uid",u);else u=localStorage.getItem("cs-my-uid")||"";if(!u&&localStorage.getItem("cs-owner-dev")==="1")u="2e116b69-43bf-4da6-af73-d6a2ff94867d"}catch(e){}if(!/^[0-9a-f-]{36}$/.test(u))return Promise.resolve(0);

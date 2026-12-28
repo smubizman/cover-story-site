@@ -1,6 +1,6 @@
 # Cover Story: current state (read this first in any new chat)
 
-Updated Mon Dec 28 2026, 9:30 AM CT, by Scott's pinned Cover Story chat.
+Updated Mon Dec 28 2026, 10:10 AM CT, by Scott's pinned Cover Story chat.
 
 ## Who changes what
 - Only Scott's pinned Cover Story chat changes the website code (app.js, app.css, index.html), the rulebook (dashboard record code/addenda), betting rules and scheduled tasks (rule A181).
@@ -9,7 +9,8 @@ Updated Mon Dec 28 2026, 9:30 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1470 (Dec 28). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1471 (Dec 28). Site: https://smubizman.github.io/cover-story-site/
+  - v1471 (Dec 28, Scott OK 9:07 AM "go with all of your recommendations" for a more fun app): fun pack, all in one module after the cover wrapper (search "v1471 Fun pack"): (1) friend groups in Game Room › Friends (create or join by 6-letter code, invite link ?join=CODE&gn=Name, weekly board by $ with ranks, daily streaks and emoji reactions; saved in cs-grp-v1, shared through the public table); (2) daily pick card under Today's cover (one tap on the cover game's line, graded from the final, streak, share line; cs-daily-v1, shared); (3) Sweating now on the Home scoreboard for live bets (score, covering by / needs, moving bar); (4) monthly rank under the scoreboard (Rookie, Starter, Pro, All-Star, MVP, Hall of Fame; W +10, L −3, +1 per bet up to 30, daily +2 / +5 if right); (5) new players (not the owner, fewer than 3 picks) see Start here and only Home, Pick'em and Friends in Game Room until 3 picks (skipped for automated tests via navigator.webdriver; force with localStorage cs-newbie-test=1); (6) For you strip above the scoreboard (bets settled since last visit, bet starting within 90 min, daily pick waiting, a friend passed you). Phone push notifications not built (needs keys; asked Scott).
   - v1470 (Dec 28, Scott OK 7:56 AM, rulebook A211): an NHL game from Dec 28 on is a toss-up unless our win chance is at least 2 points above Pinnacle's for the team picked (tierTip "Our line: <Team> X% to win · Pinnacle Y%"); toss-ups show the Toss-up tag and both bet buttons, the cover says just "Toss-up" for NHL.
   - v1469 (Dec 28, Scott 7:17 AM: bankroll looked off, Jacksonville win not counted): (1) records saved with the database tool's new "notice" wrapper are read through (app J() and tools/make_data.py unwrap); the 7:04 AM data update had made Cover Story's bankroll read $10,000 and let old real-money header lines onto the public site for about 20 minutes (data.json rebuilt 7:20 AM). (2) Ride/Fade bets on a game that ends with no CS pick (QB change, toss-up, pulled pick) grade from the final score and the bet's own line.
   - v1468 (Dec 27): Rebuy. When free bankroll drops under $100, a gold Rebuy $10,000 button shows in the bet sheet and My Bets. Rebuys are counted next to your name (scoreboards, Overall board) and your score vs Cover Story still counts from your first $10,000. Pick'em needs $100 free for a new pick. The cover game now shows "Your pick: MIA +4 · with CS" once you've picked.

@@ -1084,6 +1084,30 @@
   {
    "name": "v1470 NHL side needs our win chance 2+ points above Pinnacle, else Toss-up (A211)",
    "code": "if\\(ne<2\\)\\{o\\.toss=true"
+  },
+  {
+   "name": "v1471 friend groups: create/join by code, invite link, weekly board with reactions",
+   "code": "function grCard\\(\\)"
+  },
+  {
+   "name": "v1471 daily pick on Today's cover with streak and share",
+   "code": "function dlyCard\\(g\\)"
+  },
+  {
+   "name": "v1471 live sweat bar for open bets",
+   "code": "function sweat\\(\\)"
+  },
+  {
+   "name": "v1471 monthly ranks Rookie to Hall of Fame",
+   "code": "Hall of Fame\"\\]\\]"
+  },
+  {
+   "name": "v1471 new players: Game Room extras unlock after 3 picks",
+   "code": "function isNew\\(\\)"
+  },
+  {
+   "name": "v1471 For you strip of in-app alerts",
+   "code": "function fyHTML\\(\\)"
   }
  ]
 }
