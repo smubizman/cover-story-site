@@ -3258,12 +3258,18 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  if(a==="list")return listSheet();
  if(a==="amt"&&w){w.querySelector(".paown input").value=b.getAttribute("data-v");return upd(w)}
  if(a==="place"&&w){var v=Math.round(+w.querySelector(".paown input").value||0);if(!(v>0)){note("Pick an amount first");return}if(v>+w.dataset.av){note("That’s more than your free bankroll");return}if(Date.now()>=Date.parse(w.dataset.st)){note("This game has started");return close()}
-  var o=ld();o.b[w.dataset.id]={id:w.dataset.id,lab:w.dataset.lab,amt:v,sg:+w.dataset.sg,sp:w.dataset.sp,st:w.dataset.st,at:new Date().toISOString(),side:w.dataset.side==="o"?"o":"m"};sv(o);close();note("You’re in: "+m0(v)+" on "+w.dataset.lab);return redraw()}
+  var o=ld();if(o.x&&o.x[w.dataset.id])delete o.x[w.dataset.id];o.b[w.dataset.id]={id:w.dataset.id,lab:w.dataset.lab,amt:v,sg:+w.dataset.sg,sp:w.dataset.sp,st:w.dataset.st,at:new Date().toISOString(),side:w.dataset.side==="o"?"o":"m"};sv(o);close();note("You’re in: "+m0(v)+" on "+w.dataset.lab);return redraw()}
  if(a==="rebuy"){var nrb=window.paRebuy();note("Rebuy done: "+m0(B0)+" added (rebuy "+nrb+"). Your score still counts from your first "+m0(B0)+".");if(w)close();return redraw()}
  if(a==="remove"&&w){var o2=ld();delete o2.b[w.dataset.id];o2.x=o2.x||{};o2.x[w.dataset.id]=new Date().toISOString();sv(o2);close();note("Bet removed");return redraw()}
 },true);
 document.addEventListener("input",function(e){var w=e.target.closest&&e.target.closest(".pasheet");if(w)upd(w)});
 })();
+/* v1474 (Scott, Mon Dec 28 4:54 PM: removed his Giants-Lions bet to change it and then couldn't bet; "should've been caught when I said to pretend to be a new user and click on everything"): the game pop-up redraws its bet area right after a bet is placed, changed or removed, so it never keeps showing an old "You're in" line with only a Change link. */
+(function(){var PG={},_pg=window.paGame;if(typeof _pg!=="function")return;
+ window.paGame=function(g){var h=_pg.apply(this,arguments);try{var m=/data-id="([^"]+)"/.exec(h||"");if(m&&g)PG[m[1].replace(/&amp;/g,"&")]=g}catch(e){}return h};
+ function fix(){try{document.querySelectorAll(".pagame").forEach(function(el){var q=el.querySelector("[data-id]"),id=q&&q.getAttribute("data-id"),g=id&&PG[id];if(!g)return;var t=document.createElement("div");t.innerHTML=window.paGame(g)||"";var n=t.firstElementChild;if(n)el.replaceWith(n);else el.remove()})}catch(e){}}
+ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pa="place"],[data-pa="remove"]');if(b)setTimeout(fix,30)},true);
+ window.paGameFix=fix})();
 
 /* v1354 visual refresh step 1 (Scott OK Wed Dec 9 2:08 PM, direction A Broadcast): thin line icons in the bottom tabs, one color, same on every phone */
 (function(){function L(d){return'<svg class="il" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+"</svg>"}

@@ -67,6 +67,23 @@ function bets() { const o = {v: 1, b: {}}, st = new Date(Date.parse(when) + 3 * 
         const k = await p.evaluate(() => { const o = document.querySelector('.ov'); if (!o) return -1; const n2 = o.querySelectorAll('[data-pa=open]').length, st = /picks are closed/i.test(o.innerText); document.querySelectorAll('.ov').forEach(x => x.remove()); return st ? 2 : n2; });
         if (k < 2) P((t === 'today' ? 'Home' : 'Scores') + ': game has no bet buttons: ' + g);
       }
+      // v1474 (Scott, Dec 28 4:54 PM): in one game pop-up, bet, change, remove and bet again without closing it
+      if (t === 'today') {
+        const step = async s => { await p.evaluate(s => { const e = [...document.querySelectorAll(s)].pop(); e && e.click(); }, s); await p.waitForTimeout(500); };
+        const opened = await p.evaluate(() => { const r = [...document.querySelectorAll('[data-act=game]')].find(r => r.offsetParent !== null && !r.closest('.lnf') && !/\bFinal\b|\bLive\b|\bQ[1-4]\b|\bHalf\b|\bOT\b|\d+(st|nd|rd|th)\b/i.test(r.innerText)); if (!r) return null; r.click(); return r.innerText.replace(/\s+/g, ' ').trim().slice(0, 40); });
+        await p.waitForTimeout(600);
+        const state = () => p.evaluate(() => { const o = document.querySelector('.ov'); if (!o) return 'closed'; return /You’re in for/.test(o.innerText) ? 'in' : o.querySelectorAll('.pagame [data-pa=open]').length >= 2 ? 'sides' : 'none'; });
+        if (opened && await state() === 'sides') {
+          await step('.ov .pagame [data-pa=open]'); await step('.pasheet [data-pa=place]');
+          if (await state() !== 'in') P('Home: game pop-up does not show the bet right after placing it: ' + opened);
+          await step('.ov .pagame [data-pa=open]'); await step('.pasheet [data-pa=remove]');
+          if (await state() !== 'sides') P('Home: after removing a bet the game pop-up has no bet buttons: ' + opened);
+          await step('.ov .pagame [data-pa=open]'); await step('.pasheet [data-pa=place]');
+          if (await state() !== 'in') P('Home: could not bet again after removing a bet: ' + opened);
+          await step('.ov .pagame [data-pa=open]'); await step('.pasheet [data-pa=remove]');
+        }
+        await p.evaluate(() => document.querySelectorAll('.ov').forEach(x => x.remove()));
+      }
     }
     await c.close();
   }

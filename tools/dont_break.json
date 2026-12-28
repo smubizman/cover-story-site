@@ -1120,6 +1120,10 @@
   {
    "name": "v1473 Key-number note in the best line (A223)",
    "code": "a key number\""
+  },
+  {
+   "name": "v1474 Game pop-up redraws its bet area after placing or removing a bet",
+   "code": "window\\.paGameFix=fix"
   }
  ]
 }
