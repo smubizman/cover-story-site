@@ -1,6 +1,6 @@
 # Cover Story: current state (read this first in any new chat)
 
-Updated Sun Dec 27 2026, 9:20 AM CT, by Scott's pinned Cover Story chat.
+Updated Mon Dec 28 2026, 7:45 AM CT, by Scott's pinned Cover Story chat.
 
 ## Who changes what
 - Only Scott's pinned Cover Story chat changes the website code (app.js, app.css, index.html), the rulebook (dashboard record code/addenda), betting rules and scheduled tasks (rule A181).
@@ -9,7 +9,8 @@ Updated Sun Dec 27 2026, 9:20 AM CT, by Scott's pinned Cover Story chat.
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
 
 ## Latest versions
-- Website: v1468 (Dec 27). Site: https://smubizman.github.io/cover-story-site/
+- Website: v1469 (Dec 28). Site: https://smubizman.github.io/cover-story-site/
+  - v1469 (Dec 28, Scott 7:17 AM: bankroll looked off, Jacksonville win not counted): (1) records saved with the database tool's new "notice" wrapper are read through (app J() and tools/make_data.py unwrap); the 7:04 AM data update had made Cover Story's bankroll read $10,000 and let old real-money header lines onto the public site for about 20 minutes (data.json rebuilt 7:20 AM). (2) Ride/Fade bets on a game that ends with no CS pick (QB change, toss-up, pulled pick) grade from the final score and the bet's own line.
   - v1468 (Dec 27): Rebuy. When free bankroll drops under $100, a gold Rebuy $10,000 button shows in the bet sheet and My Bets. Rebuys are counted next to your name (scoreboards, Overall board) and your score vs Cover Story still counts from your first $10,000. Pick'em needs $100 free for a new pick. The cover game now shows "Your pick: MIA +4 · with CS" once you've picked.
   - v1399: the Dec 21 look is the normal look (flat team chips, scoreboard pick cards with team-color wash, 'Our side' and 'Line' labels, sentence case, Scores three across on computers, streak and badge chips). ?look=now brings back the old look on one browser.
   - v1400: Today's games grouped by sport, one header per sport with a faint ball in the background; sport marks use the original ball pictures.

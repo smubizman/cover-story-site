@@ -1072,6 +1072,14 @@
   {
    "name": "v1468 cover shows your pick once you have one",
    "code": "Your pick is in ›"
+  },
+  {
+   "name": "v1469 records wrapped with the database tool's notice are read through (Cover Story bankroll went to $10,000 on Dec 28)",
+   "code": "updatedAt\\|notice\\)\\$"
+  },
+  {
+   "name": "v1469 Ride/Fade bets on games that end with no CS pick grade from the final score",
+   "code": "f3\\.fin&&f3\\.side&&f3\\.cov!=null"
   }
  ]
 }
