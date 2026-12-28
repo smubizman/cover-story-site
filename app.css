@@ -6863,3 +6863,9 @@ html.light body .pastrip.pasb .pah small{color:#9FB0C8!important}
 .grleave{margin-top:8px;border:1px solid color-mix(in srgb,#ff6b6b 50%,transparent);background:none;color:#ff8f8f;border-radius:12px;padding:8px;cursor:pointer}
 html.light .dlh b,html.light .fyh b,html.light .swh b,html.light .fsh>b,html.light .grhd b{color:#0B2340}
 .grpn .rkc{justify-self:start;margin:2px 0}
+
+/* v1472 best line in the bet sheet (A221) */
+.pabl{margin:6px 0 10px;font-size:13px;color:var(--mut,#AEC0D9);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline}.pabl b{color:var(--gold,#F0DA98);font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.pabl span{color:inherit;font-weight:600}.pabl small{flex-basis:100%;font-size:11.5px;opacity:.8}
+
+/* v1472 phone alerts in Settings */
+.pushset .pshb{margin-top:8px;padding:10px 14px;border-radius:10px;border:0;background:#F0DA98;color:#0B2340;font-weight:700;font-size:14px;cursor:pointer}.pushset .pshb.on{background:transparent;color:inherit;border:1px solid currentColor;opacity:.85}.pushset .pshb[disabled]{opacity:.6}.pushset .pshm{margin:8px 0 0;font-size:13px;opacity:.85}

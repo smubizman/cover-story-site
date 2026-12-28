@@ -23,7 +23,19 @@ jobs:
         with:
           ref: main
           sparse-checkout: tools
+      # v1472 (Scott OK Mon Dec 28 2026 9:48 AM): phone alerts. After each refresh tools/push_send.py sends alerts for bets and
+      # daily picks that went final and for new Top Picks. It needs the PUSH_KEYS secret (made with push-setup.html); without it,
+      # it prints one line and sends nothing. What was sent is kept on the push-state branch so nothing is sent twice.
+      - name: Get ready for phone alerts
+        env:
+          PUSH_KEYS: ${{ secrets.PUSH_KEYS }}
+        run: |
+          if [ -n "$PUSH_KEYS" ]; then python3 -m venv /tmp/pv && /tmp/pv/bin/pip install -q pywebpush==2.5.0 || echo "push: install failed"; fi
+          mkdir -p pst && cd pst && git init -q && git checkout -q -b push-state
+          git fetch -q --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" push-state 2>/dev/null && git checkout -q FETCH_HEAD -- push_state.json 2>/dev/null || echo '{}' > push_state.json
       - name: Refresh live.json every 3 minutes for about 55 minutes
+        env:
+          PUSH_KEYS: ${{ secrets.PUSH_KEYS }}
         run: |
           end=$(( $(date +%s) + 55*60 ))
           mkdir -p out && cd out && git init -q && git checkout -q -b live
@@ -32,6 +44,13 @@ jobs:
               git add live.json
               git -c user.name="cover-story-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "live scores" --amend --allow-empty 2>/dev/null || git -c user.name="cover-story-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "live scores"
               git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" live || echo "push failed, will retry"
+              if [ -n "$PUSH_KEYS" ]; then
+                cp ../pst/push_state.json /tmp/ps_before.json
+                timeout 120 /tmp/pv/bin/python -I ../tools/push_send.py live.json ../pst/push_state.json || echo "push: sender failed"
+                if ! cmp -s /tmp/ps_before.json ../pst/push_state.json; then
+                  (cd ../pst && git add push_state.json && git -c user.name="cover-story-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "push state" && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" push-state) || echo "push: state save failed"
+                fi
+              fi
             fi
             sleep 180
           done

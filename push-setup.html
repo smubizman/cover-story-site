@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Cover Story phone alerts setup</title>
+<style>body{margin:0;background:#050E1F;color:#EEF2F8;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;padding:24px 18px}main{max-width:520px;margin:0 auto}h1{font-size:22px;color:#F3E3B0;margin:0 0 8px}h2{font-size:16px;color:#F3E3B0;margin:26px 0 6px}p,li{color:#AEC0D9;margin:0 0 10px}ol{padding-left:20px}b{color:#EEF2F8}textarea{width:100%;box-sizing:border-box;height:120px;font:12px/1.4 ui-monospace,Menlo,monospace;padding:10px;border-radius:10px;border:1px solid rgba(159,179,207,.5);background:#081A36;color:#EEF2F8}button{width:100%;margin-top:10px;padding:13px;border-radius:10px;border:0;background:#F0DA98;color:#0B2340;font-weight:700;font-size:16px}button.s{background:#16335E;color:#EEF2F8}a{color:#F0DA98}.warn{color:#F59B9B}[hidden]{display:none!important}code{color:#EEF2F8}</style></head>
+<body><main>
+<h1>Phone alerts setup</h1>
+<p>This makes the two keys that let Cover Story send alerts to phones. It runs only on this device. <b>The private part never leaves it</b> except when you paste it into GitHub yourself.</p>
+<p>Do this on a computer if you can (pasting is easier). You only do it once.</p>
+<button id="go" type="button">Make the keys</button>
+<p class="warn" id="err"></p>
+<section id="out" hidden>
+<h2>1. Put the private part in GitHub</h2>
+<ol>
+<li>Open <a href="https://github.com/smubizman/cover-story-site/settings/secrets/actions/new" target="_blank" rel="noopener">GitHub › cover-story-site › Settings › Secrets › Actions › New secret</a>.</li>
+<li>Name: <code>PUSH_KEYS</code></li>
+<li>Secret: tap <b>Copy private part</b> below and paste it in. Then tap <b>Add secret</b>.</li>
+</ol>
+<textarea id="priv" readonly></textarea>
+<button id="cp1" type="button">Copy private part</button>
+<h2>2. Send the public part to Claude</h2>
+<p>Copy this and paste it into your pinned Cover Story chat. It is safe to share; it only lets phones sign up.</p>
+<textarea id="pub" readonly></textarea>
+<button id="cp2" type="button" class="s">Copy public part</button>
+<p>If you close this page before finishing, just run it again; the old keys are simply never used.</p>
+</section>
+</main>
+<script>
+function b64(buf){var s="",a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function b64u(buf){return b64(buf).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function pem(buf,label){var s=b64(buf).replace(/(.{64})/g,"$1\n");return"-----BEGIN "+label+"-----\n"+s.replace(/\n$/,"")+"\n-----END "+label+"-----\n"}
+function copy(id){var t=document.getElementById(id);try{navigator.clipboard.writeText(t.value).catch(function(){t.select()})}catch(e){t.select()}}
+document.getElementById("cp1").onclick=function(){copy("priv")};document.getElementById("cp2").onclick=function(){copy("pub")};
+document.getElementById("go").onclick=async function(){var err=document.getElementById("err");err.textContent="";try{
+ var C=crypto.subtle;
+ var v=await C.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+ var r=await C.generateKey({name:"RSA-OAEP",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["encrypt","decrypt"]);
+ var vPriv=await C.exportKey("pkcs8",v.privateKey),vPub=await C.exportKey("raw",v.publicKey),rPriv=await C.exportKey("pkcs8",r.privateKey),rPub=await C.exportKey("spki",r.publicKey);
+ document.getElementById("priv").value=JSON.stringify({vapid:pem(vPriv,"PRIVATE KEY"),rsa:pem(rPriv,"PRIVATE KEY")});
+ document.getElementById("pub").value="Cover Story push public keys: "+JSON.stringify({vapid:b64u(vPub),rsa:b64(rPub)});
+ document.getElementById("out").hidden=false;this.hidden=true}catch(e){err.textContent="This browser couldn't make the keys ("+(e&&e.message||e)+"). Try Safari or Chrome on a computer."}};
+</script>
+</body></html>

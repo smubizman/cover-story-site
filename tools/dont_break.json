@@ -1108,6 +1108,14 @@
   {
    "name": "v1471 For you strip of in-app alerts",
    "code": "function fyHTML\\(\\)"
+  },
+  {
+   "name": "v1472 Best line across books in the bet sheet (A221)",
+   "code": "brw\\.best&&bi\\.side&&brw\\.best\\[bi\\.side\\]"
+  },
+  {
+   "name": "v1472 Phone alerts in Settings (locked address, push row)",
+   "code": "csPickPush\\(\\{push:\\{e:e"
   }
  ]
 }
