@@ -1,6 +1,6 @@
 # Cover Story: current state (read this first in any new chat)
 
-Updated Mon Dec 28 2026, 9:20 AM CT, by Scott's pinned Cover Story chat.
+Updated Mon Dec 28 2026, 9:30 AM CT, by Scott's pinned Cover Story chat.
 
 ## Who changes what
 - Only Scott's pinned Cover Story chat changes the website code (app.js, app.css, index.html), the rulebook (dashboard record code/addenda), betting rules and scheduled tasks (rule A181).
@@ -63,7 +63,7 @@ Updated Mon Dec 28 2026, 9:20 AM CT, by Scott's pinned Cover Story chat.
   - v1425 (Dec 23): You vs Cover Story streak chip counts all settled picks and fits on one line.
   - v1424 (Dec 22): picks and Play Along bets on games that left the board (graded card removed, no picks row) grade from dash/recentPicks; fixed Bradley +5 stuck on "Waiting on a grade".
   - v1408-v1423 (Dec 21-22): open Top Picks show Data checked (dash/dataCheck); My bets Your numbers (last 7 days, all time, you vs. the model, highlights, by sport); games without our side get both pick buttons from the market line (graded from the final score), started games say picks are closed; team records on Today's games (Scores style); My bets option A (Won/Lost/Live/Open counts, Live now/Open/Settled rows with scores and cover margins, Pick'em bets show team names); Picks list labels Coming up and Recent results; Data status in Settings; pick cards as a scrolling list; Every game rows with quick picks; How we're doing line; last night's finals until 10 AM; Game Room tile text wraps; leaderboard treats the owner device as signed in; checks close the result pop-up; {data:...} records read through; Picks list also holds golf picks, tracked bets and no-picks-today days; game pop-up side buttons work for moneyline picks; By sport card has an Every game / Top Picks switch (Top Picks since Nov 28). Public data.json also drops old real-money notes (Money Makers, bet streaks, real-bet CLV, bet lines in old status/report).
-- Rulebook: newest item A216 (Dec 28), next number A217. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
+- Rulebook: newest item A218 (Dec 28), next number A219. New items go at the TOP of NEW ITEMS; the END OF RUN INSTRUCTIONS line stays last.
 
 ## Rules added recently (all in NEW ITEMS)
 - A189 (Dec 15): no soccer every-game sides; rule freeze until the college formula (cbb-v2) has 150 graded games.
@@ -94,6 +94,8 @@ Updated Mon Dec 28 2026, 9:20 AM CT, by Scott's pinned Cover Story chat.
 - A214 (Dec 28): NFL own-rating shadow from free nflverse play-by-play (tools/nfl/nfl_shadow.py, dash/nflShadow), run by the 3:45 PM pre-build after the NBA shadow; tracking only; Tuesday review reports gap 3+ and 4.5+.
 - A215 (Dec 28): soccer $0 tracker, away side vs home favorites of 1.5+ goals (tools/soc/home_fav_tracker.py, football-data.co.uk, Tuesday review, trackers key soc-homefav); this season so far 37-41, -8.2%.
 - A216 (Dec 28): NBA own-rating shadow runs to 100 graded before any proposal; line moved our way is never evidence on its own (always beside the record); cbb-v2 box scores stay on our ESPN feed. Research doc: claude/research/own-model-research-2026-12-28.md.
+- A217 (Dec 28): the pre-tip check (5:55/7:55 PM daily, weekend afternoons) also checks every-game sides starting within 2 hours; a newly-out key player marks the row no pick (pretipOut), graded EVEN, out of every record, no notification. Pre-tip task prompt and code/prompts json.pretip updated.
+- A218 (Dec 28): change tracker in every sport (coach/play-caller, new QB, new goalie 3+ starts, top-2 player out/returning, soccer manager); next 4 games tagged and graded at $0; review at 30 per type.
 - Real-money betting ended Dec 6; bankrolls use standard -110 odds with no fees.
 
 ## Scheduled tasks check (Tue Dec 22 2026, 8:30-9:00 PM)
