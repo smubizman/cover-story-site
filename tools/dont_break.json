@@ -1168,6 +1168,18 @@
   {
    "name": "v1482 Pick'em grades from the final score and the pick's own line (no Push on a pulled CS pick)",
    "code": "var resOfP0=resOf"
+  },
+  {
+   "name": "v1482 Pick'em and the model graded from the score and each one's own line (cached)",
+   "code": "each one's own line; a graded result is kept in memory"
+  },
+  {
+   "name": "v1482 Live board used only for a game on the same date",
+   "code": "the live board is used only for a game on the same date"
+  },
+  {
+   "name": "v1482 Top Pick details have bet buttons",
+   "code": "a Top Pick's details had no way to bet it"
   }
  ]
 }
