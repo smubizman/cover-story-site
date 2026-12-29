@@ -2884,7 +2884,7 @@ function sweat(){var k=null;try{k=window.paBook&&window.paBook()}catch(e){}if(!k
 function fyItems(){var out=[],k=null;try{k=window.paBook&&window.paBook()}catch(e){}var last=+(localStorage.getItem("cs-fy-seen")||0),now=Date.now();
  if(k){var set=bets(k.o).filter(function(b){return b&&b.r&&b.at2&&Date.parse(b.at2)>last&&last>0}),pl=set.reduce(function(s,b){return s+(b.pl||0)},0);if(set.length)out.push({i:pl>=0?"💰":"📉",t:set.length+" bet"+(set.length>1?"s":"")+" settled since your last visit: "+mo(pl),go:"mybets"});
   var soon=bets(k.o).filter(function(b){var s=Date.parse(b.st);return b&&!b.r&&s>now&&s-now<90*6e4}).sort(function(a,b){return Date.parse(a.st)-Date.parse(b.st)})[0];if(soon)out.push({i:"⏰",t:soon.lab+" starts in "+Math.max(1,Math.round((Date.parse(soon.st)-now)/6e4))+" min",go:"mybets"})}
- var o=dly();if(!o.d[today()]&&DG&&Date.parse(DG.start)>now)out.push({i:"🎯",t:"Today's daily pick is waiting. One tap.",go:"daily"});
+ /* v1477: the daily pick card is right there on Home, so For you no longer repeats it */
  var G=grp();if(G.g.length&&GR.blobs){G.g.forEach(function(g){var M=members(g.c),pos=M.findIndex(function(m){return m.me}),pk="cs-grp-pos-"+g.c,old=+(localStorage.getItem(pk)||0);if(pos>=0){if(old&&pos+1>old&&M[pos-1])out.push({i:"👀",t:M[pos-1].name+" passed you in "+g.n,go:"friends"});try{localStorage.setItem(pk,String(pos+1))}catch(e){}}})}
  return out.slice(0,3)}
 var FYD=0;function fyHTML(){if(FYD)return"";var I=fyItems();if(!I.length)return"";return'<div class="fyw"><div class="fyh"><b>For you</b><button type="button" data-fun="fyx" aria-label="Dismiss">×</button></div>'+I.map(function(x){return'<button type="button" class="fyi" data-fun="fygo" data-go="'+x.go+'"><span>'+x.i+"</span><em>"+esc(x.t)+"</em><b>›</b></button>"}).join("")+"</div>"}
@@ -2917,7 +2917,31 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  if(a==="fyx"){FYD=1;var el=document.querySelector(".fyw");if(el)el.remove();return}
  if(a==="fygo"){var go=b.getAttribute("data-go");if(go==="daily"){var d=document.querySelector(".dly");if(d)d.scrollIntoView({behavior:"smooth",block:"center"});return}var tab=go==="mybets"?"My Bets":"Game Room",nv=[].filter.call(document.querySelectorAll("nav a,nav button"),function(x){return x.innerText.trim().split("\n").pop()===tab})[0];if(nv)nv.click();if(go==="friends")setTimeout(function(){var ch=[].filter.call(document.querySelectorAll(".stm button,.stm a"),function(x){return x.innerText.trim()==="Friends"})[0];if(ch)ch.click()},300);return}
 },true);
-window.csFun={grp:grp,dly:dly,members:members,myRank:myRank,isNew:isNew,grLoad:grLoad};
+window.csFun={grp:grp,dly:dly,members:members,myRank:myRank,isNew:isNew,grLoad:grLoad,dg:function(){return DG}};
+})();
+
+/* v1477 Home refresh (Scott, Tue Dec 29 5:26 AM: "The home screen needs to be more colorful and inviting. and less duplicative. You have the bank roll on there twice and it's just a long scroll of a bunch of text boxes"). Home only, after each render:
+   - the You vs Cover Story card leads with how each side is doing (+$/−$), since the top pill already shows the balance; its "make a pick" line and the challenge ring + monthly rank share one row
+   - the daily pick joins the cover card when it is the same game (one card, not two)
+   - Last night and Top headlines become colorful sideways swipe rows; sport headers in Today's games get their sport color
+   - Ride / Fade on game rows become small chips on one line; an empty Our picks says it in one short line */
+(function(){var SC={nfl:"#4C7FE0",cfb:"#2FB5A8",nba:"#F28A3C",cbb:"#38B6E8",nhl:"#9FB6D6",mlb:"#E05A7A",soc:"#58B368",golf:"#A9C24A",wnba:"#E8743B"};
+ function sportOf(t){t=String(t||"").toLowerCase();return/\bnfl\b/.test(t)?"nfl":/college football|\bcfb\b/.test(t)?"cfb":/\bnba\b/.test(t)?"nba":/college basketball|men's college|\bcbb\b/.test(t)?"cbb":/\bnhl\b/.test(t)?"nhl":/\bmlb\b/.test(t)?"mlb":/soccer|premier|la liga|serie a|bundesliga|ligue 1|mls|champions/.test(t)?"soc":/golf|pga/.test(t)?"golf":""}
+ function chipColor(row){try{var r=row&&row.querySelector("svg rect,svg path");var f=r&&(r.getAttribute("fill")||"");return/^#[0-9a-f]{3,8}$/i.test(f)?f:""}catch(e){return""}}
+ function fix(){var home=document.querySelector(".stcard.on .stin.tdA");if(!home)return;
+  // 1. scoreboard: lead with the +/− so the balance isn't shown twice
+  var sb=home.querySelector(".tdsb");if(sb&&!sb.classList.contains("hr1")){sb.classList.add("hr1");var ld=sb.querySelector(".tdsb-ld");if(ld&&/^Make a pick to start/.test(ld.textContent.trim()))ld.remove();var ch=sb.querySelector(".tdsb-ch"),rk=sb.querySelector(".frk");if(ch&&rk&&!sb.querySelector(".hrrow")){var w=document.createElement("div");w.className="hrrow";ch.before(w);w.appendChild(ch);w.appendChild(rk)}}
+  // 2. daily pick joins the cover when it is the same game
+  var cv=home.querySelector(".cvr"),dl=home.querySelector(".dly");if(cv&&dl&&!dl.classList.contains("dlyatt")){var dg=window.csFun&&window.csFun.dg&&window.csFun.dg(),nm=dg?[dg.an||dg.a,dg.hn||dg.h].filter(Boolean):[],ct=cv.innerText||"";if(nm.length>=2&&nm.every(function(n){return ct.indexOf(n)>=0})){if(cv.nextElementSibling!==dl)cv.after(dl);dl.classList.add("dlyatt");cv.classList.add("cvratt")}}
+  // 3. Last night: a sideways row of colorful score cards
+  var ln=home.querySelector(".lnf");if(ln&&!ln.querySelector(".lnfs")){var gs=ln.querySelectorAll(".lnfg");if(gs.length){var row=document.createElement("div");row.className="lnfs";gs[0].before(row);[].forEach.call(gs,function(g){row.appendChild(g);var win=g.querySelector(".lnfr:not(.lo)")||g.querySelector(".lnfr"),c=chipColor(win);if(c)g.style.setProperty("--wc",c)})}}
+  // 4. sport color on each Today's games header
+  [].forEach.call(home.querySelectorAll(".tnbox .tng"),function(h){if(h.style.getPropertyValue("--spc"))return;var c=SC[sportOf(h.textContent)];if(c)h.style.setProperty("--spc",c)});
+  // 5. empty Our picks: one short line
+  var np=home.querySelector(".hsxp .tnnp");if(np&&!np.classList.contains("hr1")){np.classList.add("hr1");var t=np.textContent;var nx=/8:45 AM/.test(t)?"next at 8:45 AM":/4:45 PM/.test(t)?"next at 4:45 PM":"";np.innerHTML="<b>No Top Picks yet today</b>"+(nx?"<span>"+nx+"</span>":"")}
+  // 6. headlines: a sideways row
+  var hn=home.querySelector(".hnews .fpg.tdlist");if(hn)hn.classList.remove("tdlist")}
+ var _rH=render;render=function(){var o=_rH.apply(this,arguments);try{fix()}catch(e){}return o};window.csHomeFix=fix;try{setTimeout(fix,0)}catch(e){}
 })();
 
 

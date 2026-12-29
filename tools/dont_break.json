@@ -1136,6 +1136,10 @@
   {
    "name": "v1476 ESPN lines for today's games in every sport",
    "code": "want\\[sp\\+\"\\|\"\\+k0\\]=1"
+  },
+  {
+   "name": "v1477 Home refresh (no repeated bankroll, daily pick on the cover, swipe rows)",
+   "code": "window\\.csHomeFix=fix"
   }
  ]
 }
