@@ -543,8 +543,8 @@
    "min": 1
   },
   {
-   "name": "Bankroll pill shows on every screen and opens My bets (v1401)",
-   "page": "today",
+   "name": "Bankroll pill shows on every screen except Home and My Bets, which show the balance themselves (v1401; Scott Dec 29 8:53 AM: no repeated bankroll)",
+   "page": "wire",
    "sel": "#bankpill",
    "min": 1
   },
@@ -1156,6 +1156,18 @@
   {
    "name": "v1480 One rank system (Friends uses the monthly rank)",
    "code": "one rank system, the monthly rank from Home"
+  },
+  {
+   "name": "v1481 Futures uses real team codes and colors",
+   "code": "use the real team code and colors when the name is a team we know"
+  },
+  {
+   "name": "v1481 Empty My Bets pages have a Find a game button",
+   "code": "Find a game to bet"
+  },
+  {
+   "name": "v1482 Pick'em grades from the final score and the pick's own line (no Push on a pulled CS pick)",
+   "code": "var resOfP0=resOf"
   }
  ]
 }
