@@ -200,6 +200,11 @@ def main(src, out):
     left = private_hits(snap)  # checked BEFORE the encrypted owner view is attached
     if left:
         sys.exit("NOT WRITTEN: private-looking text still present at: " + ", ".join(left[:10]))
+    # v1480 (fresh-eyes review, Dec 29): the runs' "(test)" source labels in a pick's line never reach the public site
+    for pr in snap["picks"].values():
+        for r in (pr.get("rows") or []) if isinstance(pr, dict) else []:
+            if isinstance(r, dict) and isinstance(r.get("tierTip"), str):
+                r["tierTip"] = r["tierTip"].replace(" (test)", "")
     snap["built"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     note = ""
     keys = os.path.join(os.path.dirname(os.path.abspath(out)), "keys.json")

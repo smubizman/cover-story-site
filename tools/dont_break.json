@@ -1148,6 +1148,14 @@
   {
    "name": "v1479 Game Room doesn't repeat the You vs Cover Story strip (app.css)",
    "code": "csHomeFix"
+  },
+  {
+   "name": "v1480 Per-sport records never show the runs' working notes",
+   "code": "window\\.csRec="
+  },
+  {
+   "name": "v1480 One rank system (Friends uses the monthly rank)",
+   "code": "one rank system, the monthly rank from Home"
   }
  ]
 }

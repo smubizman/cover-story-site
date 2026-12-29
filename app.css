@@ -6909,3 +6909,13 @@ body.cs-onhome #bankpill{display:none!important}
 .tdsb .pasgo{display:block;width:100%;margin-top:12px;padding:13px 16px;border:0;border-radius:14px;background:linear-gradient(180deg,#F6E3A6,#D9B864);color:#0B2340;font-weight:800;font-size:16px;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 12px rgba(0,0,0,.35);cursor:pointer}
 /* v1479 (repeat detector, Dec 29): Game Room no longer repeats the You vs Cover Story strip; it lives on Home and the top pill shows the balance */
 .agwrap.grAw .pastrip{display:none!important}
+.hsxp .tnnp.hr1 small{flex-basis:100%;font-size:12.5px;opacity:.8;font-weight:500}
+
+/* v1480 one bankroll place (fresh-eyes review: the bankroll showed up to 8 times): Home has the You vs CS card, My Bets has its own page,
+   everywhere else the top pill. No duel on Picks, no pill on My Bets, no extra Bankroll tile on My Bets, no Your Bankroll card in Game Room */
+.hpicks .pastrip{display:none!important}
+body.cs-onbets #bankpill{display:none!important}
+.mbpage .pastat>div:first-child{display:none!important}
+.arena .pbc{display:none!important}
+/* v1480: the "Free to play" line shows once per page, not once per section */
+.stin > .pksub ~ .pksub section.wire.arena > p.asub,.stin > .pkst ~ .pksub section.wire.arena > p.asub{display:none!important}

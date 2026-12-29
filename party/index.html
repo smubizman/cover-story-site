@@ -183,7 +183,7 @@ html.emb body{background:transparent;min-height:0}html.emb body::before{display:
   <p class="note">Tap an answer on each prop for whoever's turn it is (the colored player above). Each player's picks show as colored dots. Cover Story's pick has the gold tag. Just for fun: party picks never count in Cover Story's record.</p>
   <div id="plist"></div>
   <div class="btns">
-   <button class="btn" id="simP">Play the game (test)</button>
+   <button class="btn" id="simP">Practice run: play the game</button>
    <button class="btn alt" id="resetP">Start over</button>
   </div>
  </section>
@@ -199,7 +199,7 @@ html.emb body{background:transparent;min-height:0}html.emb body::before{display:
    <button class="btn" id="draw" disabled>Draw the numbers</button>
   </div>
   <div class="btns" style="margin-top:0">
-   <button class="btn" id="nextQ" disabled>Play next quarter (test)</button>
+   <button class="btn" id="nextQ" disabled>Practice run: next quarter</button>
    <button class="btn alt" id="resetS">New board</button>
   </div>
   <div class="sbx" id="sbx"></div>
@@ -298,7 +298,7 @@ function drawProps(){var a=act(),mine=S.picks[a.id]||{};
    rr='<div class="res '+(got.length?"w":"l")+'">'+(q.id==="coin"?'<span class="coin">'+(res==="Heads"?"H":"T")+"</span>":"")+"Result: "+esc(res)+" · "+(got.length?got.join(", ")+" got it":"nobody got it")+"</div>"}
   var ok=rv&&(mine[q.id]===res);
   return'<div class="prop'+(rv?" rv":"")+(ok?" ok":"")+'" id="pr-'+q.id+'"><h3>'+esc(q.t)+'</h3><div class="q">'+esc(q.q)+'</div><div class="opts">'+ops+'</div><div class="why"><b>Cover Story:</b> '+esc(q.cs)+". "+esc(q.why)+"</div>"+rr+"</div>"}).join("");
- drawLB();$("#simP").disabled=!!S.res;$("#simP").textContent=S.res&&REV<PR.length?"Playing…":"Play the game (test)"}
+ drawLB();$("#simP").disabled=!!S.res;$("#simP").textContent=S.res&&REV<PR.length?"Playing…":"Practice run: play the game"}
 $("#plist").addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b||S.res)return;var a=act(),pk=S.picks[a.id]=S.picks[a.id]||{},id=b.dataset.p,o=b.dataset.o;pk[id]=pk[id]===o?undefined:o;save();drawProps();
  if(S.mode==="party"){var n=PR.filter(function(q){return pk[q.id]}).length;if(n===PR.length){var nx=S.players.filter(function(p){return PR.some(function(q){return!(S.picks[p.id]||{})[q.id]})})[0];toast(a.name+" is done!"+(nx?" Pass to "+nx.name+".":" Everyone's in. Play the game."))}}});
 function banner(el,html,on){el.innerHTML=html;el.classList.remove("on");void el.offsetWidth;if(on)el.classList.add("on")}
@@ -332,7 +332,7 @@ function drawSq(newHit){var q=S.sq,a=act(),open=q.who.filter(function(x){return!
  $("#sqturn").innerHTML=q.cols?"The board is locked. Play it out!":'<b style="color:'+a.color+'">'+esc(a.name)+"</b>: "+mine+" of "+cap()+" squares"+(S.mode==="party"?" · tap a name above to switch":"");
  $("#left").textContent=open+" open";
  $("#fill").disabled=!open||!!q.cols;$("#draw").disabled=!!open||!!q.cols||SPIN;$("#nextQ").disabled=!q.cols||q.q.length>=4||SPIN;
- $("#nextQ").textContent=q.q.length>=4?"Game over":"Play "+["quarter 1","quarter 2","quarter 3","quarter 4"][q.q.length]+" (test)";
+ $("#nextQ").textContent=q.q.length>=4?"Game over":"Practice run: quarter "+(q.q.length+1);
  var qs=[];for(var i=1;i<q.sc.length;i++)qs.push([q.sc[i][0]-q.sc[i-1][0],q.sc[i][1]-q.sc[i-1][1]]);var cell=function(i,t){return i<qs.length?qs[i][t]:"–"},last=q.sc[q.sc.length-1];
  $("#sbx").innerHTML='<div class="th l">Score</div><div class="th">Q1</div><div class="th">Q2</div><div class="th">Q3</div><div class="th">Q4</div>'+
   '<div class="l"><span class="chip" style="width:34px;height:24px;font-size:12px;background:var(--a);border-color:var(--a2)">BUF</span><span class="tot" id="tA">'+last[0]+"</span></div>"+[0,1,2,3].map(function(i){return"<div>"+cell(i,0)+"</div>"}).join("")+
