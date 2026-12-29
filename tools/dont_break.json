@@ -1124,6 +1124,10 @@
   {
    "name": "v1474 Game pop-up redraws its bet area after placing or removing a bet",
    "code": "window\\.paGameFix=fix"
+  },
+  {
+   "name": "v1475 Switch a bet to the other side from the Change screen",
+   "code": "swb\\.className=\"paswitch\""
   }
  ]
 }

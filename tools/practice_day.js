@@ -80,6 +80,11 @@ function bets() { const o = {v: 1, b: {}}, st = new Date(Date.parse(when) + 3 * 
           if (await state() !== 'sides') P('Home: after removing a bet the game pop-up has no bet buttons: ' + opened);
           await step('.ov .pagame [data-pa=open]'); await step('.pasheet [data-pa=place]');
           if (await state() !== 'in') P('Home: could not bet again after removing a bet: ' + opened);
+          // v1475: switch the bet to the other side from the Change screen
+          const lab = () => p.evaluate(() => { try { return Object.values(JSON.parse(localStorage.getItem('cs-pa-v1')).b).map(x => x.id + '=' + x.lab).sort().join(','); } catch (e) { return ''; } });
+          const before = await lab(); await step('.ov .pagame [data-pa=open]');
+          if (!(await p.evaluate(() => !!document.querySelector('.pasheet .paswitch')))) P('Home: the Change screen has no button to switch sides: ' + opened);
+          else { await step('.pasheet .paswitch'); await step('.pasheet [data-pa=place]'); if ((await lab()) === before || await state() !== 'in') P('Home: switching a bet to the other side did not work: ' + opened); }
           await step('.ov .pagame [data-pa=open]'); await step('.pasheet [data-pa=remove]');
         }
         await p.evaluate(() => document.querySelectorAll('.ov').forEach(x => x.remove()));

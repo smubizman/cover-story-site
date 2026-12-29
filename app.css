@@ -6872,3 +6872,6 @@ html.light .dlh b,html.light .fyh b,html.light .swh b,html.light .fsh>b,html.lig
 
 /* v1473 key-number note in the best line (A223) */
 .pabl .pakn{font-style:normal;font-size:12px;font-weight:700;color:#7FD6A4}
+
+/* v1475 switch sides in the bet sheet */
+.pasheet .paswitch{display:block;width:100%;margin-top:8px;padding:11px 14px;border-radius:12px;border:1px solid rgba(240,218,152,.55);background:transparent;color:#F0DA98;font-weight:700;font-size:15px;cursor:pointer}
