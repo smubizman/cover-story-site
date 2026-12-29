@@ -64,8 +64,14 @@ function bets() { const o = {v: 1, b: {}}, st = new Date(Date.parse(when) + 3 * 
       for (let i = 0, done = 0; i < n && done < 30; i++) {
         const g = await p.evaluate(i => { const r = document.querySelectorAll('[data-act=game]')[i]; if (!r || r.offsetParent === null || r.closest('.lnf')) return null; const tx = r.innerText.replace(/\s+/g, ' ').trim(); if (/\bFinal\b|\bLive\b|\bQ[1-4]\b|\bHalf\b|\bOT\b|\d+(st|nd|rd|th)\b/i.test(tx)) return null; r.click(); return tx.slice(0, 50); }, i);
         if (!g) continue; done++; await p.waitForTimeout(500);
-        const k = await p.evaluate(() => { const o = document.querySelector('.ov'); if (!o) return -1; const n2 = o.querySelectorAll('[data-pa=open]').length, st = /picks are closed/i.test(o.innerText); document.querySelectorAll('.ov').forEach(x => x.remove()); return st ? 2 : n2; });
+        const k = await p.evaluate(() => { const o = document.querySelector('.ov'); if (!o) return -1; const n2 = o.querySelectorAll('[data-pa=open]').length, st = /picks are closed|no betting line for this game yet/i.test(o.innerText); document.querySelectorAll('.ov').forEach(x => x.remove()); return st ? 2 : n2; });
         if (k < 2) P((t === 'today' ? 'Home' : 'Scores') + ': game has no bet buttons: ' + g);
+      }
+      // v1476 (Scott, Dec 29 5:00 AM: Heat at Mavericks had no bet buttons and no reason before the first build): a game we have
+      // no row or line for must still get two bet buttons or a plain reason, never a blank spot
+      if (t === 'today') {
+        const blank = await p.evaluate(() => { try { const g = {sp: 'nba', a: 'PDX1', h: 'PDX2', an: 'Practice One', hn: 'Practice Two', start: new Date(Date.now() + 9 * 36e5).toISOString()}; const h = window.paGame(g) || ''; return /data-pa="open"/.test(h) || /no betting line/i.test(h) ? '' : 'empty'; } catch (e) { return 'error ' + e.message; } });
+        if (blank) P('Home: a game with no line yet shows a blank bet area (' + blank + ')');
       }
       // v1474 (Scott, Dec 28 4:54 PM): in one game pop-up, bet, change, remove and bet again without closing it
       if (t === 'today') {

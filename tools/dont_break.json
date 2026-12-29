@@ -1128,6 +1128,14 @@
   {
    "name": "v1475 Switch a bet to the other side from the Change screen",
    "code": "swb\\.className=\"paswitch\""
+  },
+  {
+   "name": "v1476 Game pop-up never shows a blank bet area (no-line reason)",
+   "code": "no betting line for this game yet"
+  },
+  {
+   "name": "v1476 ESPN lines for today's games in every sport",
+   "code": "want\\[sp\\+\"\\|\"\\+k0\\]=1"
   }
  ]
 }
