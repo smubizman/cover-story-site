@@ -1144,6 +1144,10 @@
   {
    "name": "v1478 One You vs Cover Story card on Home (strip merged, pill hidden on Home)",
    "code": "cs-onhome"
+  },
+  {
+   "name": "v1479 Game Room doesn't repeat the You vs Cover Story strip (app.css)",
+   "code": "csHomeFix"
   }
  ]
 }

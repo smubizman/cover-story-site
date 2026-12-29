@@ -56,6 +56,8 @@ function bets() { const o = {v: 1, b: {}}, st = new Date(Date.parse(when) + 3 * 
       await p.evaluate(t => { const x = document.querySelector('nav [data-tab="' + t + '"]'); x && x.click(); window.scrollTo(0, 0); }, t); await p.waitForTimeout(1500);
       if (t === 'today' && !(await p.waitForSelector('.lnf .evl', {timeout: 15000}).catch(() => null))) P('practice day did not load (no bowl games in Last night on Home)');
       await look(t, false);
+      // v1479 repeat detector (Scott, Dec 29 9:27 AM): the same amount or sentence in two places on one screen
+      if (nm === 'phone') (await p.evaluate('(' + require('./practice/repeat_check.js').toString() + ')(' + JSON.stringify(t) + ')')).forEach(P);
       await p.evaluate(() => window.scrollTo(0, 700)); await p.waitForTimeout(600); await look(t, true);
       await p.evaluate(() => window.scrollTo(0, 0));
       if (nm !== 'phone' || t === 'arena') continue;
@@ -94,6 +96,38 @@ function bets() { const o = {v: 1, b: {}}, st = new Date(Date.parse(when) + 3 * 
           await step('.ov .pagame [data-pa=open]'); await step('.pasheet [data-pa=remove]');
         }
         await p.evaluate(() => document.querySelectorAll('.ov').forEach(x => x.remove()));
+      }
+    }
+    await c.close();
+  }
+  // v1479 early-morning pass (Scott, Dec 29: Heat at Mavericks had no bet buttons at 5 AM; Today said "No more games today"):
+  // the same recorded ESPN answers, but the 4:04 AM data.json and the clock at 5:15 AM, before the first update of the day
+  {
+    const ed = path.join(__dirname, 'practice', 'early'), ewhen = JSON.parse(fs.readFileSync(path.join(ed, 'when.json'))).at;
+    const c = await b.newContext({...SIZES[0][1], timezoneId: 'America/Chicago'}), P = x => probs.push('early-morning phone · ' + x);
+    await c.route('**/*', r => {
+      const u = r.request().url();
+      if (u.startsWith('https://site.test/')) { const pn = new URL(u).pathname.slice(1) || 'index.html'; const f = pn === 'data.json' ? path.join(ed, 'data.json') : path.join(dir, pn); return fs.existsSync(f) && fs.statSync(f).isFile() ? r.fulfill({path: f}) : r.fulfill({status: 404, body: ''}); }
+      if (/supabase\.co/.test(u)) return r.fulfill({status: 200, contentType: 'application/json', headers: {'access-control-allow-origin': '*'}, body: '[]'});
+      const hit = R[u] || RS[strip(u)];
+      if (hit) return r.fulfill({status: 200, body: Buffer.from(hit.b, 'base64'), headers: {'content-type': hit.ct, 'access-control-allow-origin': '*'}});
+      return r.fulfill({status: 404, body: ''});
+    });
+    const p = await c.newPage(); p.on('pageerror', e => P('script error: ' + e.message.slice(0, 140)));
+    await p.clock.install({time: new Date(ewhen)});
+    await p.addInitScript(() => { try { localStorage.setItem('cs-tour-v1', '1'); } catch (e) {} });
+    await p.goto('https://site.test/index.html'); await p.waitForTimeout(6000);
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForTimeout(5000);
+    for (const t of ['today', 'wire', 'arena']) {
+      await p.evaluate(t => { const x = document.querySelector('nav [data-tab="' + t + '"]'); x && x.click(); window.scrollTo(0, 0); }, t); await p.waitForTimeout(1500);
+      (await p.evaluate('(' + require('./practice/repeat_check.js').toString() + ')(' + JSON.stringify(t) + ')')).forEach(P);
+      if (t === 'today') {
+        const txt = await p.evaluate(() => (document.querySelector('.stcard.on .stin') || document.body).innerText);
+        if (/No more games today/.test(txt)) P('Home says "No more games today" before the first update of the day');
+        // every game that hasn't started opens with bet buttons or a plain reason
+        const bad = await p.evaluate(async () => { const out = []; const rows = [...document.querySelectorAll('[data-act=game]')].filter(r => r.offsetParent !== null && !/\bFinal\b|\bLive\b/.test(r.innerText)).slice(0, 12);
+          for (const r of rows) { r.click(); await new Promise(z => setTimeout(z, 400)); const o = document.querySelector('.ov'); if (o) { const ok = o.querySelectorAll('[data-pa=open]').length >= 2 || /picks are closed|no betting line for this game yet|You’re in for/i.test(o.innerText); if (!ok) out.push(r.innerText.replace(/\s+/g, ' ').trim().slice(0, 40)); } document.querySelectorAll('.ov').forEach(x => x.remove()); } return out; });
+        bad.forEach(g => P('game pop-up has no bet buttons and no reason: ' + g));
       }
     }
     await c.close();
