@@ -6901,3 +6901,9 @@ html.light .dlh b,html.light .fyh b,html.light .swh b,html.light .fsh>b,html.lig
 .hsxp .tnnp.hr1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px!important;border-radius:14px!important;border:1px solid rgba(240,218,152,.3)!important;background:linear-gradient(90deg,rgba(240,218,152,.14),rgba(8,26,54,.4))!important;font-size:14px!important}
 .hsxp .tnnp.hr1 span{font-size:12.5px;font-weight:700;color:#0B2340;background:#F0DA98;border-radius:999px;padding:3px 10px}
 @media (min-width:900px){.lnf .lnfs{grid-auto-columns:minmax(220px,32%)}}
+
+/* v1478 one You vs Cover Story card on Home */
+body.cs-onhome #bankpill{display:none!important}
+.tdsb .pa2x.hrchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;margin:0;flex:0 1 auto}
+.tdsb .pa2x.hrchips>span{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid rgba(159,179,207,.35)}
+.tdsb .pasgo{display:block;width:100%;margin-top:12px;padding:13px 16px;border:0;border-radius:14px;background:linear-gradient(180deg,#F6E3A6,#D9B864);color:#0B2340;font-weight:800;font-size:16px;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 12px rgba(0,0,0,.35);cursor:pointer}

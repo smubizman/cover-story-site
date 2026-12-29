@@ -1140,6 +1140,10 @@
   {
    "name": "v1477 Home refresh (no repeated bankroll, daily pick on the cover, swipe rows)",
    "code": "window\\.csHomeFix=fix"
+  },
+  {
+   "name": "v1478 One You vs Cover Story card on Home (strip merged, pill hidden on Home)",
+   "code": "cs-onhome"
   }
  ]
 }
