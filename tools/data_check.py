@@ -19,7 +19,11 @@ def chk(p,k,v):
     if isinstance(v,str) and not re.search(r'(url|href|link|img|logo|src)$',k,re.I) and not v.startswith('http'):
         if re.search(r'\bundefined\b|\bNaN\b|\[object Object\]',v):P.append(f'broken text at {p}: {v[:60]!r}')
         if re.search(r'\block\b(?! (?:in|up|down|out|screen))|sure thing|parlay',v,re.I) and not re.search(r'Drew Lock',v) and not p.startswith('dash.stories'):P.append(f'banned wording at {p}: {v[:60]!r}')
-walk(dash,'dash',chk);walk(d.get('picks',{}),'picks',chk)
+walk(dash,'dash',chk);
+# Dec 30: picks must be the per-sport records (the 8:03 AM publish put the Pick'em records there and Home lost today's games)
+_pk=set(d.get('picks',{}))
+if len(_pk&{'cbb','cfb','nba','nfl','nhl','soc'})<5 or any(k.startswith('ats_') for k in _pk):P.append('picks section is not the sport records (got %s): today\'s games and picks will be missing'%', '.join(sorted(_pk)[:4]))
+walk(d.get('picks',{}),'picks',chk)
 bs=J(dash.get('buyStrip'))
 for i,c in enumerate(bs.get('live',[]) or []):
     for f in('sport','start'):

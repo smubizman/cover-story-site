@@ -172,7 +172,26 @@ def no_real_money(snap):
             d["trophies"] = tr
 
 
+def folder_guard(src):
+    """Dec 30: the 8:03 AM publish saved the Pick'em records (btm, ats_* names) into picks/, which wiped
+    today's games and picks off the site. Refuse to build unless picks/ holds the per-sport records
+    and dash/ looks complete, so a mixed-up folder never reaches the site."""
+    names = [os.path.basename(f)[:-5] for f in glob.glob(os.path.join(src, "picks", "*.json"))]
+    sports = {"cbb", "cfb", "nba", "nfl", "nhl", "soc", "mlb"}
+    bad = [n for n in names if n not in sports and n != "today"]
+    if bad or len(sports & set(names)) < 5:
+        sys.exit("NOT WRITTEN: picks/ folder is wrong (expected the sport records cbb, cfb, nba, nfl, nhl, soc, mlb; got "
+                 + ", ".join(sorted(names)[:6]) + (" ..." if len(names) > 6 else "") + "). Check that each collection went to its own folder.")
+    dn = [os.path.basename(f)[:-5] for f in glob.glob(os.path.join(src, "dash", "*.json"))]
+    if len(dn) < 20 or "header" not in dn:
+        sys.exit("NOT WRITTEN: dash/ folder looks incomplete (" + str(len(dn)) + " records).")
+    bn = [os.path.basename(f)[:-5] for f in glob.glob(os.path.join(src, "btm", "*.json"))]
+    if any(n in sports for n in bn):
+        sys.exit("NOT WRITTEN: btm/ folder holds sport pick records; the collections were mixed up.")
+
+
 def main(src, out):
+    folder_guard(src)
     if mode() == "mirror":
         snap = full_snap(src)
         no_real_money(snap)
