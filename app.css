@@ -6926,3 +6926,20 @@ body.cs-onbets #bankpill{display:none!important}
 /* v1481 fresh-eyes round 3 */
 .stin:not(.tdA) > .lnf{display:none!important}/* Scores "Coming up" doesn't open with last night's finals (they're on Final and Home) */
 .mbgo{display:block;width:100%;margin:12px 0 4px;padding:13px 16px;border:0;border-radius:14px;background:linear-gradient(180deg,#F6E3A6,#D9B864);color:#0B2340;font-weight:800;font-size:15.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 12px rgba(0,0,0,.35);cursor:pointer}
+
+/* v1483: Today's cover and the daily pick are one card */
+.cvbox{position:relative;margin:12px 0 14px;border-radius:22px;overflow:hidden;border:1px solid rgba(212,177,90,.35);box-shadow:0 0 0 1px rgba(241,213,140,.55),0 0 28px rgba(241,213,140,.22),0 14px 34px rgba(0,0,0,.3);background:linear-gradient(90deg,color-mix(in srgb,var(--ca,#0b1a36) 32%,#0b1a36),color-mix(in srgb,var(--ch,#0b1a36) 32%,#0b1a36))}
+html body .cvbox .cvr.cvratt{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body .cvbox .dly.dlyatt{margin:0!important;border:0!important;border-radius:0!important;border-top:1px solid rgba(255,255,255,.10)!important;background:rgba(6,18,43,.35)!important;padding:12px 16px 14px!important}
+html body .cvbox .dly .dlh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+html body .cvbox .dly .dlh b{font:800 11px/1.2 Inter,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:#F0DA98}
+html body .cvbox .dly .dlq{display:none}
+@media(min-width:900px){html body .cvbox .dly.dlyatt{padding:14px 24px 18px!important}}
+html body .cvbox .dly,html.light body .cvbox .dly{color:#F4F6FA!important}
+html body .cvbox .dly .dlb button,html.light body .cvbox .dly .dlb button{color:#F4F6FA!important;background:rgba(255,255,255,.06)!important;border-color:rgba(240,218,152,.55)!important}
+html body .cvbox .dly small,html.light body .cvbox .dly small{color:rgba(244,246,250,.7)!important}
+html.light body .cvbox .dly .dlh b{color:#F0DA98!important}
+html body .cvbox .cvh{display:none}
+html body .cvbox .dly .dlh small.dlos,html.light body .cvbox .dly .dlh small.dlos{color:#F0DA98!important;font-weight:700;font-size:13px}
+@media(min-width:900px){html body .cvbox .dly .dlh b{font-size:12.5px!important}html body .cvbox .dly .dlh small{font-size:14px!important}}
+html body .cvbox .dly .dlh b,html body .cvbox .dly .dlh small{white-space:nowrap}

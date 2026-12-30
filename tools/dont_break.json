@@ -965,9 +965,9 @@
    "code": "@media \\(max-width:899\\.98px\\)\\{\\.app\\.stmode \\.stbar\\{margin-top:16px"
   },
   {
-   "name": "v1454 bankroll pill keeps its size next to the gear (no stretch/squeeze on a sideways phone)",
+   "name": "v1454 bankroll pill keeps its size next to the gear (no stretch/squeeze on a sideways phone) (v1483: pinned from the gear by its right edge, so its width can't push it onto the gear)",
    "file": "app.js",
-   "code": "pl\\.style\\.setProperty\\(\"right\",\"auto\",\"important\"\\)"
+   "code": "pl\\.style\\.setProperty\\(\"left\",\"auto\",\"important\"\\);pl\\.style\\.setProperty\\(\"right\""
   },
   {
    "name": "v1455 TV channel sits under the game time on Today's games",
@@ -1180,6 +1180,18 @@
   {
    "name": "v1482 Top Pick details have bet buttons",
    "code": "a Top Pick's details had no way to bet it"
+  },
+  {
+   "name": "v1483 no-picks pill follows the clock (no 'next at 8:45 AM' after 8:45)",
+   "code": "8:45 AM picks on the way"
+  },
+  {
+   "name": "v1483 daily pick sits inside Today's cover card (one card)",
+   "code": "cvbox"
+  },
+  {
+   "name": "v1483 pill re-placed a few times after leaving Home (sideways phone)",
+   "code": "\\[0,250,800\\]"
   }
  ]
 }
