@@ -1192,6 +1192,43 @@
   {
    "name": "v1483 pill re-placed a few times after leaving Home (sideways phone)",
    "code": "\\[0,250,800\\]"
+  },
+  {
+   "name": "v1484 a game with a Top Pick shows the Top Pick's side everywhere (atsRow keeps the every-game side)",
+   "code": "o\\.atsRow=o\\.ats;o\\.ats=bp"
+  },
+  {
+   "name": "v1484 Record: Top Picks card, star tiles and Every Bet all come from the bankroll ledger",
+   "code": "LG=pbLedger\\(\\)"
+  },
+  {
+   "name": "v1484 Every pick header equals the sum of the sport rows",
+   "code": "window\\.csNormAP=function"
+  },
+  {
+   "name": "v1484 Home: Our picks sits right under Today's cover",
+   "code": "bx3\\.after\\(hp3\\)"
+  },
+  {
+   "name": "v1484 Home: live games say covering by / needs",
+   "code": "\"covering by \""
+  },
+  {
+   "name": "v1484 Home: no Our side pill where Ride/Fade buttons follow",
+   "file": "app.css",
+   "code": "\\.tnr:has\\(\\+ \\.tnrf\\)"
+  },
+  {
+   "name": "v1484 pick card badge is the picked team",
+   "code": "the badge is the picked team"
+  },
+  {
+   "name": "v1484 Survivor due time on its tile, no banner",
+   "code": "return\"Due \"\\+dayWord"
+  },
+  {
+   "name": "v1484 model margin vs our pick explained (bgwhy)",
+   "code": "class=\"bgwhy\""
   }
  ]
 }

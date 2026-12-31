@@ -1125,7 +1125,7 @@ body *:not(svg):not(svg *){text-transform:none!important;letter-spacing:0!import
 
 /* v921 site: The Arena is view-only (picks are made on the private dashboard) */
 /* v933: taps now open a short explanation instead of doing nothing */
-.site .arena::before{content:"Your picks save on this phone as soon as you tap. Sign in under Settings (the gear) to keep them on all your devices.";display:block;margin:0 12px 8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:500 12.5px/1.4 var(--sys);color:var(--soft);text-align:center}
+/* v1484 fresh-eyes review: this note sat on top of every Game Room tab (4 times) and is out of date: since v1372 picks save to the phone's own account automatically; adding a second device is in Settings */.site .arena::before{content:none;display:none!important;display:block;margin:0 12px 8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:500 12.5px/1.4 var(--sys);color:var(--soft);text-align:center}
 
 /* v923 site: one shared list of favorite teams, edited on the private dashboard */
 
@@ -6943,3 +6943,27 @@ html body .cvbox .cvh{display:none}
 html body .cvbox .dly .dlh small.dlos,html.light body .cvbox .dly .dlh small.dlos{color:#F0DA98!important;font-weight:700;font-size:13px}
 @media(min-width:900px){html body .cvbox .dly .dlh b{font-size:12.5px!important}html body .cvbox .dly .dlh small{font-size:14px!important}}
 html body .cvbox .dly .dlh b,html body .cvbox .dly .dlh small{white-space:nowrap}
+
+/* v1484: rank ring letter */
+.lvi.lvl1{display:flex;align-items:center;justify-content:center;font:800 26px/1 Newsreader,Georgia,serif;color:#F0DA98}
+.bgwhy{display:block;font-size:.86em;margin-top:3px;opacity:.85}
+/* v1484 fresh-eyes review: a glossary word inside a fantasy total box picked up the box's own border and padding (stray outline on "Expected points") */
+html body .ffsum span.gl{display:inline!important;border:0!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none!important;min-width:0!important;flex:none!important;border-radius:0!important}
+/* v1484 Home picks */
+/* 2: a game's side was said three times (CS tag, "Our side" pill, Ride CS button); with the buttons right under it the pill goes */
+.stin.tdA .tnr:has(+ .tnrf) .tnp:not(.me):not(.toss){display:none}
+/* covering line wraps instead of running off the card */
+.stin.tdA .tnp{max-width:100%;white-space:normal!important}
+.tncov{font-weight:800}.tncov.up{color:var(--win,#38c172)}.tncov.dn{color:var(--loss,#ef5350)}
+/* 4: a tighter top on phones so the cover game shows without scrolling */
+@media(max-width:899.98px){
+ #story .stcard .stin.tdA>section.hdr{display:none!important}
+ #story .stcard .stin.tdA>button.tdhero{padding:10px 14px!important;min-height:0!important}
+ #story .stcard .stin.tdA>button.tdhero>small{display:none!important}
+ #story .stcard .stin.tdA>button.tdhero>b{font-size:16px!important;line-height:1.3!important;display:block}
+ #story .stcard .stin.tdA>button.tdhero{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;text-align:left!important}
+ #story .stcard .stin.tdA>button.tdhero>b{flex:1;min-width:0}
+ #story .stcard .stin.tdA>button.tdhero>span{flex:none;font-size:13px!important}
+ #story .stcard .stin.tdA>button.tdhero>span>span{display:none!important}
+}
+@media(min-width:900px){.stmini.stmhome{display:none!important}}
