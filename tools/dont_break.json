@@ -1320,6 +1320,14 @@
    "name": "v1490 event labels show on Home's Today's games rows",
    "file": "app.css",
    "code": "\\.tnl \\.tnr>\\.evl\\{display:block!important"
+  },
+  {
+   "name": "v1491 cover game's label isn't repeated in Today's games",
+   "code": "cg\\.sp===g\\.sp&&cg\\.a===g\\.a&&cg\\.h===g\\.h"
+  },
+  {
+   "name": "v1491 breaking story leaves the headline row",
+   "code": "var BRKD=function"
   }
  ]
 }

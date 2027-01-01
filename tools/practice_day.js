@@ -56,6 +56,8 @@ function bets() { const o = {v: 1, b: {}}, st = new Date(Date.parse(when) + 3 * 
       await p.evaluate(t => { const x = document.querySelector('nav [data-tab="' + t + '"]'); x && x.click(); window.scrollTo(0, 0); }, t); await p.waitForTimeout(1500);
       if (t === 'today' && !(await p.waitForSelector('.lnf .evl', {timeout: 15000}).catch(() => null))) P('practice day did not load (no bowl games in Last night on Home)');
       await look(t, false);
+      // Jan 1 2027 (Scott OK 3:44 PM): a big game's event label must show wherever the game row shows
+      (await p.evaluate('(' + require('./practice/label_check.js').toString() + ')(' + JSON.stringify(t) + ')')).forEach(P);
       // v1482 results audit (Scott, Dec 29 10:38-10:42 AM): every graded item matches its final score and its own line
       if (nm === 'phone' && t === 'today') (await p.evaluate('(' + require('./practice/grade_audit.js').toString() + ')()')).forEach(P);
       // v1479 repeat detector (Scott, Dec 29 9:27 AM): the same amount or sentence in two places on one screen

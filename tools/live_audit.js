@@ -3,11 +3,12 @@
 // owner view pulls them from the public picks table; nothing is written, nobody is signed in), then:
 //  - re-grades every graded item from the final score and its own line (tools/practice/grade_audit.js)
 //  - looks for the same amount or sentence twice on every tab and chip (tools/practice/repeat_check.js)
+//  - checks every big game that has an event label shows it (tools/practice/label_check.js)
 //  - opens every upcoming game on Home and checks it has bet buttons or a reason
 // Prints one PROBLEM line per finding and "live audit done: N problems". Usage: node tools/live_audit.js <site_dir>
 const {chromium} = require('playwright'); const path = require('path'), fs = require('fs');
 const dir = path.resolve(process.argv[2] || '.');
-const audit = require('./practice/grade_audit.js').toString(), rep = require('./practice/repeat_check.js').toString();
+const audit = require('./practice/grade_audit.js').toString(), rep = require('./practice/repeat_check.js').toString(), lab = require('./practice/label_check.js').toString();
 (async () => {
   const b = await chromium.launch(), probs = [], P = x => probs.push(x);
   const c = await b.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: 'America/Chicago'});
@@ -30,6 +31,7 @@ const audit = require('./practice/grade_audit.js').toString(), rep = require('./
     for (let i = 0; i < Math.max(1, chips); i++) {
       const nm = await p.evaluate(i => { const e = [...document.querySelectorAll('.stbar .stm button')].filter(e => e.offsetParent !== null)[i]; if (e) e.click(); return e ? e.innerText.trim() : ''; }, i); await p.waitForTimeout(1000);
       console.log('  chip ' + nm); (await Promise.race([p.evaluate('(' + rep + ')(' + JSON.stringify(t + (nm ? '/' + nm : '')) + ')'), new Promise(z => setTimeout(() => z(['(repeat check took too long)']), 20000))])).forEach(x => P('repeat · ' + x));
+      (await p.evaluate('(' + lab + ')(' + JSON.stringify(t + (nm ? '/' + nm : '')) + ')')).forEach(x => P('label · ' + x));
     }
   }
   await p.evaluate(() => { document.querySelector('nav [data-tab="today"]').click(); }); await p.waitForTimeout(1500);
