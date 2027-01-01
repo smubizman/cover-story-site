@@ -6999,7 +6999,7 @@ html body .cvbox.stmine .dly .dlm,html body .cvbox.stmine .dly .dls{display:none
 .csdial{display:inline-grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;margin:6px 0 2px;justify-self:start}
 .csdial svg{grid-row:1/3;width:62px;height:37px}
 .csdial b{font:800 17px/1 Inter,sans-serif;color:#F0DA98}
-.csdial small{font:600 11px/1.1 Inter,sans-serif;opacity:.75;white-space:nowrap}
+.csdial small{font:600 11px/1.25 Inter,sans-serif;opacity:.75}
 .hspk .csdial{position:static}
 .csdial small{text-transform:none!important}
 /* v1486 review: dial's break-even tick easier to see; a lone last Game Room tile spans the row */

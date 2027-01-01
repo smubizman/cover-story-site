@@ -1257,6 +1257,10 @@
   {
    "name": "v1486 confidence dial on Top Picks",
    "code": "window\\.csDial=function"
+  },
+  {
+   "name": "v1487 formula Top Picks' dial shows the formula's real record (trackers cbb-v2)",
+   "code": "window\\.csFormulaRec=function"
   }
  ]
 }
