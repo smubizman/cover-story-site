@@ -22,6 +22,8 @@ const audit = require('./practice/grade_audit.js').toString(), rep = require('./
   (await p.evaluate('(' + audit + ')()')).forEach(x => P('results · ' + x));
   const n = await p.evaluate(() => { try { const o = JSON.parse(localStorage.getItem('cs-pa-v1') || '{}'); return Object.keys(o.b || {}).length + ' bets, ' + (window.csPkAudit ? window.csPkAudit().length : 0) + " Pick'em picks"; } catch (e) { return '?'; } });
   const tabs = await p.evaluate(() => [...document.querySelectorAll('nav [data-tab]')].map(x => x.getAttribute('data-tab')));
+  // Jan 1 2027: a newer save pulled from the owner's account reloads the page (normal sync); ride through it instead of failing the whole audit
+  const ev0 = p.evaluate.bind(p); p.evaluate = async (...a) => { for (let k = 0; ; k++) { try { return await ev0(...a); } catch (e) { if (k < 3 && /context was destroyed|navigation/i.test(e.message)) { await p.waitForLoadState('domcontentloaded').catch(() => {}); await p.waitForTimeout(12000); continue; } throw e; } } };
   console.log('loaded; ' + n); for (const t of tabs) { console.log('tab ' + t);
     await p.evaluate(t => { document.querySelector('nav [data-tab="' + t + '"]').click(); window.scrollTo(0, 0); }, t); await p.waitForTimeout(1500);
     const chips = await p.evaluate(() => [...document.querySelectorAll('.stbar .stm button')].filter(e => e.offsetParent !== null).length);
