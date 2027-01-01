@@ -1237,6 +1237,26 @@
   {
    "name": "v1485 event names lose a dangling ' at'",
    "code": "r\\.ev\\.t=r\\.ev\\.t\\.replace"
+  },
+  {
+   "name": "v1486 Futures tile on Game Room home",
+   "code": "bigGame\\(\"📈\",\"Futures\""
+  },
+  {
+   "name": "v1486 live sweat block on every tab (bets and live Top Picks)",
+   "code": "var SWP=function\\(\\)"
+  },
+  {
+   "name": "v1486 cover card COVERED/MISSED stamp with Share",
+   "code": "cvstamp"
+  },
+  {
+   "name": "v1486 Monday Your week card",
+   "code": "window\\.csWeekCard=function"
+  },
+  {
+   "name": "v1486 confidence dial on Top Picks",
+   "code": "window\\.csDial=function"
   }
  ]
 }
