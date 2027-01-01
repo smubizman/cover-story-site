@@ -1229,6 +1229,14 @@
   {
    "name": "v1484 model margin vs our pick explained (bgwhy)",
    "code": "class=\"bgwhy\""
+  },
+  {
+   "name": "v1485 daily pick says Free pick · no money and offers Bet on it (opens the game pop-up)",
+   "code": "bb2\\.className=\"dlbet\""
+  },
+  {
+   "name": "v1485 event names lose a dangling ' at'",
+   "code": "r\\.ev\\.t=r\\.ev\\.t\\.replace"
   }
  ]
 }

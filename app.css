@@ -6967,3 +6967,6 @@ html body .ffsum span.gl{display:inline!important;border:0!important;background:
  #story .stcard .stin.tdA>button.tdhero>span>span{display:none!important}
 }
 @media(min-width:900px){.stmini.stmhome{display:none!important}}
+/* v1485 daily pick: bet it for real */
+html body .cvbox .dly .dls{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+html body .cvbox .dly .dlbet{font:700 14px/1 Inter,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid rgba(240,218,152,.6);background:rgba(255,255,255,.06);color:#F4F6FA;cursor:pointer}
