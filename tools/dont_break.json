@@ -1328,6 +1328,14 @@
   {
    "name": "v1491 breaking story leaves the headline row",
    "code": "var BRKD=function"
+  },
+  {
+   "name": "v1492 starred/formula Top Pick is never a fun pick even with bet $0",
+   "code": "!\\(\\+x\\.stars>0\\|\\|x\\.formula\\)"
+  },
+  {
+   "name": "v1492 Home names today's finished Top Pick and its result",
+   "code": "window\\.csTodayTops=function"
   }
  ]
 }
