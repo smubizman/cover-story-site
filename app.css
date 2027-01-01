@@ -7005,3 +7005,74 @@ html body .cvbox.stmine .dly .dlm,html body .cvbox.stmine .dly .dls{display:none
 /* v1486 review: dial's break-even tick easier to see; a lone last Game Room tile spans the row */
 .csdial svg line:first-of-type{stroke-width:3}
 .pgw>.pgc:last-child:nth-child(odd){grid-column:1/-1}
+
+/* ===== v1488 color cleanup (Scott OK Fri Jan 1 9:49 AM) =====
+   1 gold means Cover Story's picks and the main button; links and labels go cream
+   2 one ice-blue for everything live (red stays for a loss only)
+   3 one win / loss / push set
+   4 brighter small gray text; light mode keeps its darker gold */
+:root{--live:#5CC8FF;--live2:rgba(92,200,255,.16);--winc:#4ADE80;--lossc:#F87171;--pushc:#C9D6E8;--mut:#B3C4DB;--linkc:#F3E3B0}
+html.light{--live:#0A6FB5;--live2:rgba(10,111,181,.12);--winc:#1E7A46;--lossc:#B23434;--pushc:#4E5F78;--mut:#44556E;--linkc:#13233F}
+/* 1: links and section labels */
+.hsxr{color:var(--linkc)!important;text-decoration:underline;text-decoration-color:rgba(243,227,176,.35);text-underline-offset:3px}
+html.light .hsxr{text-decoration-color:rgba(19,35,63,.3)}
+.hsft{color:var(--soft)!important;opacity:.85}
+.cvk{color:var(--linkc)!important}
+/* 2: live is ice-blue everywhere */
+.frow summary>em.live i,.frow summary>em.fr.live b i{background:var(--live)!important}
+.stcw.stlive{color:var(--live)!important}
+.stcw.stlive .lvdot{background:var(--live)!important;box-shadow:0 0 0 0 rgba(92,200,255,.6)!important}
+html.light :is(#deck .card,.mtg,.lfeat,.cvL) .stcw.stlive{color:var(--live)!important}
+.wcd .wcst.live{color:var(--live)!important}
+html body .stin.tdA .tnt.live{color:var(--live)!important}
+.cvlive{color:var(--live)!important}.cvlive::before{background:var(--live)!important}
+.swt{border-color:rgba(92,200,255,.45)!important}
+/* 3: one win / loss / push set */
+.tncov.up,.wkg i.up,.cvstamp.w{color:var(--winc)!important}
+.tncov.dn,.wkg i.dn,.cvstamp.l{color:var(--lossc)!important}
+.cvstamp.p{color:var(--pushc)!important}
+html body .cvbox .dly .dlh b,html.light body .cvbox .dly .dlh b{color:#F3E3B0!important;opacity:.9}
+.wkl{color:#F3E3B0!important;opacity:.85}
+.lnfm{color:var(--linkc)!important}
+html body .cvbox .dly .dlh small.dlos,html.light body .cvbox .dly .dlh small.dlos{color:#F3E3B0!important;opacity:.85}
+/* v1488 safer / bolder lines */
+.paalt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.paaltb{display:grid;gap:3px;justify-items:center;padding:9px 4px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--fg);cursor:pointer;font:inherit}
+.paaltb small{font:700 10.5px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.paaltb b{font:800 15px/1.1 Inter,sans-serif}
+.paaltb i{font:700 12px/1 Inter,sans-serif;font-style:normal;color:var(--mut)}
+.paaltb.on{border-color:#F0DA98;background:rgba(240,218,152,.14)}
+html.light .paaltb.on{border-color:#8A6514;background:rgba(138,101,20,.1)}
+/* v1488 news on your bet */
+.ynbc{min-height:0!important;flex:1 1 100%;box-sizing:border-box;align-self:flex-start;align-content:start;height:auto;grid-column:1/-1;margin:10px 0;padding:12px 14px;border-radius:14px;border:1px solid rgba(248,113,113,.55);background:linear-gradient(135deg,rgba(248,113,113,.14),rgba(240,218,152,.06));display:grid;gap:8px}
+.ynbh{width:100%;display:flex!important;justify-content:space-between;align-items:center;margin:0;font:800 13px/1.2 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--lossc)}
+.ynbx{background:none;border:0;color:var(--mut);font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+.ynbt{margin:0;font:500 14px/1.4 Inter,sans-serif;color:var(--fg)}
+.ynbb{display:flex;gap:8px;flex-wrap:wrap}
+.ynbgo,.ynbk{font:700 14px/1 Inter,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer}
+.ynbgo{background:#F0DA98;color:#13233F;border:0}
+.ynbk{background:none;border:1px solid var(--line);color:var(--fg)}
+html.light .ynbgo{background:#13233F;color:#F3E3B0}
+/* v1488 tail a friend's pick */
+.fdr .ftail{flex:none;align-self:center;font:700 12.5px/1 Inter,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid #F0DA98;background:rgba(240,218,152,.12);color:#F3E3B0;cursor:pointer;white-space:nowrap}
+.fdr span.ftail.on{border-color:var(--line);background:none;color:var(--mut);cursor:default}
+html.light .fdr .ftail{border-color:#8A6514;color:#13233F;background:rgba(138,101,20,.08)}
+/* v1488 weekly challenge */
+.xcw{display:flex;gap:12px;align-items:center;margin:0 0 12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(240,218,152,.45);background:linear-gradient(135deg,rgba(240,218,152,.16),rgba(92,200,255,.06))}
+.xcw.done{border-color:var(--winc)}
+.xcwi{font-size:30px;line-height:1;flex:none}
+.xcwt{display:grid;gap:2px;min-width:0;flex:1}
+.xcwt small{font:700 10.5px/1.2 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--linkc)}
+.xcwt b{font:800 17px/1.15 'Space Grotesk',Inter,sans-serif;color:var(--fg)}
+.xcwt span{font:500 13px/1.35 Inter,sans-serif;color:var(--mut)}
+.xcwp{display:grid;gap:4px;justify-items:end;flex:none;text-align:right}
+.xcwd{display:flex;gap:5px}
+.xcwd i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(240,218,152,.6)}
+.xcwd i.on{background:#F0DA98;border-color:#F0DA98}
+.xcwp small{font:600 11.5px/1.2 Inter,sans-serif;color:var(--mut);white-space:nowrap}
+html.light .xcwd i{border-color:#8A6514}html.light .xcwd i.on{background:#8A6514}
+/* v1488 color tokens, reviewer pass */
+html body .mbsum .v{color:var(--live)}
+html body .mbsum .w{color:var(--winc)}html body .mbsum .l{color:var(--lossc)}
+/* v1488 monthly recap door on Home */
+.wrphome{margin:12px 0}.wrphome .wrpb{width:100%}

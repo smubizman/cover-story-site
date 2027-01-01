@@ -1261,6 +1261,40 @@
   {
    "name": "v1487 formula Top Picks' dial shows the formula's real record (trackers cbb-v2)",
    "code": "window\\.csFormulaRec=function"
+  },
+  {
+   "name": "v1488 safer/bolder line choice in the bet sheet",
+   "code": "className=\"paalt\""
+  },
+  {
+   "name": "v1488 bets pay their own line's price",
+   "code": "b\\.amt\\*\\(\\+b\\.mul>0\\?\\+b\\.mul:100/110\\)"
+  },
+  {
+   "name": "v1488 news on your bet with free cancel",
+   "code": "News on your bet"
+  },
+  {
+   "name": "v1488 tail a friend's pick",
+   "code": "data-act=\"tail\""
+  },
+  {
+   "name": "v1488 weekly challenge on Game Room home",
+   "code": "window\\.csChal=function"
+  },
+  {
+   "name": "v1488 color tokens (live ice-blue, win/loss)",
+   "file": "app.css",
+   "code": "--live:#5CC8FF"
+  },
+  {
+   "name": "v1488 monthly recap card on Home during its 7 days",
+   "code": "d\\.className=\"wrphome\""
+  },
+  {
+   "name": "v1488 News tab cards keep their own class names (no ynb collision)",
+   "file": "app.css",
+   "code": "\\.ynbc\\{"
   }
  ]
 }
