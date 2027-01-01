@@ -7087,3 +7087,10 @@ details.socc.bgz:not([open])>summary{margin-bottom:0}
 html body .soon.aempty{padding:18px 16px 16px}
 html body .wl.ar>p.soon{padding:22px 16px}
 html body .ffal.ffstart{background:linear-gradient(135deg,rgba(240,218,152,.18),rgba(240,218,152,.06))!important;border:1px solid rgba(240,218,152,.55)!important}
+/* v1490 fun event labels show on Home's Today's games rows (a Dec 30 Home rule hid every extra piece of the row, labels included) */
+html body #story .stin.tdA .tnl .tnr>.evl{display:block!important;grid-column:1/-1;flex:0 0 100%;order:-1;margin:0 0 6px!important;padding:0!important;background:none!important;border:0!important;font:700 12.5px/1.3 Inter,sans-serif;letter-spacing:.02em;color:var(--linkc)}
+html body #story .stin.tdA .tnl .tnr:has(>.evl){flex-wrap:wrap;row-gap:0}
+html body #story .stin.tdA .tnl .tnr>.evl{width:100%!important;height:auto!important;line-height:1.3!important}
+html body #story .stin.tdA .tnl .tnr:has(>.evl)>.tnm{flex:1 1 0;min-width:0}
+html body #story .stin.tdA .tnl .tnr>.evl{color:#E6C877;white-space:normal}
+html.light body #story .stin.tdA .tnl .tnr>.evl{color:#8A6514}

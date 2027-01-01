@@ -17,9 +17,11 @@ run () { # $1 dir  $2 tag
   if [ "${QUICK:-0}" != 1 ]; then node "$T/phone_check.js" "$1" "iPhone 13" > "$W/$2.phone" 2>&1; else : > "$W/$2.phone"; fi
 }
 run "$B" before & run "$A" after &
-# practice day (Scott OK Fri Dec 25 2026): the same recorded day every time, on 5 screen sizes; the new site must be fully clean
-node "$T/practice_day.js" "$A" > "$W/after.pday" 2>&1 &
 wait
+# practice day (Scott OK Fri Dec 25 2026): the same recorded day every time, on 5 screen sizes; the new site must be fully clean.
+# Jan 1 2027: it runs after the two sweeps instead of beside them; with all three at once the machine got so busy that pages
+# missed the check's time limits ("did not load", pop-up not redrawn in 0.5 s) on old and new versions alike.
+node "$T/practice_day.js" "$A" > "$W/after.pday" 2>&1
 norm () { sed -E 's/[0-9]+(\.[0-9]+)?/#/g' "$1" | sort -u; }
 {
   echo "Cover Story before/after check $(date '+%a %b %-d %-I:%M %p %Z')"

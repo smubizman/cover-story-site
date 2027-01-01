@@ -1311,6 +1311,15 @@
   {
    "name": "v1489 pop-up names our side once",
    "code": "our formula’s chance \"\\+g\\.ats\\+\" covers"
+  },
+  {
+   "name": "v1490 fun event labels (CFP bowl names, playoff rounds, sport marks)",
+   "code": "window\\.csEvFun=function"
+  },
+  {
+   "name": "v1490 event labels show on Home's Today's games rows",
+   "file": "app.css",
+   "code": "\\.tnl \\.tnr>\\.evl\\{display:block!important"
   }
  ]
 }
