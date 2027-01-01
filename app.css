@@ -7076,3 +7076,14 @@ html body .mbsum .v{color:var(--live)}
 html body .mbsum .w{color:var(--winc)}html body .mbsum .l{color:var(--lossc)}
 /* v1488 monthly recap door on Home */
 .wrphome{margin:12px 0}.wrphome .wrpb{width:100%}
+/* v1489 friendly empty fantasy lineup */
+html body .ffal.ffstart{background:rgba(240,218,152,.1);border-color:rgba(240,218,152,.45)}
+html body .ffal.ffstart b{color:var(--linkc)}
+html body .ffal.ffstart button{border-top-color:rgba(240,218,152,.2)}
+/* v1489 folded empty achievements */
+details.socc.bgz>summary{cursor:pointer;list-style:none}details.socc.bgz>summary::-webkit-details-marker{display:none}
+details.socc.bgz:not([open])>summary{margin-bottom:0}
+/* v1489 tighter empty states (fresh-eyes review Jan 1) */
+html body .soon.aempty{padding:18px 16px 16px}
+html body .wl.ar>p.soon{padding:22px 16px}
+html body .ffal.ffstart{background:linear-gradient(135deg,rgba(240,218,152,.18),rgba(240,218,152,.06))!important;border:1px solid rgba(240,218,152,.55)!important}

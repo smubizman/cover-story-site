@@ -1295,6 +1295,22 @@
    "name": "v1488 News tab cards keep their own class names (no ynb collision)",
    "file": "app.css",
    "code": "\\.ynbc\\{"
+  },
+  {
+   "name": "v1489 tracker past its goal says 'N graded (past the review)'",
+   "code": "past the \"\\+esc\\(String\\(it\\.need\\)\\)"
+  },
+  {
+   "name": "v1489 empty fantasy lineup is a friendly start card",
+   "code": "ffal ffstart"
+  },
+  {
+   "name": "v1489 empty achievements fold",
+   "code": "see what you can earn"
+  },
+  {
+   "name": "v1489 pop-up names our side once",
+   "code": "our formula’s chance \"\\+g\\.ats\\+\" covers"
   }
  ]
 }
