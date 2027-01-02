@@ -53,5 +53,9 @@ try:
     bt=datetime.fromisoformat(str(b).replace('Z','+00:00'))
     if bt<datetime.now(timezone.utc)-timedelta(hours=6):P.append(f'website data is {int((datetime.now(timezone.utc)-bt).total_seconds()//3600)} hours old')
 except Exception:P.append('website data has no build time')
+# A230 (Jan 1 2027): a starred or formula Top Pick never carries bet "$0" (the app would read it as a fun pick)
+for i,c in enumerate(bs.get('live',[]) or []):
+    if not c.get('fun') and ((c.get('stars') or 0)>=1 or c.get('formula') is True) and str(c.get('bet') or '').strip() in ('','$0'):P.append(f"Buy List card {i} ({str(c.get('pick',''))[:40]}) is a Top Pick but has bet {c.get('bet')!r} (A230: write $100)")
+
 for p in P[:40]:print(p)
 if len(P)>40:print(f'... and {len(P)-40} more')

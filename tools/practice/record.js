@@ -2,10 +2,10 @@
 // Opens the site once with the real outside data (ESPN scores and schedules, GitHub files) and saves every
 // answer, plus the site's data.json and the time it was recorded, into tools/practice/day/.
 // Re-record only on purpose (a day with new tricky cases); the check replays this same day on every push.
-// Usage: node tools/practice/record.js <site_dir>
+// Usage: node tools/practice/record.js <site_dir> [day|day2]
 const {chromium, devices} = require('playwright');
 const path = require('path'), fs = require('fs');
-const dir = path.resolve(process.argv[2] || '.'), out = path.join(__dirname, 'day');
+const dir = path.resolve(process.argv[2] || '.'), out = path.join(__dirname, process.argv[3] || 'day');
 (async () => {
   fs.mkdirSync(out, {recursive: true});
   const b = await chromium.launch(), c = await b.newContext({...devices['iPhone 13'], timezoneId: 'America/Chicago'});

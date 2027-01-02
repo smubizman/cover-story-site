@@ -1,12 +1,18 @@
 # Cover Story: current state (read this first in any new chat)
 
-Updated Fri Jan 1 2027, 6:15 PM CT, by Scott's pinned Cover Story chat.
+Updated Fri Jan 1 2027, 7:45 PM CT, by Scott's pinned Cover Story chat.
 
 ## Who changes what
 - Only Scott's pinned Cover Story chat changes the website code (app.js, app.css, index.html), the rulebook (dashboard record code/addenda), betting rules and scheduled tasks (rule A181).
 - Any other chat (Claude Duet, a run's own chat, a side chat) can read, review and suggest, but never pushes to the GitHub repo. When it finds something, Scott brings it to the pinned chat, which makes the change.
 - Chats can't talk to each other live. They share only what is saved: the rulebook, the Project files, memory notes and the GitHub repo (which keeps a copy of this note as CURRENT_STATE.md).
 - Shared memory notes can lag behind. When they disagree with this file or the rulebook, this file and the rulebook win.
+
+## Fixes-only week (Scott OK Fri Jan 1 6:43 PM, "Let's go with all of your picks here")
+- Through Fri Jan 8 2027: no new features; at most one app update a day, batched, with every check. CLAUDE.md rules 9-12.
+- Cleanup, one area per daily update: fold the stacked render/homeStory/storyHTML wrappers and the !important override rules back into single pieces, remove dead code (old looks, retired sections), each step with the before-and-after check.
+- Publish step: tools/make_data.py fix_cards corrects Top Pick cards (bet "$0" -> "$100", missing route from the rules list; A230) and prints FIXED lines; data_check.py flags any that get through.
+- Second practice day: tools/practice/day2 (recorded Jan 1 6:44 PM CT: CFP quarterfinals and bowls with labels, finished Top Pick, live games, breaking news); compare.sh runs it on an upright and a sideways phone after the Dec 25 day.
 
 ## Latest versions
 - Website: v1492 (Jan 1 2027, ~6:15 PM; Scott's screenshot of the 5:17 PM Home check). The morning run wrote bet "$0" on the Sacred Heart −5.5 ★★★ Top Pick, and isFunP treats "$0" as a fun pick, so the app hid it as a Top Pick and Home said "No Top Picks yet today" after it had won. isFunP now never counts a starred or formula card as fun. Home's empty Our picks names today's finished or live Top Pick ("Today's Top Pick won: Sacred Heart −5.5, final 89–72", window.csTodayTops) and its pill follows the latest run's time (buyStrip.today.at, window.csTopsRun: after the 4:45 PM update it says "next at 8:45 AM tomorrow"). data_check.py's A169 check also accepts the route named in the card's rules list ("cbb-v2"; the card had route null). The breaking-story dedupe (BRKD) now runs on every redraw via a MutationObserver and matches by news index. Rulebook A230 (Scott OK 6:04 PM): Top Picks write bet "$100" and a route, never "$0"; next number A231.

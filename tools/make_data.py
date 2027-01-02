@@ -190,11 +190,39 @@ def folder_guard(src):
         sys.exit("NOT WRITTEN: btm/ folder holds sport pick records; the collections were mixed up.")
 
 
+def fix_cards(snap):
+    """Jan 1 2027 (Scott OK 6:43 PM; rulebook A230): check the runs' Top Pick cards before they reach the site and put
+    right what the app would misread. A card with stars or from a formula is a real Top Pick: it never carries bet "$0"
+    (the app reads "$0" as a fun pick) and it names its route. Prints one FIXED line per change."""
+    bs = (snap.get("dash") or {}).get("buyStrip")
+    if not isinstance(bs, dict):
+        return snap
+    for key in ("live", "recent"):
+        for c in bs.get(key) or []:
+            if not isinstance(c, dict) or c.get("fun") or c.get("lean"):
+                continue
+            real = (c.get("stars") or 0) >= 1 or c.get("formula") is True
+            if not real:
+                continue
+            who = str(c.get("pick") or "")[:40]
+            if str(c.get("bet") or "").strip() in ("", "$0") or str(c.get("bet") or "").startswith("$0 "):
+                c["bet"] = "$%d" % int(c.get("paperStake") or 100)
+                print("FIXED: %s card %s had bet $0; set to %s (A230)" % (key, who, c["bet"]))
+            if not c.get("route"):
+                for r in c.get("rules") or []:
+                    if str(r).startswith(("cbb-v2", "cfb-open")):
+                        c["route"] = str(r)
+                        print("FIXED: %s card %s had no route; set to %s from its rules (A230)" % (key, who, c["route"]))
+                        break
+    return snap
+
+
 def main(src, out):
     folder_guard(src)
     if mode() == "mirror":
         snap = full_snap(src)
         no_real_money(snap)
+        fix_cards(snap)
         snap["mode"] = "full"
         snap["built"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         json.dump(snap, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
@@ -224,12 +252,13 @@ def main(src, out):
         for r in (pr.get("rows") or []) if isinstance(pr, dict) else []:
             if isinstance(r, dict) and isinstance(r.get("tierTip"), str):
                 r["tierTip"] = r["tierTip"].replace(" (test)", "")
+    fix_cards(snap)
     snap["built"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     note = ""
     keys = os.path.join(os.path.dirname(os.path.abspath(out)), "keys.json")
     if os.path.exists(keys):
         try:
-            snap["locked"] = lock(full_snap(src), json.load(open(keys)))
+            snap["locked"] = lock(fix_cards(full_snap(src)), json.load(open(keys)))
             note = " + locked owner view"
         except Exception as e:  # never block the public update
             note = " (owner view skipped: %s)" % type(e).__name__

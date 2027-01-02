@@ -8,8 +8,8 @@
 const {chromium} = require('playwright');
 const path = require('path'), fs = require('fs');
 const dir = path.resolve(process.argv[2] || '.'), quick = process.argv[3] === 'quick';
-const day = path.join(__dirname, 'practice', 'day');
-const R = JSON.parse(fs.readFileSync(path.join(day, 'responses.json'))), when = JSON.parse(fs.readFileSync(path.join(day, 'when.json'))).at;
+const day = path.join(__dirname, 'practice', process.env.PDAY || 'day');
+const R = JSON.parse(fs.readFileSync(path.join(day, 'responses.json'))), WH = JSON.parse(fs.readFileSync(path.join(day, 'when.json'))), when = WH.at;
 const strip = u => { try { const x = new URL(u); x.searchParams.delete('t'); x.searchParams.delete('_'); return x.toString(); } catch (e) { return u; } };
 const RS = {}; Object.keys(R).forEach(u => { RS[strip(u)] = R[u]; });
 const SIZES = [
@@ -54,7 +54,8 @@ function bets() { const o = {v: 1, b: {}}, st = new Date(Date.parse(when) + 3 * 
       return out; }, [tab, scrolled])).forEach(P);
     for (const t of ['today', 'wire', 'arena']) {
       await p.evaluate(t => { const x = document.querySelector('nav [data-tab="' + t + '"]'); x && x.click(); window.scrollTo(0, 0); }, t); await p.waitForTimeout(1500);
-      if (t === 'today' && !(await p.waitForSelector('.lnf .evl', {timeout: 15000}).catch(() => null))) P('practice day did not load (no bowl games in Last night on Home)');
+      if (t === 'today' && WH.lastNight !== false && !(await p.waitForSelector('.lnf .evl', {timeout: 15000}).catch(() => null))) P('practice day did not load (no bowl games in Last night on Home)');
+      if (t === 'today' && WH.lastNight === false && !(await p.waitForSelector('.tnl .tnr', {timeout: 15000}).catch(() => null))) P('practice day did not load (no games in Today\'s games on Home)');
       await look(t, false);
       // Jan 1 2027 (Scott OK 3:44 PM): a big game's event label must show wherever the game row shows
       (await p.evaluate('(' + require('./practice/label_check.js').toString() + ')(' + JSON.stringify(t) + ')')).forEach(P);

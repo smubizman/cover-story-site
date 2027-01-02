@@ -19,3 +19,9 @@ The Claude dashboard artifact is only a place to try ideas. Scott decided on Sun
 
 ## Only one chat changes the app (Scott OK, Sun Dec 6 2026, 12:46 PM; rulebook A181)
 8. Only Scott's pinned main Cover Story chat changes app.js, app.css, index.html, the rulebook or scheduled tasks. A chat that started from a scheduled run or a run's notification never does. If Scott asks for a change there, say: "Please bring this to your pinned Cover Story chat so only one chat changes the app."
+
+## Fixes-only week (Scott OK Fri Jan 1 2027, 6:43 PM: "Let's go with all of your picks here")
+9. Through Fri Jan 8 2027: no new features, only fixes and the cleanup below. At most one app update (app.js, app.css, index.html) a day, batched, with every check (before-and-after, fresh-eyes review, live audit).
+10. The cleanup: fold stacked wrappers and override rules back into single pieces and remove dead code, one area per update, with the before-and-after check on each step.
+11. The hourly publish step (tools/make_data.py fix_cards) corrects Top Pick cards the app would misread (bet "$0", missing route; rulebook A230) and prints a FIXED line; tools/data_check.py flags any that get through.
+12. The before-and-after check runs two recorded days: tools/practice/day (Dec 25) and tools/practice/day2 (Jan 1 evening: CFP games with labels, a finished Top Pick, live games, breaking news).

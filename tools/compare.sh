@@ -22,6 +22,9 @@ wait
 # Jan 1 2027: it runs after the two sweeps instead of beside them; with all three at once the machine got so busy that pages
 # missed the check's time limits ("did not load", pop-up not redrawn in 0.5 s) on old and new versions alike.
 node "$T/practice_day.js" "$A" > "$W/after.pday" 2>&1
+# Jan 1 2027 (Scott OK 6:43 PM): a second recorded day (tools/practice/day2: CFP games and bowls with labels, a finished Top Pick,
+# live games, breaking news) on an upright and a sideways phone
+[ -d "$T/practice/day2" ] && PDAY=day2 node "$T/practice_day.js" "$A" quick 2>&1 | sed 's/^PROBLEM /PROBLEM day 2 · /' >> "$W/after.pday"
 norm () { sed -E 's/[0-9]+(\.[0-9]+)?/#/g' "$1" | sort -u; }
 {
   echo "Cover Story before/after check $(date '+%a %b %-d %-I:%M %p %Z')"
